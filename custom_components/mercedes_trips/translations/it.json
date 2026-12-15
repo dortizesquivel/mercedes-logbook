@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Registra ogni viaggio della tua Mercedes dalle entità di Mercedes me (mbapi2020). Se quell'integrazione è configurata, le sue entità sono già selezionate qui sotto.",
+        "data": {
+          "odometer_entity": "Sensore contachilometri",
+          "tracker_entity": "Tracker GPS",
+          "soc_entity": "Sensore livello batteria (SoC %)",
+          "range_entity": "Sensore autonomia elettrica",
+          "battery_capacity_kwh": "Capacità utile della batteria",
+          "inactivity_timeout_min": "Timeout di inattività",
+          "min_trip_distance_km": "Distanza minima del viaggio"
+        },
+        "data_description": {
+          "odometer_entity": "Il contachilometri dell'auto, ad es. `sensor.…_odometer` di Mercedes me (mbapi2020). I viaggi iniziano e finiscono in base alle sue variazioni.",
+          "tracker_entity": "Il device_tracker dell'auto, usato per il percorso e gli indirizzi di partenza e arrivo.",
+          "soc_entity": "Stato di carica in %, usato per calcolare l'energia consumata da ogni viaggio.",
+          "range_entity": "Facoltativo.",
+          "battery_capacity_kwh": "Capacità utile (netta) della batteria della tua auto. Se non la conosci, consulta la tabella nel README.",
+          "inactivity_timeout_min": "Un viaggio termina dopo questo numero di minuti senza variazioni del contachilometri.",
+          "min_trip_distance_km": "I viaggi più brevi vengono scartati come rumore del GPS o del contachilometri."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Prima, MercedesME 2020",
+        "description": "Mercedes Logbook legge la tua auto da **MercedesME 2020** (mbapi2020), che non è ancora installata.\n\n1. [Apri MercedesME 2020 in HACS]({hacs_url}), seleziona **Scarica** e riavvia Home Assistant.\n2. [Configurala]({setup_url}) con il tuo account Mercedes me.\n3. Aggiungi di nuovo Mercedes Logbook: le entità della tua auto verranno selezionate per te.\n\nOppure continua per scegliere le entità a mano."
+      },
+      "setup_mbapi2020": {
+        "title": "Prima, MercedesME 2020",
+        "description": "Mercedes Logbook legge la tua auto da **MercedesME 2020** (mbapi2020), che è installata ma non ancora configurata.\n\n1. [Configurala]({setup_url}) con il tuo account Mercedes me.\n2. Aggiungi di nuovo Mercedes Logbook: le entità della tua auto verranno selezionate per te.\n\nOppure continua per scegliere le entità a mano."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entità non trovata in Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook è già configurato",
+      "single_instance_allowed": "Mercedes Logbook è già configurato; registra un'auto per ogni istanza di Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Le modifiche si applicano subito; i viaggi già registrati mantengono i loro valori.",
+        "data": {
+          "odometer_entity": "Sensore contachilometri",
+          "tracker_entity": "Tracker GPS",
+          "soc_entity": "Sensore livello batteria (SoC %)",
+          "range_entity": "Sensore autonomia elettrica",
+          "battery_capacity_kwh": "Capacità utile della batteria",
+          "inactivity_timeout_min": "Timeout di inattività",
+          "min_trip_distance_km": "Distanza minima del viaggio"
+        },
+        "data_description": {
+          "odometer_entity": "Il contachilometri dell'auto, ad es. `sensor.…_odometer` di Mercedes me (mbapi2020). I viaggi iniziano e finiscono in base alle sue variazioni.",
+          "tracker_entity": "Il device_tracker dell'auto, usato per il percorso e gli indirizzi di partenza e arrivo.",
+          "soc_entity": "Stato di carica in %, usato per calcolare l'energia consumata da ogni viaggio.",
+          "range_entity": "Facoltativo.",
+          "battery_capacity_kwh": "Capacità utile (netta) della batteria della tua auto. Se non la conosci, consulta la tabella nel README.",
+          "inactivity_timeout_min": "Un viaggio termina dopo questo numero di minuti senza variazioni del contachilometri.",
+          "min_trip_distance_km": "I viaggi più brevi vengono scartati come rumore del GPS o del contachilometri."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entità non trovata in Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distanza questo mese"
+      },
+      "distance_year": {
+        "name": "Distanza quest'anno"
+      },
+      "kwh_month": {
+        "name": "Energia consumata questo mese"
+      },
+      "avg_consumption": {
+        "name": "Consumo medio questo mese"
+      },
+      "total_trips": {
+        "name": "Viaggi totali"
+      },
+      "last_trip": {
+        "name": "Ultimo viaggio"
+      },
+      "active_trip": {
+        "name": "Viaggio in corso",
+        "state": {
+          "active": "In viaggio",
+          "idle": "Parcheggiata"
+        }
+      }
+    }
+  }
+}

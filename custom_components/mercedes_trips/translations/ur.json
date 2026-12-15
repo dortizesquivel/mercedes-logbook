@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Mercedes me (mbapi2020) کی اینٹیٹیز سے آپ کی Mercedes کا ہر سفر ریکارڈ کرتا ہے۔ اگر وہ انٹیگریشن سیٹ اپ ہے تو اس کی اینٹیٹیز نیچے پہلے سے منتخب ہیں۔",
+        "data": {
+          "odometer_entity": "اوڈومیٹر سینسر",
+          "tracker_entity": "GPS ٹریکر",
+          "soc_entity": "بیٹری لیول سینسر (SoC %)",
+          "range_entity": "برقی رینج سینسر",
+          "battery_capacity_kwh": "قابل استعمال بیٹری گنجائش",
+          "inactivity_timeout_min": "غیر فعالیت کا ٹائم آؤٹ",
+          "min_trip_distance_km": "سفر کا کم از کم فاصلہ"
+        },
+        "data_description": {
+          "odometer_entity": "گاڑی کا اوڈومیٹر، مثلاً Mercedes me (mbapi2020) کا `sensor.…_odometer`۔ سفر اس کی تبدیلیوں پر شروع اور ختم ہوتے ہیں۔",
+          "tracker_entity": "گاڑی کا device_tracker، راستے اور آغاز/اختتام کے پتوں کے لیے استعمال ہوتا ہے۔",
+          "soc_entity": "چارج کی حالت % میں، ہر سفر میں استعمال شدہ توانائی کا حساب لگانے کے لیے۔",
+          "range_entity": "اختیاری۔",
+          "battery_capacity_kwh": "آپ کی گاڑی کی بیٹری کی قابل استعمال (خالص) گنجائش۔ اگر آپ کو معلوم نہیں تو README میں جدول دیکھیں۔",
+          "inactivity_timeout_min": "اوڈومیٹر میں اتنے منٹ تک کوئی تبدیلی نہ ہو تو سفر ختم ہو جاتا ہے۔",
+          "min_trip_distance_km": "اس سے چھوٹے سفر GPS/اوڈومیٹر کے شور کے طور پر رد کر دیے جاتے ہیں۔"
+        }
+      },
+      "install_mbapi2020": {
+        "title": "پہلے، MercedesME 2020",
+        "description": "Mercedes Logbook آپ کی گاڑی کا ڈیٹا **MercedesME 2020** (mbapi2020) سے پڑھتا ہے، جو ابھی انسٹال نہیں ہے۔\n\n1. [HACS میں MercedesME 2020 کھولیں]({hacs_url})، **Download** منتخب کریں اور Home Assistant کو دوبارہ شروع کریں۔\n2. اپنے Mercedes me اکاؤنٹ کے ساتھ [اسے سیٹ اپ کریں]({setup_url})۔\n3. Mercedes Logbook دوبارہ شامل کریں: آپ کی گاڑی کی اینٹیٹیز آپ کے لیے منتخب کر دی جائیں گی۔\n\nیا اینٹیٹیز خود منتخب کرنے کے لیے جاری رکھیں۔"
+      },
+      "setup_mbapi2020": {
+        "title": "پہلے، MercedesME 2020",
+        "description": "Mercedes Logbook آپ کی گاڑی کا ڈیٹا **MercedesME 2020** (mbapi2020) سے پڑھتا ہے، جو انسٹال ہے لیکن ابھی سیٹ اپ نہیں ہوا۔\n\n1. اپنے Mercedes me اکاؤنٹ کے ساتھ [اسے سیٹ اپ کریں]({setup_url})۔\n2. Mercedes Logbook دوبارہ شامل کریں: آپ کی گاڑی کی اینٹیٹیز آپ کے لیے منتخب کر دی جائیں گی۔\n\nیا اینٹیٹیز خود منتخب کرنے کے لیے جاری رکھیں۔"
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant میں اینٹیٹی نہیں ملی"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook پہلے سے سیٹ اپ ہے",
+      "single_instance_allowed": "Mercedes Logbook پہلے سے سیٹ اپ ہے؛ یہ ہر Home Assistant میں ایک ہی گاڑی ریکارڈ کرتا ہے۔"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "تبدیلیاں فوراً لاگو ہوتی ہیں؛ پہلے سے ریکارڈ شدہ سفر اپنی قدریں برقرار رکھتے ہیں۔",
+        "data": {
+          "odometer_entity": "اوڈومیٹر سینسر",
+          "tracker_entity": "GPS ٹریکر",
+          "soc_entity": "بیٹری لیول سینسر (SoC %)",
+          "range_entity": "برقی رینج سینسر",
+          "battery_capacity_kwh": "قابل استعمال بیٹری گنجائش",
+          "inactivity_timeout_min": "غیر فعالیت کا ٹائم آؤٹ",
+          "min_trip_distance_km": "سفر کا کم از کم فاصلہ"
+        },
+        "data_description": {
+          "odometer_entity": "گاڑی کا اوڈومیٹر، مثلاً Mercedes me (mbapi2020) کا `sensor.…_odometer`۔ سفر اس کی تبدیلیوں پر شروع اور ختم ہوتے ہیں۔",
+          "tracker_entity": "گاڑی کا device_tracker، راستے اور آغاز/اختتام کے پتوں کے لیے استعمال ہوتا ہے۔",
+          "soc_entity": "چارج کی حالت % میں، ہر سفر میں استعمال شدہ توانائی کا حساب لگانے کے لیے۔",
+          "range_entity": "اختیاری۔",
+          "battery_capacity_kwh": "آپ کی گاڑی کی بیٹری کی قابل استعمال (خالص) گنجائش۔ اگر آپ کو معلوم نہیں تو README میں جدول دیکھیں۔",
+          "inactivity_timeout_min": "اوڈومیٹر میں اتنے منٹ تک کوئی تبدیلی نہ ہو تو سفر ختم ہو جاتا ہے۔",
+          "min_trip_distance_km": "اس سے چھوٹے سفر GPS/اوڈومیٹر کے شور کے طور پر رد کر دیے جاتے ہیں۔"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant میں اینٹیٹی نہیں ملی"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "اس ماہ کا فاصلہ"
+      },
+      "distance_year": {
+        "name": "اس سال کا فاصلہ"
+      },
+      "kwh_month": {
+        "name": "اس ماہ استعمال شدہ توانائی"
+      },
+      "avg_consumption": {
+        "name": "اس ماہ کی اوسط کھپت"
+      },
+      "total_trips": {
+        "name": "کل سفر"
+      },
+      "last_trip": {
+        "name": "آخری سفر"
+      },
+      "active_trip": {
+        "name": "جاری سفر",
+        "state": {
+          "active": "چل رہی ہے",
+          "idle": "پارک شدہ"
+        }
+      }
+    }
+  }
+}

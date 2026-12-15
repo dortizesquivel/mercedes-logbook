@@ -90,6 +90,7 @@ def coordinator(tmp_path_factory):
     coordinator._active_trip = None
     coordinator._config = CONFIG
     coordinator._sensors = []
+    coordinator._last_trip_cache = None
     coordinator._init_db()
     for start in ("2026-10-04T08:10:00+02:00", "2026-10-05T23:30:00+02:00", "2026-10-06T00:15:00+01:00"):
         coordinator._insert_trip(make_trip(start))

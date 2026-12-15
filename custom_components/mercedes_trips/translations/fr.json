@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Enregistre chaque trajet de votre Mercedes à partir des entités Mercedes me (mbapi2020). Si cette intégration est configurée, ses entités sont déjà sélectionnées ci-dessous.",
+        "data": {
+          "odometer_entity": "Capteur du compteur kilométrique",
+          "tracker_entity": "Traceur GPS",
+          "soc_entity": "Capteur du niveau de batterie (SoC %)",
+          "range_entity": "Capteur d'autonomie électrique",
+          "battery_capacity_kwh": "Capacité utile de la batterie",
+          "inactivity_timeout_min": "Délai d'inactivité",
+          "min_trip_distance_km": "Distance minimale d'un trajet"
+        },
+        "data_description": {
+          "odometer_entity": "Le compteur kilométrique de la voiture, par ex. `sensor.…_odometer` de Mercedes me (mbapi2020). Les trajets commencent et se terminent selon ses changements.",
+          "tracker_entity": "Le device_tracker de la voiture, utilisé pour l'itinéraire et les adresses de départ et d'arrivée.",
+          "soc_entity": "État de charge en %, utilisé pour calculer l'énergie consommée par chaque trajet.",
+          "range_entity": "Facultatif.",
+          "battery_capacity_kwh": "Capacité utile (nette) de la batterie de votre voiture. Consultez le tableau du README si vous ne la connaissez pas.",
+          "inactivity_timeout_min": "Un trajet se termine après ce nombre de minutes sans changement du compteur kilométrique.",
+          "min_trip_distance_km": "Les trajets plus courts sont ignorés, car considérés comme du bruit GPS ou du compteur."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "D'abord, MercedesME 2020",
+        "description": "Mercedes Logbook lit votre voiture depuis **MercedesME 2020** (mbapi2020), qui n'est pas encore installée.\n\n1. [Ouvrez MercedesME 2020 dans HACS]({hacs_url}), sélectionnez **Télécharger** et redémarrez Home Assistant.\n2. [Configurez-la]({setup_url}) avec votre compte Mercedes me.\n3. Ajoutez à nouveau Mercedes Logbook : les entités de votre voiture seront choisies pour vous.\n\nOu continuez pour choisir les entités vous-même."
+      },
+      "setup_mbapi2020": {
+        "title": "D'abord, MercedesME 2020",
+        "description": "Mercedes Logbook lit votre voiture depuis **MercedesME 2020** (mbapi2020), qui est installée mais pas encore configurée.\n\n1. [Configurez-la]({setup_url}) avec votre compte Mercedes me.\n2. Ajoutez à nouveau Mercedes Logbook : les entités de votre voiture seront choisies pour vous.\n\nOu continuez pour choisir les entités vous-même."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entité introuvable dans Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook est déjà configuré",
+      "single_instance_allowed": "Mercedes Logbook est déjà configuré ; il enregistre une seule voiture par instance de Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Les modifications s'appliquent immédiatement ; les trajets déjà enregistrés conservent leurs valeurs.",
+        "data": {
+          "odometer_entity": "Capteur du compteur kilométrique",
+          "tracker_entity": "Traceur GPS",
+          "soc_entity": "Capteur du niveau de batterie (SoC %)",
+          "range_entity": "Capteur d'autonomie électrique",
+          "battery_capacity_kwh": "Capacité utile de la batterie",
+          "inactivity_timeout_min": "Délai d'inactivité",
+          "min_trip_distance_km": "Distance minimale d'un trajet"
+        },
+        "data_description": {
+          "odometer_entity": "Le compteur kilométrique de la voiture, par ex. `sensor.…_odometer` de Mercedes me (mbapi2020). Les trajets commencent et se terminent selon ses changements.",
+          "tracker_entity": "Le device_tracker de la voiture, utilisé pour l'itinéraire et les adresses de départ et d'arrivée.",
+          "soc_entity": "État de charge en %, utilisé pour calculer l'énergie consommée par chaque trajet.",
+          "range_entity": "Facultatif.",
+          "battery_capacity_kwh": "Capacité utile (nette) de la batterie de votre voiture. Consultez le tableau du README si vous ne la connaissez pas.",
+          "inactivity_timeout_min": "Un trajet se termine après ce nombre de minutes sans changement du compteur kilométrique.",
+          "min_trip_distance_km": "Les trajets plus courts sont ignorés, car considérés comme du bruit GPS ou du compteur."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entité introuvable dans Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distance ce mois-ci"
+      },
+      "distance_year": {
+        "name": "Distance cette année"
+      },
+      "kwh_month": {
+        "name": "Énergie consommée ce mois-ci"
+      },
+      "avg_consumption": {
+        "name": "Consommation moyenne ce mois-ci"
+      },
+      "total_trips": {
+        "name": "Nombre total de trajets"
+      },
+      "last_trip": {
+        "name": "Dernier trajet"
+      },
+      "active_trip": {
+        "name": "Trajet en cours",
+        "state": {
+          "active": "En route",
+          "idle": "Stationnée"
+        }
+      }
+    }
+  }
+}

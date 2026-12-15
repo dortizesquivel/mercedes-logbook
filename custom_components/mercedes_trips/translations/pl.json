@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Rejestruje każdy przejazd Twojego Mercedesa na podstawie encji Mercedes me (mbapi2020). Jeśli ta integracja jest skonfigurowana, jej encje są już wybrane poniżej.",
+        "data": {
+          "odometer_entity": "Czujnik przebiegu",
+          "tracker_entity": "Lokalizator GPS",
+          "soc_entity": "Czujnik poziomu baterii (SoC %)",
+          "range_entity": "Czujnik zasięgu elektrycznego",
+          "battery_capacity_kwh": "Użyteczna pojemność baterii",
+          "inactivity_timeout_min": "Limit czasu bezczynności",
+          "min_trip_distance_km": "Minimalna długość przejazdu"
+        },
+        "data_description": {
+          "odometer_entity": "Licznik przebiegu samochodu, np. `sensor.…_odometer` z Mercedes me (mbapi2020). Przejazdy zaczynają się i kończą wraz z jego zmianami.",
+          "tracker_entity": "device_tracker samochodu, używany do trasy oraz adresów początkowych i końcowych.",
+          "soc_entity": "Stan naładowania w %, używany do obliczenia energii zużytej w każdym przejeździe.",
+          "range_entity": "Opcjonalnie.",
+          "battery_capacity_kwh": "Użyteczna (netto) pojemność baterii Twojego samochodu. Jeśli jej nie znasz, zajrzyj do tabeli w README.",
+          "inactivity_timeout_min": "Przejazd kończy się po tylu minutach bez zmiany przebiegu.",
+          "min_trip_distance_km": "Krótsze przejazdy są odrzucane jako szum GPS/licznika."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Najpierw MercedesME 2020",
+        "description": "Mercedes Logbook odczytuje dane Twojego samochodu z **MercedesME 2020** (mbapi2020), która nie jest jeszcze zainstalowana.\n\n1. [Otwórz MercedesME 2020 w HACS]({hacs_url}), wybierz **Pobierz** i uruchom ponownie Home Assistant.\n2. [Skonfiguruj ją]({setup_url}) za pomocą swojego konta Mercedes me.\n3. Dodaj ponownie Mercedes Logbook: encje Twojego samochodu zostaną wybrane automatycznie.\n\nMożesz też kontynuować i wybrać encje samodzielnie."
+      },
+      "setup_mbapi2020": {
+        "title": "Najpierw MercedesME 2020",
+        "description": "Mercedes Logbook odczytuje dane Twojego samochodu z **MercedesME 2020** (mbapi2020), która jest zainstalowana, ale jeszcze nieskonfigurowana.\n\n1. [Skonfiguruj ją]({setup_url}) za pomocą swojego konta Mercedes me.\n2. Dodaj ponownie Mercedes Logbook: encje Twojego samochodu zostaną wybrane automatycznie.\n\nMożesz też kontynuować i wybrać encje samodzielnie."
+      }
+    },
+    "error": {
+      "entity_not_found": "Nie znaleziono encji w Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook jest już skonfigurowany",
+      "single_instance_allowed": "Mercedes Logbook jest już skonfigurowany; rejestruje jeden samochód na instancję Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Zmiany obowiązują od razu; zapisane już przejazdy zachowują swoje wartości.",
+        "data": {
+          "odometer_entity": "Czujnik przebiegu",
+          "tracker_entity": "Lokalizator GPS",
+          "soc_entity": "Czujnik poziomu baterii (SoC %)",
+          "range_entity": "Czujnik zasięgu elektrycznego",
+          "battery_capacity_kwh": "Użyteczna pojemność baterii",
+          "inactivity_timeout_min": "Limit czasu bezczynności",
+          "min_trip_distance_km": "Minimalna długość przejazdu"
+        },
+        "data_description": {
+          "odometer_entity": "Licznik przebiegu samochodu, np. `sensor.…_odometer` z Mercedes me (mbapi2020). Przejazdy zaczynają się i kończą wraz z jego zmianami.",
+          "tracker_entity": "device_tracker samochodu, używany do trasy oraz adresów początkowych i końcowych.",
+          "soc_entity": "Stan naładowania w %, używany do obliczenia energii zużytej w każdym przejeździe.",
+          "range_entity": "Opcjonalnie.",
+          "battery_capacity_kwh": "Użyteczna (netto) pojemność baterii Twojego samochodu. Jeśli jej nie znasz, zajrzyj do tabeli w README.",
+          "inactivity_timeout_min": "Przejazd kończy się po tylu minutach bez zmiany przebiegu.",
+          "min_trip_distance_km": "Krótsze przejazdy są odrzucane jako szum GPS/licznika."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Nie znaleziono encji w Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Dystans w tym miesiącu"
+      },
+      "distance_year": {
+        "name": "Dystans w tym roku"
+      },
+      "kwh_month": {
+        "name": "Energia zużyta w tym miesiącu"
+      },
+      "avg_consumption": {
+        "name": "Średnie zużycie w tym miesiącu"
+      },
+      "total_trips": {
+        "name": "Łączna liczba przejazdów"
+      },
+      "last_trip": {
+        "name": "Ostatni przejazd"
+      },
+      "active_trip": {
+        "name": "Przejazd w toku",
+        "state": {
+          "active": "W trasie",
+          "idle": "Zaparkowany"
+        }
+      }
+    }
+  }
+}

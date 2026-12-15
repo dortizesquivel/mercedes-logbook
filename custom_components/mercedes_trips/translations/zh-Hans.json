@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "根据 Mercedes me (mbapi2020) 的实体记录您的 Mercedes 的每一次行程。如果已设置该集成，下方已自动选中其实体。",
+        "data": {
+          "odometer_entity": "里程表传感器",
+          "tracker_entity": "GPS 追踪器",
+          "soc_entity": "电池电量传感器 (SoC %)",
+          "range_entity": "纯电续航传感器",
+          "battery_capacity_kwh": "电池可用容量",
+          "inactivity_timeout_min": "无活动超时",
+          "min_trip_distance_km": "最短行程距离"
+        },
+        "data_description": {
+          "odometer_entity": "车辆的里程表，例如 Mercedes me (mbapi2020) 的 `sensor.…_odometer`。行程根据其变化开始和结束。",
+          "tracker_entity": "车辆的 device_tracker，用于记录路线以及出发和到达地址。",
+          "soc_entity": "电量百分比 (%)，用于计算每次行程消耗的能量。",
+          "range_entity": "可选。",
+          "battery_capacity_kwh": "车辆电池的可用（净）容量。如果不清楚，请查看 README 中的表格。",
+          "inactivity_timeout_min": "里程表在这么多分钟内没有变化时，行程结束。",
+          "min_trip_distance_km": "更短的行程会被视为 GPS/里程表噪声而丢弃。"
+        }
+      },
+      "install_mbapi2020": {
+        "title": "第一步：MercedesME 2020",
+        "description": "Mercedes Logbook 通过 **MercedesME 2020** (mbapi2020) 读取您的车辆数据，但该集成尚未安装。\n\n1. [在 HACS 中打开 MercedesME 2020]({hacs_url})，选择 **下载** 并重启 Home Assistant。\n2. 使用您的 Mercedes me 账户[进行设置]({setup_url})。\n3. 重新添加 Mercedes Logbook：系统会自动为您选择车辆的实体。\n\n或者继续，手动选择实体。"
+      },
+      "setup_mbapi2020": {
+        "title": "第一步：MercedesME 2020",
+        "description": "Mercedes Logbook 通过 **MercedesME 2020** (mbapi2020) 读取您的车辆数据，该集成已安装但尚未设置。\n\n1. 使用您的 Mercedes me 账户[进行设置]({setup_url})。\n2. 重新添加 Mercedes Logbook：系统会自动为您选择车辆的实体。\n\n或者继续，手动选择实体。"
+      }
+    },
+    "error": {
+      "entity_not_found": "在 Home Assistant 中找不到该实体"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook 已配置",
+      "single_instance_allowed": "Mercedes Logbook 已配置；每个 Home Assistant 只记录一辆车。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "更改立即生效；已记录的行程保留原有数值。",
+        "data": {
+          "odometer_entity": "里程表传感器",
+          "tracker_entity": "GPS 追踪器",
+          "soc_entity": "电池电量传感器 (SoC %)",
+          "range_entity": "纯电续航传感器",
+          "battery_capacity_kwh": "电池可用容量",
+          "inactivity_timeout_min": "无活动超时",
+          "min_trip_distance_km": "最短行程距离"
+        },
+        "data_description": {
+          "odometer_entity": "车辆的里程表，例如 Mercedes me (mbapi2020) 的 `sensor.…_odometer`。行程根据其变化开始和结束。",
+          "tracker_entity": "车辆的 device_tracker，用于记录路线以及出发和到达地址。",
+          "soc_entity": "电量百分比 (%)，用于计算每次行程消耗的能量。",
+          "range_entity": "可选。",
+          "battery_capacity_kwh": "车辆电池的可用（净）容量。如果不清楚，请查看 README 中的表格。",
+          "inactivity_timeout_min": "里程表在这么多分钟内没有变化时，行程结束。",
+          "min_trip_distance_km": "更短的行程会被视为 GPS/里程表噪声而丢弃。"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "在 Home Assistant 中找不到该实体"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "本月里程"
+      },
+      "distance_year": {
+        "name": "今年里程"
+      },
+      "kwh_month": {
+        "name": "本月耗电量"
+      },
+      "avg_consumption": {
+        "name": "本月平均电耗"
+      },
+      "total_trips": {
+        "name": "行程总数"
+      },
+      "last_trip": {
+        "name": "上次行程"
+      },
+      "active_trip": {
+        "name": "进行中的行程",
+        "state": {
+          "active": "行驶中",
+          "idle": "已停车"
+        }
+      }
+    }
+  }
+}

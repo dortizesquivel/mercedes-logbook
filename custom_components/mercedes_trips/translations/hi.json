@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Mercedes me (mbapi2020) एंटिटी से आपकी Mercedes की हर यात्रा दर्ज करता है। अगर वह इंटीग्रेशन सेट अप है, तो उसकी एंटिटी नीचे पहले से चुनी हुई हैं।",
+        "data": {
+          "odometer_entity": "ओडोमीटर सेंसर",
+          "tracker_entity": "GPS ट्रैकर",
+          "soc_entity": "बैटरी स्तर सेंसर (SoC %)",
+          "range_entity": "इलेक्ट्रिक रेंज सेंसर",
+          "battery_capacity_kwh": "उपयोग योग्य बैटरी क्षमता",
+          "inactivity_timeout_min": "निष्क्रियता टाइमआउट",
+          "min_trip_distance_km": "न्यूनतम यात्रा दूरी"
+        },
+        "data_description": {
+          "odometer_entity": "कार का ओडोमीटर, जैसे Mercedes me (mbapi2020) का `sensor.…_odometer`। यात्राएँ इसके बदलने पर शुरू और खत्म होती हैं।",
+          "tracker_entity": "कार का device_tracker, जिसका उपयोग रूट और शुरुआत/अंत के पतों के लिए होता है।",
+          "soc_entity": "चार्ज की स्थिति % में, जिससे हर यात्रा में लगी ऊर्जा निकाली जाती है।",
+          "range_entity": "वैकल्पिक।",
+          "battery_capacity_kwh": "आपकी कार की बैटरी की उपयोग योग्य (नेट) क्षमता। अगर आपको नहीं पता, तो README में तालिका देखें।",
+          "inactivity_timeout_min": "ओडोमीटर में इतने मिनट तक बदलाव न होने पर यात्रा खत्म हो जाती है।",
+          "min_trip_distance_km": "इससे छोटी यात्राएँ GPS/ओडोमीटर का शोर मानकर हटा दी जाती हैं।"
+        }
+      },
+      "install_mbapi2020": {
+        "title": "पहले, MercedesME 2020",
+        "description": "Mercedes Logbook आपकी कार की जानकारी **MercedesME 2020** (mbapi2020) से पढ़ता है, जो अभी इंस्टॉल नहीं है।\n\n1. [HACS में MercedesME 2020 खोलें]({hacs_url}), **Download** चुनें और Home Assistant रीस्टार्ट करें।\n2. अपने Mercedes me खाते से [इसे सेट अप करें]({setup_url})।\n3. Mercedes Logbook फिर से जोड़ें: आपकी कार की एंटिटी अपने-आप चुन ली जाएँगी।\n\nया एंटिटी खुद चुनने के लिए जारी रखें।"
+      },
+      "setup_mbapi2020": {
+        "title": "पहले, MercedesME 2020",
+        "description": "Mercedes Logbook आपकी कार की जानकारी **MercedesME 2020** (mbapi2020) से पढ़ता है, जो इंस्टॉल है लेकिन अभी सेट अप नहीं है।\n\n1. अपने Mercedes me खाते से [इसे सेट अप करें]({setup_url})।\n2. Mercedes Logbook फिर से जोड़ें: आपकी कार की एंटिटी अपने-आप चुन ली जाएँगी।\n\nया एंटिटी खुद चुनने के लिए जारी रखें।"
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant में एंटिटी नहीं मिली"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook पहले से सेट अप है",
+      "single_instance_allowed": "Mercedes Logbook पहले से सेट अप है; यह हर Home Assistant में एक ही कार दर्ज करता है।"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "बदलाव तुरंत लागू होते हैं; पहले से दर्ज यात्राओं के मान नहीं बदलते।",
+        "data": {
+          "odometer_entity": "ओडोमीटर सेंसर",
+          "tracker_entity": "GPS ट्रैकर",
+          "soc_entity": "बैटरी स्तर सेंसर (SoC %)",
+          "range_entity": "इलेक्ट्रिक रेंज सेंसर",
+          "battery_capacity_kwh": "उपयोग योग्य बैटरी क्षमता",
+          "inactivity_timeout_min": "निष्क्रियता टाइमआउट",
+          "min_trip_distance_km": "न्यूनतम यात्रा दूरी"
+        },
+        "data_description": {
+          "odometer_entity": "कार का ओडोमीटर, जैसे Mercedes me (mbapi2020) का `sensor.…_odometer`। यात्राएँ इसके बदलने पर शुरू और खत्म होती हैं।",
+          "tracker_entity": "कार का device_tracker, जिसका उपयोग रूट और शुरुआत/अंत के पतों के लिए होता है।",
+          "soc_entity": "चार्ज की स्थिति % में, जिससे हर यात्रा में लगी ऊर्जा निकाली जाती है।",
+          "range_entity": "वैकल्पिक।",
+          "battery_capacity_kwh": "आपकी कार की बैटरी की उपयोग योग्य (नेट) क्षमता। अगर आपको नहीं पता, तो README में तालिका देखें।",
+          "inactivity_timeout_min": "ओडोमीटर में इतने मिनट तक बदलाव न होने पर यात्रा खत्म हो जाती है।",
+          "min_trip_distance_km": "इससे छोटी यात्राएँ GPS/ओडोमीटर का शोर मानकर हटा दी जाती हैं।"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant में एंटिटी नहीं मिली"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "इस महीने की दूरी"
+      },
+      "distance_year": {
+        "name": "इस साल की दूरी"
+      },
+      "kwh_month": {
+        "name": "इस महीने खर्च हुई ऊर्जा"
+      },
+      "avg_consumption": {
+        "name": "इस महीने की औसत खपत"
+      },
+      "total_trips": {
+        "name": "कुल यात्राएँ"
+      },
+      "last_trip": {
+        "name": "आखिरी यात्रा"
+      },
+      "active_trip": {
+        "name": "जारी यात्रा",
+        "state": {
+          "active": "चल रही है",
+          "idle": "पार्क है"
+        }
+      }
+    }
+  }
+}

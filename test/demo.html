@@ -163,7 +163,11 @@
         const hour = iso => new Date(iso).getHours();
         const trips = MOCK_TRIPS.filter(t => (!s || local(t.start_time) >= s) && (!e || local(t.start_time) <= e)
           && hour(t.start_time) >= hs && hour(t.start_time) <= he);
-        return new Promise(r => setTimeout(() => r({ trips, active_trip: window.demoActiveTrip || null, live: LIVE }), 250));
+        // Parked where the newest trip ended, since it ended.
+        const last = MOCK_TRIPS[0];
+        const parked = window.demoActiveTrip ? null
+          : { since: last.end_time, lat: last.end_lat, lon: last.end_lon, address: last.end_address };
+        return new Promise(r => setTimeout(() => r({ trips, active_trip: window.demoActiveTrip || null, live: { ...LIVE, parked } }), 250));
       }
       if (url.pathname.endsWith("/mercedes_trips/totals")) {
         return Promise.resolve({ trip_count: 9, distance_km: 268.4, kwh_used: 51.2 });

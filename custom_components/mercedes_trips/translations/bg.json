@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Записва всяко пътуване на вашия Mercedes чрез обектите на Mercedes me (mbapi2020). Ако тази интеграция е настроена, нейните обекти вече са избрани по-долу.",
+        "data": {
+          "odometer_entity": "Сензор за одометър",
+          "tracker_entity": "GPS тракер",
+          "soc_entity": "Сензор за ниво на батерията (SoC %)",
+          "range_entity": "Сензор за електрически пробег",
+          "battery_capacity_kwh": "Полезен капацитет на батерията",
+          "inactivity_timeout_min": "Време за неактивност",
+          "min_trip_distance_km": "Минимално разстояние на пътуване"
+        },
+        "data_description": {
+          "odometer_entity": "Одометърът на колата, напр. `sensor.…_odometer` от Mercedes me (mbapi2020). Пътуванията започват и завършват според промените му.",
+          "tracker_entity": "device_tracker на колата, използван за маршрута и адресите на тръгване и пристигане.",
+          "soc_entity": "Ниво на заряд в %, използвано за изчисляване на енергията за всяко пътуване.",
+          "range_entity": "По избор.",
+          "battery_capacity_kwh": "Полезният (нетен) капацитет на батерията на вашата кола. Ако не го знаете, вижте таблицата в README.",
+          "inactivity_timeout_min": "Пътуването приключва, ако одометърът не се промени в продължение на толкова минути.",
+          "min_trip_distance_km": "По-кратките пътувания се отхвърлят като шум от GPS/одометъра."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Първо MercedesME 2020",
+        "description": "Mercedes Logbook чете данните на колата ви от интеграцията **MercedesME 2020** (mbapi2020), която все още не е инсталирана.\n\n1. [Отворете MercedesME 2020 в HACS]({hacs_url}), изберете **Изтегляне** и рестартирайте Home Assistant.\n2. [Настройте я]({setup_url}) с профила си в Mercedes me.\n3. Добавете отново Mercedes Logbook: обектите на колата ви ще бъдат избрани автоматично.\n\nИли продължете, за да изберете обектите сами."
+      },
+      "setup_mbapi2020": {
+        "title": "Първо MercedesME 2020",
+        "description": "Mercedes Logbook чете данните на колата ви от интеграцията **MercedesME 2020** (mbapi2020), която е инсталирана, но все още не е настроена.\n\n1. [Настройте я]({setup_url}) с профила си в Mercedes me.\n2. Добавете отново Mercedes Logbook: обектите на колата ви ще бъдат избрани автоматично.\n\nИли продължете, за да изберете обектите сами."
+      }
+    },
+    "error": {
+      "entity_not_found": "Обектът не е намерен в Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook вече е настроен",
+      "single_instance_allowed": "Mercedes Logbook вече е настроен; той води дневник на една кола за всеки Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Промените се прилагат веднага; вече записаните пътувания запазват стойностите си.",
+        "data": {
+          "odometer_entity": "Сензор за одометър",
+          "tracker_entity": "GPS тракер",
+          "soc_entity": "Сензор за ниво на батерията (SoC %)",
+          "range_entity": "Сензор за електрически пробег",
+          "battery_capacity_kwh": "Полезен капацитет на батерията",
+          "inactivity_timeout_min": "Време за неактивност",
+          "min_trip_distance_km": "Минимално разстояние на пътуване"
+        },
+        "data_description": {
+          "odometer_entity": "Одометърът на колата, напр. `sensor.…_odometer` от Mercedes me (mbapi2020). Пътуванията започват и завършват според промените му.",
+          "tracker_entity": "device_tracker на колата, използван за маршрута и адресите на тръгване и пристигане.",
+          "soc_entity": "Ниво на заряд в %, използвано за изчисляване на енергията за всяко пътуване.",
+          "range_entity": "По избор.",
+          "battery_capacity_kwh": "Полезният (нетен) капацитет на батерията на вашата кола. Ако не го знаете, вижте таблицата в README.",
+          "inactivity_timeout_min": "Пътуването приключва, ако одометърът не се промени в продължение на толкова минути.",
+          "min_trip_distance_km": "По-кратките пътувания се отхвърлят като шум от GPS/одометъра."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Обектът не е намерен в Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Разстояние този месец"
+      },
+      "distance_year": {
+        "name": "Разстояние тази година"
+      },
+      "kwh_month": {
+        "name": "Изразходвана енергия този месец"
+      },
+      "avg_consumption": {
+        "name": "Среден разход този месец"
+      },
+      "total_trips": {
+        "name": "Общо пътувания"
+      },
+      "last_trip": {
+        "name": "Последно пътуване"
+      },
+      "active_trip": {
+        "name": "Текущо пътуване",
+        "state": {
+          "active": "В движение",
+          "idle": "Паркиран"
+        }
+      }
+    }
+  }
+}

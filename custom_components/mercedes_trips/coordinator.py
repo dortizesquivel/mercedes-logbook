@@ -669,7 +669,9 @@ class TripCoordinator:
 
         completed = {
             "start_time": trip["start_time"],
-            "end_time": now_iso,
+            # When the car stopped, not now: the trip only closes after the
+            # inactivity timeout, which would add those minutes to it.
+            "end_time": trip.get("last_movement") or now_iso,
             "start_odometer": start_odo,
             "end_odometer": end_odo,
             "distance_km": distance_km,
@@ -707,6 +709,23 @@ class TripCoordinator:
     @property
     def active_trip(self) -> dict | None:
         return self._active_trip
+
+    @property
+    def parked(self) -> dict | None:
+        """Where and since when the car is parked: the end of the last trip.
+
+        None while a trip is in progress. The card only trusts it while the
+        car is still near that spot, as a short move isn't logged as a trip.
+        """
+        last = self._last_trip_cache
+        if self._active_trip or not last or not last.get("end_time"):
+            return None
+        return {
+            "since": last["end_time"],
+            "lat": last.get("end_lat"),
+            "lon": last.get("end_lon"),
+            "address": last.get("end_address") or None,
+        }
 
     @property
     def live_entities(self) -> dict:

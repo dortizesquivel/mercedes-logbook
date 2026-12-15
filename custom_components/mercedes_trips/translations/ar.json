@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "يسجّل كل رحلات سيارتك Mercedes من كيانات Mercedes me (mbapi2020). إذا كان هذا التكامل مُعدًّا، فكياناته محددة مسبقًا أدناه.",
+        "data": {
+          "odometer_entity": "مستشعر عداد المسافات",
+          "tracker_entity": "متتبع GPS",
+          "soc_entity": "مستشعر مستوى البطارية (SoC %)",
+          "range_entity": "مستشعر المدى الكهربائي",
+          "battery_capacity_kwh": "سعة البطارية القابلة للاستخدام",
+          "inactivity_timeout_min": "مهلة عدم النشاط",
+          "min_trip_distance_km": "الحد الأدنى لمسافة الرحلة"
+        },
+        "data_description": {
+          "odometer_entity": "عداد مسافات السيارة، مثل `sensor.…_odometer` من Mercedes me (mbapi2020). تبدأ الرحلات وتنتهي بناءً على تغيّراته.",
+          "tracker_entity": "كيان device_tracker الخاص بالسيارة، ويُستخدم للمسار ولعناوين البداية والنهاية.",
+          "soc_entity": "حالة الشحن بالنسبة المئوية (%)، وتُستخدم لحساب الطاقة التي استهلكتها كل رحلة.",
+          "range_entity": "اختياري.",
+          "battery_capacity_kwh": "السعة الصافية القابلة للاستخدام لبطارية سيارتك. راجع الجدول في README إذا كنت لا تعرفها.",
+          "inactivity_timeout_min": "تنتهي الرحلة بعد هذا العدد من الدقائق دون تغيّر في عداد المسافات.",
+          "min_trip_distance_km": "تُستبعد الرحلات الأقصر من ذلك باعتبارها تشويشًا من GPS أو عداد المسافات."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "أولًا، MercedesME 2020",
+        "description": "يقرأ Mercedes Logbook سيارتك من **MercedesME 2020** (mbapi2020)، وهو غير مثبّت بعد.\n\n1. [افتح MercedesME 2020 في HACS]({hacs_url})، واختر **Download** ثم أعد تشغيل Home Assistant.\n2. [أعدّه]({setup_url}) باستخدام حسابك في Mercedes me.\n3. أضف Mercedes Logbook مرة أخرى: ستُحدَّد كيانات سيارتك تلقائيًا.\n\nأو تابع لتختار الكيانات بنفسك."
+      },
+      "setup_mbapi2020": {
+        "title": "أولًا، MercedesME 2020",
+        "description": "يقرأ Mercedes Logbook سيارتك من **MercedesME 2020** (mbapi2020)، وهو مثبّت لكنه لم يُعَدّ بعد.\n\n1. [أعدّه]({setup_url}) باستخدام حسابك في Mercedes me.\n2. أضف Mercedes Logbook مرة أخرى: ستُحدَّد كيانات سيارتك تلقائيًا.\n\nأو تابع لتختار الكيانات بنفسك."
+      }
+    },
+    "error": {
+      "entity_not_found": "الكيان غير موجود في Home Assistant"
+    },
+    "abort": {
+      "already_configured": "تم إعداد Mercedes Logbook بالفعل",
+      "single_instance_allowed": "تم إعداد Mercedes Logbook بالفعل؛ فهو يسجّل سيارة واحدة لكل Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "تُطبَّق التغييرات فورًا؛ وتحتفظ الرحلات المسجّلة سابقًا بقيمها.",
+        "data": {
+          "odometer_entity": "مستشعر عداد المسافات",
+          "tracker_entity": "متتبع GPS",
+          "soc_entity": "مستشعر مستوى البطارية (SoC %)",
+          "range_entity": "مستشعر المدى الكهربائي",
+          "battery_capacity_kwh": "سعة البطارية القابلة للاستخدام",
+          "inactivity_timeout_min": "مهلة عدم النشاط",
+          "min_trip_distance_km": "الحد الأدنى لمسافة الرحلة"
+        },
+        "data_description": {
+          "odometer_entity": "عداد مسافات السيارة، مثل `sensor.…_odometer` من Mercedes me (mbapi2020). تبدأ الرحلات وتنتهي بناءً على تغيّراته.",
+          "tracker_entity": "كيان device_tracker الخاص بالسيارة، ويُستخدم للمسار ولعناوين البداية والنهاية.",
+          "soc_entity": "حالة الشحن بالنسبة المئوية (%)، وتُستخدم لحساب الطاقة التي استهلكتها كل رحلة.",
+          "range_entity": "اختياري.",
+          "battery_capacity_kwh": "السعة الصافية القابلة للاستخدام لبطارية سيارتك. راجع الجدول في README إذا كنت لا تعرفها.",
+          "inactivity_timeout_min": "تنتهي الرحلة بعد هذا العدد من الدقائق دون تغيّر في عداد المسافات.",
+          "min_trip_distance_km": "تُستبعد الرحلات الأقصر من ذلك باعتبارها تشويشًا من GPS أو عداد المسافات."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "الكيان غير موجود في Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "المسافة هذا الشهر"
+      },
+      "distance_year": {
+        "name": "المسافة هذا العام"
+      },
+      "kwh_month": {
+        "name": "الطاقة المستهلكة هذا الشهر"
+      },
+      "avg_consumption": {
+        "name": "متوسط الاستهلاك هذا الشهر"
+      },
+      "total_trips": {
+        "name": "إجمالي الرحلات"
+      },
+      "last_trip": {
+        "name": "آخر رحلة"
+      },
+      "active_trip": {
+        "name": "الرحلة الجارية",
+        "state": {
+          "active": "في الطريق",
+          "idle": "متوقفة"
+        }
+      }
+    }
+  }
+}

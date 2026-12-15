@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Registras ĉiun veturon de via Mercedes per la estaĵoj de Mercedes me (mbapi2020). Se tiu integraĵo estas agordita, ĝiaj estaĵoj jam estas elektitaj sube.",
+        "data": {
+          "odometer_entity": "Odometra sensilo",
+          "tracker_entity": "GPS-spurilo",
+          "soc_entity": "Sensilo de baterinivelo (SoC %)",
+          "range_entity": "Sensilo de elektra aŭtonomio",
+          "battery_capacity_kwh": "Uzebla kapacito de la baterio",
+          "inactivity_timeout_min": "Tempolimo de neaktiveco",
+          "min_trip_distance_km": "Minimuma veturdistanco"
+        },
+        "data_description": {
+          "odometer_entity": "La odometro de la aŭto, ekz. `sensor.…_odometer` de Mercedes me (mbapi2020). Veturoj komenciĝas kaj finiĝas laŭ ĝiaj ŝanĝoj.",
+          "tracker_entity": "La device_tracker de la aŭto, uzata por la itinero kaj la adresoj de ekiro kaj alveno.",
+          "soc_entity": "Ŝargonivelo en %, uzata por kalkuli la energion de ĉiu veturo.",
+          "range_entity": "Nedeviga.",
+          "battery_capacity_kwh": "Uzebla (neta) kapacito de la baterio de via aŭto. Se vi ne konas ĝin, vidu la tabelon en la README.",
+          "inactivity_timeout_min": "Veturo finiĝas post tiom da minutoj sen ŝanĝo de la odometro.",
+          "min_trip_distance_km": "Pli mallongaj veturoj estas forĵetataj kiel GPS/odometra bruo."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Unue, MercedesME 2020",
+        "description": "Mercedes Logbook legas vian aŭton el **MercedesME 2020** (mbapi2020), kiu ankoraŭ ne estas instalita.\n\n1. [Malfermu MercedesME 2020 en HACS]({hacs_url}), elektu **Download** kaj restartigu Home Assistant.\n2. [Agordu ĝin]({setup_url}) per via Mercedes me-konto.\n3. Aldonu Mercedes Logbook denove: la estaĵoj de via aŭto estos elektitaj por vi.\n\nAŭ daŭrigu por mem elekti la estaĵojn."
+      },
+      "setup_mbapi2020": {
+        "title": "Unue, MercedesME 2020",
+        "description": "Mercedes Logbook legas vian aŭton el **MercedesME 2020** (mbapi2020), kiu estas instalita sed ankoraŭ ne agordita.\n\n1. [Agordu ĝin]({setup_url}) per via Mercedes me-konto.\n2. Aldonu Mercedes Logbook denove: la estaĵoj de via aŭto estos elektitaj por vi.\n\nAŭ daŭrigu por mem elekti la estaĵojn."
+      }
+    },
+    "error": {
+      "entity_not_found": "Estaĵo ne trovita en Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook jam estas agordita",
+      "single_instance_allowed": "Mercedes Logbook jam estas agordita; ĝi registras unu aŭton po Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Ŝanĝoj validas tuj; jam registritaj veturoj konservas siajn valorojn.",
+        "data": {
+          "odometer_entity": "Odometra sensilo",
+          "tracker_entity": "GPS-spurilo",
+          "soc_entity": "Sensilo de baterinivelo (SoC %)",
+          "range_entity": "Sensilo de elektra aŭtonomio",
+          "battery_capacity_kwh": "Uzebla kapacito de la baterio",
+          "inactivity_timeout_min": "Tempolimo de neaktiveco",
+          "min_trip_distance_km": "Minimuma veturdistanco"
+        },
+        "data_description": {
+          "odometer_entity": "La odometro de la aŭto, ekz. `sensor.…_odometer` de Mercedes me (mbapi2020). Veturoj komenciĝas kaj finiĝas laŭ ĝiaj ŝanĝoj.",
+          "tracker_entity": "La device_tracker de la aŭto, uzata por la itinero kaj la adresoj de ekiro kaj alveno.",
+          "soc_entity": "Ŝargonivelo en %, uzata por kalkuli la energion de ĉiu veturo.",
+          "range_entity": "Nedeviga.",
+          "battery_capacity_kwh": "Uzebla (neta) kapacito de la baterio de via aŭto. Se vi ne konas ĝin, vidu la tabelon en la README.",
+          "inactivity_timeout_min": "Veturo finiĝas post tiom da minutoj sen ŝanĝo de la odometro.",
+          "min_trip_distance_km": "Pli mallongaj veturoj estas forĵetataj kiel GPS/odometra bruo."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Estaĵo ne trovita en Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distanco ĉi-monate"
+      },
+      "distance_year": {
+        "name": "Distanco ĉi-jare"
+      },
+      "kwh_month": {
+        "name": "Energio uzita ĉi-monate"
+      },
+      "avg_consumption": {
+        "name": "Meza konsumo ĉi-monate"
+      },
+      "total_trips": {
+        "name": "Veturoj entute"
+      },
+      "last_trip": {
+        "name": "Lasta veturo"
+      },
+      "active_trip": {
+        "name": "Nuna veturo",
+        "state": {
+          "active": "Veturanta",
+          "idle": "Parkumita"
+        }
+      }
+    }
+  }
+}

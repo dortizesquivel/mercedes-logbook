@@ -36,7 +36,8 @@ async def test_login_required(hass: HomeAssistant, setup_integration, hass_clien
     assert (await client.get(path)).status == 401
 
 
-async def test_list(hass: HomeAssistant, trips, hass_client):
+async def test_list(hass: HomeAssistant, setup_integration, trips, hass_client):
+    await coordinator_of(hass, setup_integration)._refresh_cache()  # as closing a trip does
     client = await hass_client()
     resp = await client.get(TRIPS)
     assert resp.status == 200
@@ -49,6 +50,9 @@ async def test_list(hass: HomeAssistant, trips, hass_client):
     live = body["live"]
     assert {k: live[k] for k in ("tracker", "soc", "range")} == {"tracker": TRACKER, "soc": SOC, "range": RANGE}
     assert hass.states.get(live["active_trip"]).state == "idle"  # the integration's "trip in progress" sensor
+    # Parked where the last trip ended, since it ended.
+    assert live["parked"]["since"] == body["trips"][0]["end_time"]
+    assert live["parked"]["address"] == body["trips"][0]["end_address"]
 
 
 async def test_live_without_a_range_entity(hass: HomeAssistant, extra_js_urls, aioclient_mock, hass_client):

@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Hâldt elke rit fan jo Mercedes by út de entiteiten fan Mercedes me (mbapi2020). As dy yntegraasje ynsteld is, binne de entiteiten dêrfan hjirûnder al selektearre.",
+        "data": {
+          "odometer_entity": "Kilometertellersensor",
+          "tracker_entity": "GPS-tracker",
+          "soc_entity": "Batterijnivosensor (SoC %)",
+          "range_entity": "Sensor foar elektrysk berik",
+          "battery_capacity_kwh": "Brûkbere batterijkapasiteit",
+          "inactivity_timeout_min": "Tiidlimyt by ynaktiviteit",
+          "min_trip_distance_km": "Minimale ritôfstân"
+        },
+        "data_description": {
+          "odometer_entity": "De kilometerteller fan de auto, bygelyks `sensor.…_odometer` fan Mercedes me (mbapi2020). Ritten begjinne en einigje as dy feroaret.",
+          "tracker_entity": "De device_tracker fan de auto, brûkt foar de rûte en de begjin- en einadressen.",
+          "soc_entity": "Laadnivo yn %, brûkt om de enerzjy te berekkenjen dy't elke rit brûkt hat.",
+          "range_entity": "Opsjoneel.",
+          "battery_capacity_kwh": "Brûkbere (netto) kapasiteit fan de batterij fan jo auto. Sjoch de tabel yn de README as jo it net witte.",
+          "inactivity_timeout_min": "In rit einiget nei safolle minuten sûnder dat de kilometerteller feroaret.",
+          "min_trip_distance_km": "Koartere ritten wurde ôfwiisd as rûs fan GPS/kilometerteller."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Earst MercedesME 2020",
+        "description": "Mercedes Logbook lêst jo auto út **MercedesME 2020** (mbapi2020), dat noch net ynstallearre is.\n\n1. [Iepenje MercedesME 2020 yn HACS]({hacs_url}), selektearje **Download** en start Home Assistant opnij.\n2. [Stel it yn]({setup_url}) mei jo Mercedes me-account.\n3. Foegje Mercedes Logbook opnij ta: de entiteiten fan jo auto wurde foar jo selektearre.\n\nOf gean troch om de entiteiten sels te selektearjen."
+      },
+      "setup_mbapi2020": {
+        "title": "Earst MercedesME 2020",
+        "description": "Mercedes Logbook lêst jo auto út **MercedesME 2020** (mbapi2020), dat ynstallearre is mar noch net ynsteld.\n\n1. [Stel it yn]({setup_url}) mei jo Mercedes me-account.\n2. Foegje Mercedes Logbook opnij ta: de entiteiten fan jo auto wurde foar jo selektearre.\n\nOf gean troch om de entiteiten sels te selektearjen."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteit net fûn yn Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook is al ynsteld",
+      "single_instance_allowed": "Mercedes Logbook is al ynsteld; it hâldt ien auto per Home Assistant by."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Wizigings jilde daliks; ritten dy't al registrearre binne, hâlde harren wearden.",
+        "data": {
+          "odometer_entity": "Kilometertellersensor",
+          "tracker_entity": "GPS-tracker",
+          "soc_entity": "Batterijnivosensor (SoC %)",
+          "range_entity": "Sensor foar elektrysk berik",
+          "battery_capacity_kwh": "Brûkbere batterijkapasiteit",
+          "inactivity_timeout_min": "Tiidlimyt by ynaktiviteit",
+          "min_trip_distance_km": "Minimale ritôfstân"
+        },
+        "data_description": {
+          "odometer_entity": "De kilometerteller fan de auto, bygelyks `sensor.…_odometer` fan Mercedes me (mbapi2020). Ritten begjinne en einigje as dy feroaret.",
+          "tracker_entity": "De device_tracker fan de auto, brûkt foar de rûte en de begjin- en einadressen.",
+          "soc_entity": "Laadnivo yn %, brûkt om de enerzjy te berekkenjen dy't elke rit brûkt hat.",
+          "range_entity": "Opsjoneel.",
+          "battery_capacity_kwh": "Brûkbere (netto) kapasiteit fan de batterij fan jo auto. Sjoch de tabel yn de README as jo it net witte.",
+          "inactivity_timeout_min": "In rit einiget nei safolle minuten sûnder dat de kilometerteller feroaret.",
+          "min_trip_distance_km": "Koartere ritten wurde ôfwiisd as rûs fan GPS/kilometerteller."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteit net fûn yn Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Ofstân dizze moanne"
+      },
+      "distance_year": {
+        "name": "Ofstân dit jier"
+      },
+      "kwh_month": {
+        "name": "Enerzjyferbrûk dizze moanne"
+      },
+      "avg_consumption": {
+        "name": "Gemiddeld ferbrûk dizze moanne"
+      },
+      "total_trips": {
+        "name": "Totaal oantal ritten"
+      },
+      "last_trip": {
+        "name": "Lêste rit"
+      },
+      "active_trip": {
+        "name": "Rit oan 'e gong",
+        "state": {
+          "active": "Underweis",
+          "idle": "Parkearre"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "همهٔ سفرهای Mercedes شما را از موجودیت‌های Mercedes me (mbapi2020) ثبت می‌کند. اگر آن ادغام راه‌اندازی شده باشد، موجودیت‌هایش از قبل در زیر انتخاب شده‌اند.",
+        "data": {
+          "odometer_entity": "حسگر کیلومترشمار",
+          "tracker_entity": "ردیاب GPS",
+          "soc_entity": "حسگر سطح باتری (SoC %)",
+          "range_entity": "حسگر برد برقی",
+          "battery_capacity_kwh": "ظرفیت قابل استفادهٔ باتری",
+          "inactivity_timeout_min": "مهلت عدم فعالیت",
+          "min_trip_distance_km": "حداقل مسافت سفر"
+        },
+        "data_description": {
+          "odometer_entity": "کیلومترشمار خودرو، مثلاً `sensor.…_odometer` از Mercedes me (mbapi2020). سفرها با تغییرات آن شروع و تمام می‌شوند.",
+          "tracker_entity": "device_tracker خودرو، برای مسیر و نشانی‌های مبدأ و مقصد استفاده می‌شود.",
+          "soc_entity": "وضعیت شارژ به %، برای محاسبهٔ انرژی مصرفی هر سفر استفاده می‌شود.",
+          "range_entity": "اختیاری.",
+          "battery_capacity_kwh": "ظرفیت قابل استفادهٔ (خالص) باتری خودروی شما. اگر آن را نمی‌دانید، جدول README را ببینید.",
+          "inactivity_timeout_min": "سفر پس از این تعداد دقیقه بدون تغییر کیلومترشمار پایان می‌یابد.",
+          "min_trip_distance_km": "سفرهای کوتاه‌تر به‌عنوان نویز GPS/کیلومترشمار کنار گذاشته می‌شوند."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "ابتدا MercedesME 2020",
+        "description": "Mercedes Logbook اطلاعات خودروی شما را از **MercedesME 2020** (mbapi2020) می‌خواند که هنوز نصب نشده است.\n\n1. [MercedesME 2020 را در HACS باز کنید]({hacs_url})، **Download** را انتخاب کنید و Home Assistant را دوباره راه‌اندازی کنید.\n2. با حساب Mercedes me خود [آن را راه‌اندازی کنید]({setup_url}).\n3. Mercedes Logbook را دوباره اضافه کنید: موجودیت‌های خودروی شما خودکار انتخاب می‌شوند.\n\nیا ادامه دهید تا موجودیت‌ها را خودتان انتخاب کنید."
+      },
+      "setup_mbapi2020": {
+        "title": "ابتدا MercedesME 2020",
+        "description": "Mercedes Logbook اطلاعات خودروی شما را از **MercedesME 2020** (mbapi2020) می‌خواند که نصب شده اما هنوز راه‌اندازی نشده است.\n\n1. با حساب Mercedes me خود [آن را راه‌اندازی کنید]({setup_url}).\n2. Mercedes Logbook را دوباره اضافه کنید: موجودیت‌های خودروی شما خودکار انتخاب می‌شوند.\n\nیا ادامه دهید تا موجودیت‌ها را خودتان انتخاب کنید."
+      }
+    },
+    "error": {
+      "entity_not_found": "موجودیت در Home Assistant یافت نشد"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook از قبل راه‌اندازی شده است",
+      "single_instance_allowed": "Mercedes Logbook از قبل راه‌اندازی شده است؛ در هر Home Assistant فقط یک خودرو ثبت می‌شود."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "تغییرات بلافاصله اعمال می‌شوند؛ سفرهای ثبت‌شده مقادیر خود را حفظ می‌کنند.",
+        "data": {
+          "odometer_entity": "حسگر کیلومترشمار",
+          "tracker_entity": "ردیاب GPS",
+          "soc_entity": "حسگر سطح باتری (SoC %)",
+          "range_entity": "حسگر برد برقی",
+          "battery_capacity_kwh": "ظرفیت قابل استفادهٔ باتری",
+          "inactivity_timeout_min": "مهلت عدم فعالیت",
+          "min_trip_distance_km": "حداقل مسافت سفر"
+        },
+        "data_description": {
+          "odometer_entity": "کیلومترشمار خودرو، مثلاً `sensor.…_odometer` از Mercedes me (mbapi2020). سفرها با تغییرات آن شروع و تمام می‌شوند.",
+          "tracker_entity": "device_tracker خودرو، برای مسیر و نشانی‌های مبدأ و مقصد استفاده می‌شود.",
+          "soc_entity": "وضعیت شارژ به %، برای محاسبهٔ انرژی مصرفی هر سفر استفاده می‌شود.",
+          "range_entity": "اختیاری.",
+          "battery_capacity_kwh": "ظرفیت قابل استفادهٔ (خالص) باتری خودروی شما. اگر آن را نمی‌دانید، جدول README را ببینید.",
+          "inactivity_timeout_min": "سفر پس از این تعداد دقیقه بدون تغییر کیلومترشمار پایان می‌یابد.",
+          "min_trip_distance_km": "سفرهای کوتاه‌تر به‌عنوان نویز GPS/کیلومترشمار کنار گذاشته می‌شوند."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "موجودیت در Home Assistant یافت نشد"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "مسافت این ماه"
+      },
+      "distance_year": {
+        "name": "مسافت امسال"
+      },
+      "kwh_month": {
+        "name": "انرژی مصرفی این ماه"
+      },
+      "avg_consumption": {
+        "name": "میانگین مصرف این ماه"
+      },
+      "total_trips": {
+        "name": "مجموع سفرها"
+      },
+      "last_trip": {
+        "name": "آخرین سفر"
+      },
+      "active_trip": {
+        "name": "سفر در جریان",
+        "state": {
+          "active": "در حال رانندگی",
+          "idle": "پارک‌شده"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Գրանցում է Ձեր Mercedes-ի յուրաքանչյուր ուղևորություն Mercedes me (mbapi2020) օբյեկտների միջոցով։ Եթե այդ ինտեգրումը կարգավորված է, դրա օբյեկտներն արդեն ընտրված են ստորև։",
+        "data": {
+          "odometer_entity": "Օդոմետրի սենսոր",
+          "tracker_entity": "GPS թրեքեր",
+          "soc_entity": "Մարտկոցի լիցքի սենսոր (SoC %)",
+          "range_entity": "Էլեկտրական ընթացքի պաշարի սենսոր",
+          "battery_capacity_kwh": "Մարտկոցի օգտակար տարողություն",
+          "inactivity_timeout_min": "Անգործության ժամանակի սահման",
+          "min_trip_distance_km": "Ուղևորության նվազագույն հեռավորություն"
+        },
+        "data_description": {
+          "odometer_entity": "Մեքենայի օդոմետրը, օր.՝ `sensor.…_odometer` Mercedes me (mbapi2020)-ից։ Ուղևորությունները սկսվում և ավարտվում են դրա փոփոխություններով։",
+          "tracker_entity": "Մեքենայի device_tracker-ը՝ երթուղու և մեկնման ու ժամանման հասցեների համար։",
+          "soc_entity": "Լիցքի մակարդակը %-ով՝ յուրաքանչյուր ուղևորության ծախսած էներգիան հաշվելու համար։",
+          "range_entity": "Ըստ ցանկության։",
+          "battery_capacity_kwh": "Ձեր մեքենայի մարտկոցի օգտակար (զուտ) տարողությունը։ Եթե չգիտեք այն, տեսեք README-ի աղյուսակը։",
+          "inactivity_timeout_min": "Ուղևորությունն ավարտվում է, եթե օդոմետրն այսքան րոպե չի փոխվում։",
+          "min_trip_distance_km": "Ավելի կարճ ուղևորությունները անտեսվում են որպես GPS/օդոմետրի աղմուկ։"
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Նախ՝ MercedesME 2020",
+        "description": "Mercedes Logbook-ը Ձեր մեքենայի տվյալները կարդում է **MercedesME 2020** (mbapi2020) ինտեգրումից, որը դեռ տեղադրված չէ։\n\n1. [Բացեք MercedesME 2020-ը HACS-ում]({hacs_url}), ընտրեք **Download** և վերագործարկեք Home Assistant-ը։\n2. [Կարգավորեք այն]({setup_url}) Ձեր Mercedes me հաշվով։\n3. Կրկին ավելացրեք Mercedes Logbook-ը. Ձեր մեքենայի օբյեկտները կընտրվեն ավտոմատ։\n\nԿամ շարունակեք՝ օբյեկտները ինքներդ ընտրելու համար։"
+      },
+      "setup_mbapi2020": {
+        "title": "Նախ՝ MercedesME 2020",
+        "description": "Mercedes Logbook-ը Ձեր մեքենայի տվյալները կարդում է **MercedesME 2020** (mbapi2020) ինտեգրումից, որը տեղադրված է, բայց դեռ կարգավորված չէ։\n\n1. [Կարգավորեք այն]({setup_url}) Ձեր Mercedes me հաշվով։\n2. Կրկին ավելացրեք Mercedes Logbook-ը. Ձեր մեքենայի օբյեկտները կընտրվեն ավտոմատ։\n\nԿամ շարունակեք՝ օբյեկտները ինքներդ ընտրելու համար։"
+      }
+    },
+    "error": {
+      "entity_not_found": "Օբյեկտը չի գտնվել Home Assistant-ում"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook-ն արդեն կարգավորված է",
+      "single_instance_allowed": "Mercedes Logbook-ն արդեն կարգավորված է։ Այն գրանցում է մեկ մեքենա մեկ Home Assistant-ում։"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Փոփոխությունները կիրառվում են անմիջապես։ Արդեն գրանցված ուղևորությունները պահպանում են իրենց արժեքները։",
+        "data": {
+          "odometer_entity": "Օդոմետրի սենսոր",
+          "tracker_entity": "GPS թրեքեր",
+          "soc_entity": "Մարտկոցի լիցքի սենսոր (SoC %)",
+          "range_entity": "Էլեկտրական ընթացքի պաշարի սենսոր",
+          "battery_capacity_kwh": "Մարտկոցի օգտակար տարողություն",
+          "inactivity_timeout_min": "Անգործության ժամանակի սահման",
+          "min_trip_distance_km": "Ուղևորության նվազագույն հեռավորություն"
+        },
+        "data_description": {
+          "odometer_entity": "Մեքենայի օդոմետրը, օր.՝ `sensor.…_odometer` Mercedes me (mbapi2020)-ից։ Ուղևորությունները սկսվում և ավարտվում են դրա փոփոխություններով։",
+          "tracker_entity": "Մեքենայի device_tracker-ը՝ երթուղու և մեկնման ու ժամանման հասցեների համար։",
+          "soc_entity": "Լիցքի մակարդակը %-ով՝ յուրաքանչյուր ուղևորության ծախսած էներգիան հաշվելու համար։",
+          "range_entity": "Ըստ ցանկության։",
+          "battery_capacity_kwh": "Ձեր մեքենայի մարտկոցի օգտակար (զուտ) տարողությունը։ Եթե չգիտեք այն, տեսեք README-ի աղյուսակը։",
+          "inactivity_timeout_min": "Ուղևորությունն ավարտվում է, եթե օդոմետրն այսքան րոպե չի փոխվում։",
+          "min_trip_distance_km": "Ավելի կարճ ուղևորությունները անտեսվում են որպես GPS/օդոմետրի աղմուկ։"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Օբյեկտը չի գտնվել Home Assistant-ում"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Հեռավորություն այս ամիս"
+      },
+      "distance_year": {
+        "name": "Հեռավորություն այս տարի"
+      },
+      "kwh_month": {
+        "name": "Ծախսված էներգիա այս ամիս"
+      },
+      "avg_consumption": {
+        "name": "Միջին ծախս այս ամիս"
+      },
+      "total_trips": {
+        "name": "Ընդհանուր ուղևորություններ"
+      },
+      "last_trip": {
+        "name": "Վերջին ուղևորություն"
+      },
+      "active_trip": {
+        "name": "Ընթացիկ ուղևորություն",
+        "state": {
+          "active": "Ճանապարհին",
+          "idle": "Կայանված"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Mercedes'inizin her yolculuğunu Mercedes me (mbapi2020) varlıklarından kaydeder. Bu entegrasyon kuruluysa varlıkları aşağıda zaten seçilidir.",
+        "data": {
+          "odometer_entity": "Kilometre sayacı sensörü",
+          "tracker_entity": "GPS izleyici",
+          "soc_entity": "Batarya seviyesi sensörü (SoC %)",
+          "range_entity": "Elektrikli menzil sensörü",
+          "battery_capacity_kwh": "Kullanılabilir batarya kapasitesi",
+          "inactivity_timeout_min": "Hareketsizlik zaman aşımı",
+          "min_trip_distance_km": "Minimum yolculuk mesafesi"
+        },
+        "data_description": {
+          "odometer_entity": "Aracın kilometre sayacı, ör. Mercedes me (mbapi2020) içindeki `sensor.…_odometer`. Yolculuklar sayacın değişimleriyle başlar ve biter.",
+          "tracker_entity": "Aracın device_tracker varlığı; rota ve başlangıç/bitiş adresleri için kullanılır.",
+          "soc_entity": "% cinsinden şarj durumu; her yolculukta harcanan enerjiyi hesaplamak için kullanılır.",
+          "range_entity": "İsteğe bağlı.",
+          "battery_capacity_kwh": "Aracınızın bataryasının kullanılabilir (net) kapasitesi. Bilmiyorsanız README'deki tabloya bakın.",
+          "inactivity_timeout_min": "Kilometre sayacı bu kadar dakika değişmezse yolculuk sona erer.",
+          "min_trip_distance_km": "Daha kısa yolculuklar GPS/kilometre sayacı gürültüsü sayılıp atılır."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Önce MercedesME 2020",
+        "description": "Mercedes Logbook aracınızın verilerini **MercedesME 2020** (mbapi2020) üzerinden okur; bu entegrasyon henüz yüklü değil.\n\n1. [MercedesME 2020'yi HACS'ta açın]({hacs_url}), **İndir** seçeneğini seçin ve Home Assistant'ı yeniden başlatın.\n2. Mercedes me hesabınızla [kurulumunu yapın]({setup_url}).\n3. Mercedes Logbook'u yeniden ekleyin: aracınızın varlıkları sizin için seçilecek.\n\nYa da varlıkları kendiniz seçmek için devam edin."
+      },
+      "setup_mbapi2020": {
+        "title": "Önce MercedesME 2020",
+        "description": "Mercedes Logbook aracınızın verilerini **MercedesME 2020** (mbapi2020) üzerinden okur; bu entegrasyon yüklü ancak henüz kurulmamış.\n\n1. Mercedes me hesabınızla [kurulumunu yapın]({setup_url}).\n2. Mercedes Logbook'u yeniden ekleyin: aracınızın varlıkları sizin için seçilecek.\n\nYa da varlıkları kendiniz seçmek için devam edin."
+      }
+    },
+    "error": {
+      "entity_not_found": "Varlık Home Assistant'ta bulunamadı"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook zaten kurulu",
+      "single_instance_allowed": "Mercedes Logbook zaten kurulu; Home Assistant başına bir aracı kaydeder."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Değişiklikler hemen uygulanır; önceden kaydedilen yolculuklar değerlerini korur.",
+        "data": {
+          "odometer_entity": "Kilometre sayacı sensörü",
+          "tracker_entity": "GPS izleyici",
+          "soc_entity": "Batarya seviyesi sensörü (SoC %)",
+          "range_entity": "Elektrikli menzil sensörü",
+          "battery_capacity_kwh": "Kullanılabilir batarya kapasitesi",
+          "inactivity_timeout_min": "Hareketsizlik zaman aşımı",
+          "min_trip_distance_km": "Minimum yolculuk mesafesi"
+        },
+        "data_description": {
+          "odometer_entity": "Aracın kilometre sayacı, ör. Mercedes me (mbapi2020) içindeki `sensor.…_odometer`. Yolculuklar sayacın değişimleriyle başlar ve biter.",
+          "tracker_entity": "Aracın device_tracker varlığı; rota ve başlangıç/bitiş adresleri için kullanılır.",
+          "soc_entity": "% cinsinden şarj durumu; her yolculukta harcanan enerjiyi hesaplamak için kullanılır.",
+          "range_entity": "İsteğe bağlı.",
+          "battery_capacity_kwh": "Aracınızın bataryasının kullanılabilir (net) kapasitesi. Bilmiyorsanız README'deki tabloya bakın.",
+          "inactivity_timeout_min": "Kilometre sayacı bu kadar dakika değişmezse yolculuk sona erer.",
+          "min_trip_distance_km": "Daha kısa yolculuklar GPS/kilometre sayacı gürültüsü sayılıp atılır."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Varlık Home Assistant'ta bulunamadı"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Bu ayki mesafe"
+      },
+      "distance_year": {
+        "name": "Bu yılki mesafe"
+      },
+      "kwh_month": {
+        "name": "Bu ay harcanan enerji"
+      },
+      "avg_consumption": {
+        "name": "Bu ayki ortalama tüketim"
+      },
+      "total_trips": {
+        "name": "Toplam yolculuk"
+      },
+      "last_trip": {
+        "name": "Son yolculuk"
+      },
+      "active_trip": {
+        "name": "Devam eden yolculuk",
+        "state": {
+          "active": "Yolda",
+          "idle": "Park halinde"
+        }
+      }
+    }
+  }
+}

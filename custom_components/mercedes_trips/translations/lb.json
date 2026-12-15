@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Registréiert all Fahrt vun dengem Mercedes iwwer d'Entitéite vu Mercedes me (mbapi2020). Wann dës Integratioun agericht ass, sinn hir Entitéiten hei ënnen schonn ausgewielt.",
+        "data": {
+          "odometer_entity": "Kilometerstand-Sensor",
+          "tracker_entity": "GPS-Tracker",
+          "soc_entity": "Batterieniveau-Sensor (SoC %)",
+          "range_entity": "Sensor fir d'elektresch Reechwäit",
+          "battery_capacity_kwh": "Notzbar Batteriekapazitéit",
+          "inactivity_timeout_min": "Inaktivitéits-Timeout",
+          "min_trip_distance_km": "Mindestdistanz vun enger Fahrt"
+        },
+        "data_description": {
+          "odometer_entity": "De Kilometerstand vum Auto, z. B. `sensor.…_odometer` vu Mercedes me (mbapi2020). Fahrte fänken un an hale op, wann en sech ännert.",
+          "tracker_entity": "Den device_tracker vum Auto, fir d'Streck an d'Start- an Ziladressen.",
+          "soc_entity": "Luedzoustand an %, fir d'Energie vun all Fahrt auszerechnen.",
+          "range_entity": "Optional.",
+          "battery_capacity_kwh": "Notzbar (Netto-)Kapazitéit vun der Batterie vun dengem Auto. Kuck d'Tabell am README, wann s de se net kenns.",
+          "inactivity_timeout_min": "Eng Fahrt hält no esou ville Minutten op, ouni dass de Kilometerstand sech ännert.",
+          "min_trip_distance_km": "Méi kuerz Fahrte ginn als Rauschen vum GPS oder vum Kilometerstand ignoréiert."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Fir d'éischt MercedesME 2020",
+        "description": "Mercedes Logbook liest däin Auto iwwer d'Integratioun **MercedesME 2020** (mbapi2020) aus, déi nach net installéiert ass.\n\n1. [Maach MercedesME 2020 am HACS op]({hacs_url}), wiel **Download** a start Home Assistant nei.\n2. [Riicht se an]({setup_url}) mat dengem Mercedes me-Kont.\n3. Füüg Mercedes Logbook nach eng Kéier derbäi: d'Entitéite vun dengem Auto ginn automatesch ausgewielt.\n\nOder fuer weider, fir d'Entitéite selwer auszewielen."
+      },
+      "setup_mbapi2020": {
+        "title": "Fir d'éischt MercedesME 2020",
+        "description": "Mercedes Logbook liest däin Auto iwwer d'Integratioun **MercedesME 2020** (mbapi2020) aus, déi installéiert, mee nach net agericht ass.\n\n1. [Riicht se an]({setup_url}) mat dengem Mercedes me-Kont.\n2. Füüg Mercedes Logbook nach eng Kéier derbäi: d'Entitéite vun dengem Auto ginn automatesch ausgewielt.\n\nOder fuer weider, fir d'Entitéite selwer auszewielen."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitéit net am Home Assistant fonnt"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook ass schonn agericht",
+      "single_instance_allowed": "Mercedes Logbook ass schonn agericht; et registréiert een Auto pro Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Ännerunge gëlle direkt; scho registréiert Fahrte behalen hir Wäerter.",
+        "data": {
+          "odometer_entity": "Kilometerstand-Sensor",
+          "tracker_entity": "GPS-Tracker",
+          "soc_entity": "Batterieniveau-Sensor (SoC %)",
+          "range_entity": "Sensor fir d'elektresch Reechwäit",
+          "battery_capacity_kwh": "Notzbar Batteriekapazitéit",
+          "inactivity_timeout_min": "Inaktivitéits-Timeout",
+          "min_trip_distance_km": "Mindestdistanz vun enger Fahrt"
+        },
+        "data_description": {
+          "odometer_entity": "De Kilometerstand vum Auto, z. B. `sensor.…_odometer` vu Mercedes me (mbapi2020). Fahrte fänken un an hale op, wann en sech ännert.",
+          "tracker_entity": "Den device_tracker vum Auto, fir d'Streck an d'Start- an Ziladressen.",
+          "soc_entity": "Luedzoustand an %, fir d'Energie vun all Fahrt auszerechnen.",
+          "range_entity": "Optional.",
+          "battery_capacity_kwh": "Notzbar (Netto-)Kapazitéit vun der Batterie vun dengem Auto. Kuck d'Tabell am README, wann s de se net kenns.",
+          "inactivity_timeout_min": "Eng Fahrt hält no esou ville Minutten op, ouni dass de Kilometerstand sech ännert.",
+          "min_trip_distance_km": "Méi kuerz Fahrte ginn als Rauschen vum GPS oder vum Kilometerstand ignoréiert."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitéit net am Home Assistant fonnt"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distanz dëse Mount"
+      },
+      "distance_year": {
+        "name": "Distanz dëst Joer"
+      },
+      "kwh_month": {
+        "name": "Energieverbrauch dëse Mount"
+      },
+      "avg_consumption": {
+        "name": "Duerchschnëttsverbrauch dëse Mount"
+      },
+      "total_trips": {
+        "name": "Fahrten am Ganzen"
+      },
+      "last_trip": {
+        "name": "Lescht Fahrt"
+      },
+      "active_trip": {
+        "name": "Lafend Fahrt",
+        "state": {
+          "active": "Ënnerwee",
+          "idle": "Geparkt"
+        }
+      }
+    }
+  }
+}

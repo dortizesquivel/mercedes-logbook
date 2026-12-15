@@ -22,6 +22,14 @@
           "inactivity_timeout_min": "A trip ends after this many minutes without the odometer changing.",
           "min_trip_distance_km": "Shorter trips are discarded as GPS/odometer noise."
         }
+      },
+      "install_mbapi2020": {
+        "title": "First, MercedesME 2020",
+        "description": "Mercedes Logbook reads your car from **MercedesME 2020** (mbapi2020), which isn't installed yet.\n\n1. [Open MercedesME 2020 in HACS]({hacs_url}), select **Download** and restart Home Assistant.\n2. [Set it up]({setup_url}) with your Mercedes me account.\n3. Add Mercedes Logbook again: your car's entities will be picked for you.\n\nOr continue to pick the entities yourself."
+      },
+      "setup_mbapi2020": {
+        "title": "First, MercedesME 2020",
+        "description": "Mercedes Logbook reads your car from **MercedesME 2020** (mbapi2020), which is installed but not set up yet.\n\n1. [Set it up]({setup_url}) with your Mercedes me account.\n2. Add Mercedes Logbook again: your car's entities will be picked for you.\n\nOr continue to pick the entities yourself."
       }
     },
     "error": {
