@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Mercedes me (mbapi2020) 엔티티를 이용해 Mercedes의 모든 주행을 기록합니다. 해당 통합 구성요소가 설정되어 있으면 아래에 엔티티가 이미 선택되어 있습니다.",
+        "data": {
+          "odometer_entity": "주행거리계 센서",
+          "tracker_entity": "GPS 추적기",
+          "soc_entity": "배터리 잔량 센서 (SoC %)",
+          "range_entity": "전기 주행 가능 거리 센서",
+          "battery_capacity_kwh": "배터리 가용 용량",
+          "inactivity_timeout_min": "비활성 시간 제한",
+          "min_trip_distance_km": "최소 주행 거리"
+        },
+        "data_description": {
+          "odometer_entity": "차량의 주행거리계입니다. 예: Mercedes me (mbapi2020)의 `sensor.…_odometer`. 이 값의 변화로 주행의 시작과 끝을 판단합니다.",
+          "tracker_entity": "차량의 device_tracker로, 경로와 출발지/도착지 주소에 사용됩니다.",
+          "soc_entity": "충전 상태(%)로, 각 주행에 사용된 에너지를 계산하는 데 사용됩니다.",
+          "range_entity": "선택 사항입니다.",
+          "battery_capacity_kwh": "차량 배터리의 가용(순) 용량입니다. 모르면 README의 표를 참고하세요.",
+          "inactivity_timeout_min": "주행거리계가 이 시간(분) 동안 바뀌지 않으면 주행이 끝납니다.",
+          "min_trip_distance_km": "이보다 짧은 주행은 GPS/주행거리계 노이즈로 보고 버립니다."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "먼저 MercedesME 2020",
+        "description": "Mercedes Logbook은 **MercedesME 2020** (mbapi2020)에서 차량 정보를 읽어 오는데, 아직 설치되어 있지 않습니다.\n\n1. [HACS에서 MercedesME 2020 페이지를 열고]({hacs_url}) **Download**를 선택한 다음 Home Assistant를 재시작하세요.\n2. Mercedes me 계정으로 [설정하세요]({setup_url}).\n3. Mercedes Logbook을 다시 추가하세요. 차량의 엔티티가 자동으로 선택됩니다.\n\n또는 계속 진행하여 엔티티를 직접 선택하세요."
+      },
+      "setup_mbapi2020": {
+        "title": "먼저 MercedesME 2020",
+        "description": "Mercedes Logbook은 **MercedesME 2020** (mbapi2020)에서 차량 정보를 읽어 오는데, 설치는 되어 있지만 아직 설정되지 않았습니다.\n\n1. Mercedes me 계정으로 [설정하세요]({setup_url}).\n2. Mercedes Logbook을 다시 추가하세요. 차량의 엔티티가 자동으로 선택됩니다.\n\n또는 계속 진행하여 엔티티를 직접 선택하세요."
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant에서 엔티티를 찾을 수 없습니다"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook은 이미 구성되어 있습니다",
+      "single_instance_allowed": "Mercedes Logbook은 이미 구성되어 있습니다. Home Assistant 하나당 차량 한 대만 기록합니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "변경 사항은 즉시 적용되며, 이미 기록된 주행의 값은 그대로 유지됩니다.",
+        "data": {
+          "odometer_entity": "주행거리계 센서",
+          "tracker_entity": "GPS 추적기",
+          "soc_entity": "배터리 잔량 센서 (SoC %)",
+          "range_entity": "전기 주행 가능 거리 센서",
+          "battery_capacity_kwh": "배터리 가용 용량",
+          "inactivity_timeout_min": "비활성 시간 제한",
+          "min_trip_distance_km": "최소 주행 거리"
+        },
+        "data_description": {
+          "odometer_entity": "차량의 주행거리계입니다. 예: Mercedes me (mbapi2020)의 `sensor.…_odometer`. 이 값의 변화로 주행의 시작과 끝을 판단합니다.",
+          "tracker_entity": "차량의 device_tracker로, 경로와 출발지/도착지 주소에 사용됩니다.",
+          "soc_entity": "충전 상태(%)로, 각 주행에 사용된 에너지를 계산하는 데 사용됩니다.",
+          "range_entity": "선택 사항입니다.",
+          "battery_capacity_kwh": "차량 배터리의 가용(순) 용량입니다. 모르면 README의 표를 참고하세요.",
+          "inactivity_timeout_min": "주행거리계가 이 시간(분) 동안 바뀌지 않으면 주행이 끝납니다.",
+          "min_trip_distance_km": "이보다 짧은 주행은 GPS/주행거리계 노이즈로 보고 버립니다."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant에서 엔티티를 찾을 수 없습니다"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "이번 달 주행 거리"
+      },
+      "distance_year": {
+        "name": "올해 주행 거리"
+      },
+      "kwh_month": {
+        "name": "이번 달 사용 에너지"
+      },
+      "avg_consumption": {
+        "name": "이번 달 평균 소비량"
+      },
+      "total_trips": {
+        "name": "총 주행 횟수"
+      },
+      "last_trip": {
+        "name": "최근 주행"
+      },
+      "active_trip": {
+        "name": "진행 중인 주행",
+        "state": {
+          "active": "주행 중",
+          "idle": "주차 중"
+        }
+      }
+    }
+  }
+}

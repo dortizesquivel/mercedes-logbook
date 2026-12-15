@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Rexistra cada traxecto do teu Mercedes a partir das entidades de Mercedes me (mbapi2020). Se esa integración está configurada, as súas entidades xa veñen seleccionadas abaixo.",
+        "data": {
+          "odometer_entity": "Sensor do odómetro",
+          "tracker_entity": "Localizador GPS",
+          "soc_entity": "Sensor do nivel de batería (SoC %)",
+          "range_entity": "Sensor de autonomía eléctrica",
+          "battery_capacity_kwh": "Capacidade útil da batería",
+          "inactivity_timeout_min": "Tempo de inactividade",
+          "min_trip_distance_km": "Distancia mínima do traxecto"
+        },
+        "data_description": {
+          "odometer_entity": "O odómetro do coche, p. ex. `sensor.…_odometer` de Mercedes me (mbapi2020). Os traxectos comezan e rematan segundo os seus cambios.",
+          "tracker_entity": "O device_tracker do coche, para a ruta e os enderezos de saída e chegada.",
+          "soc_entity": "Estado de carga en %, para calcular a enerxía que gastou cada traxecto.",
+          "range_entity": "Opcional.",
+          "battery_capacity_kwh": "Capacidade útil (neta) da batería do teu coche. Se non a sabes, consulta a táboa do README.",
+          "inactivity_timeout_min": "Un traxecto remata despois destes minutos sen cambios no odómetro.",
+          "min_trip_distance_km": "Os traxectos máis curtos descártanse como ruído do GPS ou do odómetro."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Primeiro, MercedesME 2020",
+        "description": "Mercedes Logbook le o teu coche desde **MercedesME 2020** (mbapi2020), que aínda non está instalada.\n\n1. [Abre MercedesME 2020 en HACS]({hacs_url}), selecciona **Download** e reinicia Home Assistant.\n2. [Configúraa]({setup_url}) coa túa conta de Mercedes me.\n3. Volve engadir Mercedes Logbook: as entidades do teu coche escolleranse soas.\n\nOu continúa para escoller as entidades a man."
+      },
+      "setup_mbapi2020": {
+        "title": "Primeiro, MercedesME 2020",
+        "description": "Mercedes Logbook le o teu coche desde **MercedesME 2020** (mbapi2020), que está instalada pero aínda non configurada.\n\n1. [Configúraa]({setup_url}) coa túa conta de Mercedes me.\n2. Volve engadir Mercedes Logbook: as entidades do teu coche escolleranse soas.\n\nOu continúa para escoller as entidades a man."
+      }
+    },
+    "error": {
+      "entity_not_found": "Non se atopou a entidade en Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook xa está configurado",
+      "single_instance_allowed": "Mercedes Logbook xa está configurado; rexistra un só coche por Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Os cambios aplícanse ao momento; os traxectos xa rexistrados conservan os seus valores.",
+        "data": {
+          "odometer_entity": "Sensor do odómetro",
+          "tracker_entity": "Localizador GPS",
+          "soc_entity": "Sensor do nivel de batería (SoC %)",
+          "range_entity": "Sensor de autonomía eléctrica",
+          "battery_capacity_kwh": "Capacidade útil da batería",
+          "inactivity_timeout_min": "Tempo de inactividade",
+          "min_trip_distance_km": "Distancia mínima do traxecto"
+        },
+        "data_description": {
+          "odometer_entity": "O odómetro do coche, p. ex. `sensor.…_odometer` de Mercedes me (mbapi2020). Os traxectos comezan e rematan segundo os seus cambios.",
+          "tracker_entity": "O device_tracker do coche, para a ruta e os enderezos de saída e chegada.",
+          "soc_entity": "Estado de carga en %, para calcular a enerxía que gastou cada traxecto.",
+          "range_entity": "Opcional.",
+          "battery_capacity_kwh": "Capacidade útil (neta) da batería do teu coche. Se non a sabes, consulta a táboa do README.",
+          "inactivity_timeout_min": "Un traxecto remata despois destes minutos sen cambios no odómetro.",
+          "min_trip_distance_km": "Os traxectos máis curtos descártanse como ruído do GPS ou do odómetro."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Non se atopou a entidade en Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distancia este mes"
+      },
+      "distance_year": {
+        "name": "Distancia este ano"
+      },
+      "kwh_month": {
+        "name": "Enerxía gastada este mes"
+      },
+      "avg_consumption": {
+        "name": "Consumo medio este mes"
+      },
+      "total_trips": {
+        "name": "Total de traxectos"
+      },
+      "last_trip": {
+        "name": "Último traxecto"
+      },
+      "active_trip": {
+        "name": "Traxecto en curso",
+        "state": {
+          "active": "En ruta",
+          "idle": "Aparcado"
+        }
+      }
+    }
+  }
+}

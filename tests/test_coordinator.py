@@ -187,16 +187,26 @@ async def test_trip_closes_after_the_timeout(
     await move(hass, odometer=27312)
     await advance(hass, freezer, minutes=5)
     await move(hass, odometer=27320, soc=75, position=RETIRO)
+    stopped = dt_util.now().isoformat()  # the last movement
     await advance(hass, freezer, seconds=31)  # a waypoint at Retiro
 
     await advance(hass, freezer, minutes=7)  # 7 min still: not yet
     assert coordinator.active_trip is not None
+    assert coordinator.parked is None  # driving
 
     await advance(hass, freezer, minutes=2)
     assert coordinator.active_trip is None
     [trip] = saved_trips(hass)
     kwh = round(5 / 100 * 66.5, 2)
     assert trip["distance_km"] == 10
+    # It ended when the car stopped, not 9 minutes later when it closed.
+    assert trip["end_time"] == stopped
+    assert coordinator.parked == {
+        "since": stopped,
+        "lat": RETIRO[0],
+        "lon": RETIRO[1],
+        "address": "Plaza de la Independencia, 1, Retiro, Madrid",
+    }
     assert trip["start_soc"] == 80
     assert trip["end_soc"] == 75
     assert trip["soc_used"] == 5

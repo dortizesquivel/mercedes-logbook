@@ -3,6 +3,7 @@ from __future__ import annotations
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er, selector
+from homeassistant.loader import IntegrationNotFound, async_get_integration
 import voluptuous as vol
 
 from .const import (
@@ -51,6 +52,25 @@ def _suggest_mbapi2020_entities(hass: HomeAssistant) -> dict:
         if CONF_ODOMETER_ENTITY in found:
             return found
     return {}
+
+
+# Where to get mbapi2020 when it's missing: its page in HACS, and its setup,
+# both opened on the user's own Home Assistant by my.home-assistant.io.
+MBAPI2020_LINKS = {
+    "hacs_url": "https://my.home-assistant.io/redirect/hacs_repository/?owner=ReneNulschDE&repository=mbapi2020&category=integration",
+    "setup_url": f"https://my.home-assistant.io/redirect/config_flow_start/?domain={MBAPI2020_DOMAIN}",
+}
+
+
+async def _mbapi2020_missing_step(hass: HomeAssistant) -> str | None:
+    """The step that explains how to get mbapi2020, or None when it's set up."""
+    if hass.config_entries.async_entries(MBAPI2020_DOMAIN) or _suggest_mbapi2020_entities(hass):
+        return None
+    try:
+        await async_get_integration(hass, MBAPI2020_DOMAIN)
+    except IntegrationNotFound:
+        return "install_mbapi2020"
+    return "setup_mbapi2020"
 
 
 def _build_schema(values: dict) -> vol.Schema:
@@ -109,6 +129,18 @@ class MercedesTripsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     MINOR_VERSION = 2
 
     async def async_step_user(self, user_input=None):
+        # Without mbapi2020 there's nothing to pick: say how to get it first.
+        # Its step can still go on, for entities from somewhere else.
+        if user_input is None and (step := await _mbapi2020_missing_step(self.hass)):
+            return self.async_show_form(step_id=step, description_placeholders=MBAPI2020_LINKS)
+        return await self._entities_form(user_input)
+
+    async def async_step_install_mbapi2020(self, user_input=None):
+        return await self._entities_form()
+
+    async_step_setup_mbapi2020 = async_step_install_mbapi2020
+
+    async def _entities_form(self, user_input=None):
         errors = {}
 
         if user_input is not None:

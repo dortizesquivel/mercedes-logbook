@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 // The demo's trips are relative to "today"; a fixed clock makes "today" Wednesday 21 October 2026.
@@ -165,7 +166,8 @@ test('the parked car, where today\'s last trip ended', async ({ page }) => {
   await expect(strip(page)).toBeVisible();
   await expect(card(page).locator('#live-place')).toHaveText('Calle de Alcalá 42');
   await expect(card(page).locator('#live-meta')).toHaveText('78 % · 312 km');
-  await expect(card(page).locator('#live-ago')).toHaveText(/^Actualizado hace 40/);
+  // Parked since today's last trip ended, at 10:05; it's 12:00.
+  await expect(card(page).locator('#live-ago')).toHaveText(/^Aparcado desde hace 1 h 55 min · actualizado hace 40/);
   await expect(card(page).locator('.mt-car')).toHaveCount(1);
   await expect(card(page).locator('.mt-car')).not.toHaveClass(/driving/);
   await expect(card(page).locator('.mt-car .parked')).toBeVisible();    // a car, not the driving arrow
@@ -275,4 +277,63 @@ test('picking a period while driving stops following, to show its trips', async 
   await expect(followBtn(page)).toHaveAttribute('aria-pressed', 'false');
   await expect(followBtn(page)).toHaveText('Seguir al coche');
   expect(errors).toEqual([]);
+});
+
+test('moved since the last trip without logging one: no parked time', async ({ page }) => {
+  const { errors } = await openDemo(page);
+  await expect(card(page).locator('#live-ago')).toHaveText(/^Aparcado desde hace/);
+  await pushStates(page, { [TRACKER]: at(40.4300, -3.6894) });          // 1.4 km away, too short to be a trip
+  await expect(card(page).locator('#live-place')).toHaveText('Aparcado');
+  await expect(card(page).locator('#live-ago')).toHaveText('Actualizado ahora');
+  expect(errors).toEqual([]);
+});
+
+// ── Languages ────────────────────────────────────────────────────────────
+// The card's own tables, read from its source as the browser gets them.
+const STRINGS = (() => {
+  const src = readFileSync(new URL('../../custom_components/mercedes_trips/frontend/mercedes-trips-card.js', import.meta.url), 'utf8');
+  const start = src.indexOf('const STRINGS = {') + 'const STRINGS = '.length;
+  return Function(`return ${src.slice(start, src.indexOf('\n};', start) + 2)}`)();
+})();
+
+test('every language has every text, with the same placeholders', () => {
+  const placeholders = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
+  for (const [lang, table] of Object.entries(STRINGS)) {
+    expect(Object.keys(table).sort(), lang).toEqual(Object.keys(STRINGS.en).sort());
+    for (const [key, text] of Object.entries(table)) {
+      expect(text.trim(), `${lang} ${key}`).not.toBe('');
+      expect(placeholders(text), `${lang} ${key}`).toBe(placeholders(STRINGS.en[key]));
+    }
+  }
+  expect(Object.keys(STRINGS).length).toBeGreaterThan(50);
+});
+
+// [Home Assistant's language, the table it gets]
+for (const [lang, table] of [['de', 'de'], ['pt', 'pt'], ['pt-BR', 'pt-br'], ['zh-Hans', 'zh'], ['zh-Hant', 'zh-hant'],
+  ['zh-TW', 'zh-hant'], ['sr-Latn', 'sr-latn'], ['nb', 'nb'], ['gsw', 'de'], ['ar', 'ar'], ['ja', 'ja'], ['xx', 'en']]) {
+  test(`the ${lang} user gets the ${table} texts`, async ({ page }) => {
+    const { errors } = await openDemo(page, `?lang=${lang}`);
+    await expect(card(page).locator('.card-title')).toHaveText(STRINGS[table].title);
+    await expect(chip(page, 'today')).toHaveText(STRINGS[table]['filter.today']);
+    await expect(followBtn(page)).toHaveText(STRINGS[table]['live.show']);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('right to left: the card follows the language, the map stays left to right', async ({ page }) => {
+  // Where the car sits on the map, from its left edge, in a language.
+  const carX = async (lang, dir) => {
+    await page.addInitScript((d) => document.addEventListener('DOMContentLoaded', () => { document.documentElement.dir = d; }), dir);
+    const { errors } = await openDemo(page, `?lang=${lang}`);
+    await followBtn(page).click();
+    const [box, marker] = await Promise.all([card(page).locator('#map').boundingBox(), card(page).locator('.mt-car').boundingBox()]);
+    expect(errors).toEqual([]);
+    return marker.x - box.x;
+  };
+  const ltr = await carX('en', 'ltr');
+  const rtl = await carX('ar', 'rtl');
+  const direction = (sel) => card(page).locator(sel).evaluate((el) => getComputedStyle(el).direction);
+  expect(await direction('.card')).toBe('rtl');
+  expect(await direction('#map-container')).toBe('ltr');
+  expect(Math.abs(rtl - ltr)).toBeLessThan(2);
 });

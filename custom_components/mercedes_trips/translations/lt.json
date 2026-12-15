@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Registruoja kiekvieną jūsų Mercedes kelionę pagal Mercedes me (mbapi2020) objektus. Jei ta integracija nustatyta, jos objektai jau pasirinkti toliau.",
+        "data": {
+          "odometer_entity": "Odometro jutiklis",
+          "tracker_entity": "GPS sekiklis",
+          "soc_entity": "Baterijos įkrovos jutiklis (SoC %)",
+          "range_entity": "Elektrinio nuvažiuojamo atstumo jutiklis",
+          "battery_capacity_kwh": "Naudingoji baterijos talpa",
+          "inactivity_timeout_min": "Neveiklumo laikas",
+          "min_trip_distance_km": "Mažiausias kelionės atstumas"
+        },
+        "data_description": {
+          "odometer_entity": "Automobilio odometras, pvz., `sensor.…_odometer` iš Mercedes me (mbapi2020). Kelionės prasideda ir baigiasi jam pasikeitus.",
+          "tracker_entity": "Automobilio device_tracker, naudojamas maršrutui ir pradžios bei pabaigos adresams.",
+          "soc_entity": "Įkrovos lygis %, naudojamas kiekvienos kelionės sunaudotai energijai apskaičiuoti.",
+          "range_entity": "Neprivaloma.",
+          "battery_capacity_kwh": "Naudingoji (grynoji) jūsų automobilio baterijos talpa. Jei jos nežinote, žr. lentelę README.",
+          "inactivity_timeout_min": "Kelionė baigiasi, kai odometras nesikeičia tiek minučių.",
+          "min_trip_distance_km": "Trumpesnės kelionės atmetamos kaip GPS / odometro triukšmas."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Pirmiausia – MercedesME 2020",
+        "description": "Mercedes Logbook jūsų automobilio duomenis nuskaito iš integracijos **MercedesME 2020** (mbapi2020), kuri dar neįdiegta.\n\n1. [Atidarykite MercedesME 2020 puslapį HACS]({hacs_url}), pasirinkite **Download** ir paleiskite Home Assistant iš naujo.\n2. [Nustatykite ją]({setup_url}) naudodami savo Mercedes me paskyrą.\n3. Vėl pridėkite Mercedes Logbook: jūsų automobilio objektai bus pasirinkti automatiškai.\n\nArba tęskite ir pasirinkite objektus patys."
+      },
+      "setup_mbapi2020": {
+        "title": "Pirmiausia – MercedesME 2020",
+        "description": "Mercedes Logbook jūsų automobilio duomenis nuskaito iš integracijos **MercedesME 2020** (mbapi2020), kuri įdiegta, bet dar nenustatyta.\n\n1. [Nustatykite ją]({setup_url}) naudodami savo Mercedes me paskyrą.\n2. Vėl pridėkite Mercedes Logbook: jūsų automobilio objektai bus pasirinkti automatiškai.\n\nArba tęskite ir pasirinkite objektus patys."
+      }
+    },
+    "error": {
+      "entity_not_found": "Objektas Home Assistant nerastas"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook jau nustatytas",
+      "single_instance_allowed": "Mercedes Logbook jau nustatytas; jis registruoja vieną automobilį viename Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Pakeitimai įsigalioja iš karto; jau užregistruotos kelionės išlaiko savo reikšmes.",
+        "data": {
+          "odometer_entity": "Odometro jutiklis",
+          "tracker_entity": "GPS sekiklis",
+          "soc_entity": "Baterijos įkrovos jutiklis (SoC %)",
+          "range_entity": "Elektrinio nuvažiuojamo atstumo jutiklis",
+          "battery_capacity_kwh": "Naudingoji baterijos talpa",
+          "inactivity_timeout_min": "Neveiklumo laikas",
+          "min_trip_distance_km": "Mažiausias kelionės atstumas"
+        },
+        "data_description": {
+          "odometer_entity": "Automobilio odometras, pvz., `sensor.…_odometer` iš Mercedes me (mbapi2020). Kelionės prasideda ir baigiasi jam pasikeitus.",
+          "tracker_entity": "Automobilio device_tracker, naudojamas maršrutui ir pradžios bei pabaigos adresams.",
+          "soc_entity": "Įkrovos lygis %, naudojamas kiekvienos kelionės sunaudotai energijai apskaičiuoti.",
+          "range_entity": "Neprivaloma.",
+          "battery_capacity_kwh": "Naudingoji (grynoji) jūsų automobilio baterijos talpa. Jei jos nežinote, žr. lentelę README.",
+          "inactivity_timeout_min": "Kelionė baigiasi, kai odometras nesikeičia tiek minučių.",
+          "min_trip_distance_km": "Trumpesnės kelionės atmetamos kaip GPS / odometro triukšmas."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Objektas Home Assistant nerastas"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Atstumas šį mėnesį"
+      },
+      "distance_year": {
+        "name": "Atstumas šiais metais"
+      },
+      "kwh_month": {
+        "name": "Sunaudota energija šį mėnesį"
+      },
+      "avg_consumption": {
+        "name": "Vidutinės sąnaudos šį mėnesį"
+      },
+      "total_trips": {
+        "name": "Iš viso kelionių"
+      },
+      "last_trip": {
+        "name": "Paskutinė kelionė"
+      },
+      "active_trip": {
+        "name": "Vykstanti kelionė",
+        "state": {
+          "active": "Važiuoja",
+          "idle": "Stovi"
+        }
+      }
+    }
+  }
+}

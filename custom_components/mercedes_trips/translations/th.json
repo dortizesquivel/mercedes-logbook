@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "บันทึกทุกการเดินทางของ Mercedes ของคุณจากเอนทิตีของ Mercedes me (mbapi2020) หากตั้งค่าการผสานรวมนั้นไว้แล้ว เอนทิตีของมันจะถูกเลือกไว้ให้ด้านล่าง",
+        "data": {
+          "odometer_entity": "เซ็นเซอร์เลขไมล์",
+          "tracker_entity": "ตัวติดตาม GPS",
+          "soc_entity": "เซ็นเซอร์ระดับแบตเตอรี่ (SoC %)",
+          "range_entity": "เซ็นเซอร์ระยะทางวิ่งด้วยไฟฟ้า",
+          "battery_capacity_kwh": "ความจุแบตเตอรี่ที่ใช้งานได้",
+          "inactivity_timeout_min": "หมดเวลาเมื่อไม่มีความเคลื่อนไหว",
+          "min_trip_distance_km": "ระยะทางขั้นต่ำของการเดินทาง"
+        },
+        "data_description": {
+          "odometer_entity": "เลขไมล์ของรถ เช่น `sensor.…_odometer` จาก Mercedes me (mbapi2020) การเดินทางจะเริ่มและสิ้นสุดตามการเปลี่ยนแปลงของค่านี้",
+          "tracker_entity": "device_tracker ของรถ ใช้สำหรับเส้นทางและที่อยู่ต้นทาง/ปลายทาง",
+          "soc_entity": "ระดับการชาร์จเป็น % ใช้คำนวณพลังงานที่แต่ละการเดินทางใช้ไป",
+          "range_entity": "ไม่บังคับ",
+          "battery_capacity_kwh": "ความจุสุทธิที่ใช้งานได้ของแบตเตอรี่รถคุณ หากไม่ทราบ ดูตารางใน README",
+          "inactivity_timeout_min": "การเดินทางจะสิ้นสุดเมื่อเลขไมล์ไม่เปลี่ยนแปลงครบตามจำนวนนาทีนี้",
+          "min_trip_distance_km": "การเดินทางที่สั้นกว่านี้จะถูกตัดทิ้งเพราะถือเป็นสัญญาณรบกวนจาก GPS/เลขไมล์"
+        }
+      },
+      "install_mbapi2020": {
+        "title": "ก่อนอื่น MercedesME 2020",
+        "description": "Mercedes Logbook อ่านข้อมูลรถของคุณจาก **MercedesME 2020** (mbapi2020) ซึ่งยังไม่ได้ติดตั้ง\n\n1. [เปิด MercedesME 2020 ใน HACS]({hacs_url}) เลือก **Download** แล้วรีสตาร์ท Home Assistant\n2. [ตั้งค่า]({setup_url}) ด้วยบัญชี Mercedes me ของคุณ\n3. เพิ่ม Mercedes Logbook อีกครั้ง: ระบบจะเลือกเอนทิตีของรถคุณให้โดยอัตโนมัติ\n\nหรือดำเนินการต่อเพื่อเลือกเอนทิตีด้วยตนเอง"
+      },
+      "setup_mbapi2020": {
+        "title": "ก่อนอื่น MercedesME 2020",
+        "description": "Mercedes Logbook อ่านข้อมูลรถของคุณจาก **MercedesME 2020** (mbapi2020) ซึ่งติดตั้งแล้วแต่ยังไม่ได้ตั้งค่า\n\n1. [ตั้งค่า]({setup_url}) ด้วยบัญชี Mercedes me ของคุณ\n2. เพิ่ม Mercedes Logbook อีกครั้ง: ระบบจะเลือกเอนทิตีของรถคุณให้โดยอัตโนมัติ\n\nหรือดำเนินการต่อเพื่อเลือกเอนทิตีด้วยตนเอง"
+      }
+    },
+    "error": {
+      "entity_not_found": "ไม่พบเอนทิตีใน Home Assistant"
+    },
+    "abort": {
+      "already_configured": "ตั้งค่า Mercedes Logbook ไว้แล้ว",
+      "single_instance_allowed": "ตั้งค่า Mercedes Logbook ไว้แล้ว โดยบันทึกได้รถหนึ่งคันต่อ Home Assistant หนึ่งระบบ"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "การเปลี่ยนแปลงมีผลทันที การเดินทางที่บันทึกไว้แล้วจะคงค่าเดิม",
+        "data": {
+          "odometer_entity": "เซ็นเซอร์เลขไมล์",
+          "tracker_entity": "ตัวติดตาม GPS",
+          "soc_entity": "เซ็นเซอร์ระดับแบตเตอรี่ (SoC %)",
+          "range_entity": "เซ็นเซอร์ระยะทางวิ่งด้วยไฟฟ้า",
+          "battery_capacity_kwh": "ความจุแบตเตอรี่ที่ใช้งานได้",
+          "inactivity_timeout_min": "หมดเวลาเมื่อไม่มีความเคลื่อนไหว",
+          "min_trip_distance_km": "ระยะทางขั้นต่ำของการเดินทาง"
+        },
+        "data_description": {
+          "odometer_entity": "เลขไมล์ของรถ เช่น `sensor.…_odometer` จาก Mercedes me (mbapi2020) การเดินทางจะเริ่มและสิ้นสุดตามการเปลี่ยนแปลงของค่านี้",
+          "tracker_entity": "device_tracker ของรถ ใช้สำหรับเส้นทางและที่อยู่ต้นทาง/ปลายทาง",
+          "soc_entity": "ระดับการชาร์จเป็น % ใช้คำนวณพลังงานที่แต่ละการเดินทางใช้ไป",
+          "range_entity": "ไม่บังคับ",
+          "battery_capacity_kwh": "ความจุสุทธิที่ใช้งานได้ของแบตเตอรี่รถคุณ หากไม่ทราบ ดูตารางใน README",
+          "inactivity_timeout_min": "การเดินทางจะสิ้นสุดเมื่อเลขไมล์ไม่เปลี่ยนแปลงครบตามจำนวนนาทีนี้",
+          "min_trip_distance_km": "การเดินทางที่สั้นกว่านี้จะถูกตัดทิ้งเพราะถือเป็นสัญญาณรบกวนจาก GPS/เลขไมล์"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "ไม่พบเอนทิตีใน Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "ระยะทางเดือนนี้"
+      },
+      "distance_year": {
+        "name": "ระยะทางปีนี้"
+      },
+      "kwh_month": {
+        "name": "พลังงานที่ใช้เดือนนี้"
+      },
+      "avg_consumption": {
+        "name": "อัตราสิ้นเปลืองเฉลี่ยเดือนนี้"
+      },
+      "total_trips": {
+        "name": "จำนวนการเดินทางทั้งหมด"
+      },
+      "last_trip": {
+        "name": "การเดินทางล่าสุด"
+      },
+      "active_trip": {
+        "name": "การเดินทางที่กำลังดำเนินอยู่",
+        "state": {
+          "active": "กำลังขับ",
+          "idle": "จอดอยู่"
+        }
+      }
+    }
+  }
+}

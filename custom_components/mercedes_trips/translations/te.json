@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Mercedes me (mbapi2020) ఎంటిటీల నుండి మీ Mercedes ప్రతి ప్రయాణాన్ని లాగ్ చేస్తుంది. ఆ ఇంటిగ్రేషన్ సెటప్ చేసి ఉంటే, దాని ఎంటిటీలు కింద ఇప్పటికే ఎంచుకోబడ్డాయి.",
+        "data": {
+          "odometer_entity": "ఓడోమీటర్ సెన్సార్",
+          "tracker_entity": "GPS ట్రాకర్",
+          "soc_entity": "బ్యాటరీ స్థాయి సెన్సార్ (SoC %)",
+          "range_entity": "ఎలక్ట్రిక్ రేంజ్ సెన్సార్",
+          "battery_capacity_kwh": "వినియోగించదగిన బ్యాటరీ సామర్థ్యం",
+          "inactivity_timeout_min": "నిష్క్రియ సమయ పరిమితి",
+          "min_trip_distance_km": "కనీస ప్రయాణ దూరం"
+        },
+        "data_description": {
+          "odometer_entity": "కారు ఓడోమీటర్, ఉదా. Mercedes me (mbapi2020) నుండి `sensor.…_odometer`. దాని మార్పులతో ప్రయాణాలు మొదలై ముగుస్తాయి.",
+          "tracker_entity": "కారు device_tracker, మార్గం మరియు ప్రారంభ/ముగింపు చిరునామాల కోసం ఉపయోగించబడుతుంది.",
+          "soc_entity": "% లో ఛార్జ్ స్థితి, ప్రతి ప్రయాణం వాడిన శక్తిని లెక్కించడానికి ఉపయోగించబడుతుంది.",
+          "range_entity": "ఐచ్ఛికం.",
+          "battery_capacity_kwh": "మీ కారు బ్యాటరీ యొక్క వినియోగించదగిన (నికర) సామర్థ్యం. మీకు తెలియకపోతే README లోని పట్టికను చూడండి.",
+          "inactivity_timeout_min": "ఇన్ని నిమిషాలు ఓడోమీటర్ మారకపోతే ప్రయాణం ముగుస్తుంది.",
+          "min_trip_distance_km": "ఇంతకంటే తక్కువ ప్రయాణాలు GPS/ఓడోమీటర్ శబ్దంగా పరిగణించి తీసివేయబడతాయి."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "ముందుగా, MercedesME 2020",
+        "description": "Mercedes Logbook మీ కారు డేటాను **MercedesME 2020** (mbapi2020) నుండి చదువుతుంది, అది ఇంకా ఇన్‌స్టాల్ చేయబడలేదు.\n\n1. [HACS లో MercedesME 2020 ను తెరవండి]({hacs_url}), **Download** ను ఎంచుకుని Home Assistant ను పునఃప్రారంభించండి.\n2. మీ Mercedes me ఖాతాతో [దాన్ని సెటప్ చేయండి]({setup_url}).\n3. Mercedes Logbook ను మళ్లీ జోడించండి: మీ కారు ఎంటిటీలు మీ కోసం ఎంచుకోబడతాయి.\n\nలేదా ఎంటిటీలను మీరే ఎంచుకోవడానికి కొనసాగించండి."
+      },
+      "setup_mbapi2020": {
+        "title": "ముందుగా, MercedesME 2020",
+        "description": "Mercedes Logbook మీ కారు డేటాను **MercedesME 2020** (mbapi2020) నుండి చదువుతుంది, అది ఇన్‌స్టాల్ చేయబడింది కానీ ఇంకా సెటప్ చేయబడలేదు.\n\n1. మీ Mercedes me ఖాతాతో [దాన్ని సెటప్ చేయండి]({setup_url}).\n2. Mercedes Logbook ను మళ్లీ జోడించండి: మీ కారు ఎంటిటీలు మీ కోసం ఎంచుకోబడతాయి.\n\nలేదా ఎంటిటీలను మీరే ఎంచుకోవడానికి కొనసాగించండి."
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant లో ఎంటిటీ కనుగొనబడలేదు"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook ఇప్పటికే సెటప్ చేయబడింది",
+      "single_instance_allowed": "Mercedes Logbook ఇప్పటికే సెటప్ చేయబడింది; ఇది ఒక్కో Home Assistant కు ఒక కారును మాత్రమే లాగ్ చేస్తుంది."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "మార్పులు వెంటనే వర్తిస్తాయి; ఇప్పటికే లాగ్ అయిన ప్రయాణాల విలువలు మారవు.",
+        "data": {
+          "odometer_entity": "ఓడోమీటర్ సెన్సార్",
+          "tracker_entity": "GPS ట్రాకర్",
+          "soc_entity": "బ్యాటరీ స్థాయి సెన్సార్ (SoC %)",
+          "range_entity": "ఎలక్ట్రిక్ రేంజ్ సెన్సార్",
+          "battery_capacity_kwh": "వినియోగించదగిన బ్యాటరీ సామర్థ్యం",
+          "inactivity_timeout_min": "నిష్క్రియ సమయ పరిమితి",
+          "min_trip_distance_km": "కనీస ప్రయాణ దూరం"
+        },
+        "data_description": {
+          "odometer_entity": "కారు ఓడోమీటర్, ఉదా. Mercedes me (mbapi2020) నుండి `sensor.…_odometer`. దాని మార్పులతో ప్రయాణాలు మొదలై ముగుస్తాయి.",
+          "tracker_entity": "కారు device_tracker, మార్గం మరియు ప్రారంభ/ముగింపు చిరునామాల కోసం ఉపయోగించబడుతుంది.",
+          "soc_entity": "% లో ఛార్జ్ స్థితి, ప్రతి ప్రయాణం వాడిన శక్తిని లెక్కించడానికి ఉపయోగించబడుతుంది.",
+          "range_entity": "ఐచ్ఛికం.",
+          "battery_capacity_kwh": "మీ కారు బ్యాటరీ యొక్క వినియోగించదగిన (నికర) సామర్థ్యం. మీకు తెలియకపోతే README లోని పట్టికను చూడండి.",
+          "inactivity_timeout_min": "ఇన్ని నిమిషాలు ఓడోమీటర్ మారకపోతే ప్రయాణం ముగుస్తుంది.",
+          "min_trip_distance_km": "ఇంతకంటే తక్కువ ప్రయాణాలు GPS/ఓడోమీటర్ శబ్దంగా పరిగణించి తీసివేయబడతాయి."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant లో ఎంటిటీ కనుగొనబడలేదు"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "ఈ నెల దూరం"
+      },
+      "distance_year": {
+        "name": "ఈ సంవత్సరం దూరం"
+      },
+      "kwh_month": {
+        "name": "ఈ నెల వాడిన శక్తి"
+      },
+      "avg_consumption": {
+        "name": "ఈ నెల సగటు వినియోగం"
+      },
+      "total_trips": {
+        "name": "మొత్తం ప్రయాణాలు"
+      },
+      "last_trip": {
+        "name": "చివరి ప్రయాణం"
+      },
+      "active_trip": {
+        "name": "కొనసాగుతున్న ప్రయాణం",
+        "state": {
+          "active": "ప్రయాణంలో",
+          "idle": "పార్క్ చేయబడింది"
+        }
+      }
+    }
+  }
+}

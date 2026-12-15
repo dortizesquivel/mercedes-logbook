@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Reģistrē katru jūsu Mercedes braucienu, izmantojot Mercedes me (mbapi2020) vienības. Ja šī integrācija ir iestatīta, tās vienības jau ir atlasītas zemāk.",
+        "data": {
+          "odometer_entity": "Odometra sensors",
+          "tracker_entity": "GPS izsekotājs",
+          "soc_entity": "Akumulatora uzlādes līmeņa sensors (SoC %)",
+          "range_entity": "Elektriskā nobraukuma sensors",
+          "battery_capacity_kwh": "Lietojamā akumulatora ietilpība",
+          "inactivity_timeout_min": "Neaktivitātes taimauts",
+          "min_trip_distance_km": "Minimālais brauciena attālums"
+        },
+        "data_description": {
+          "odometer_entity": "Automašīnas odometrs, piem., `sensor.…_odometer` no Mercedes me (mbapi2020). Braucieni sākas un beidzas, kad tas mainās.",
+          "tracker_entity": "Automašīnas device_tracker, ko izmanto maršrutam un sākuma un beigu adresēm.",
+          "soc_entity": "Uzlādes līmenis %, ko izmanto, lai aprēķinātu katra brauciena patērēto enerģiju.",
+          "range_entity": "Neobligāts.",
+          "battery_capacity_kwh": "Jūsu automašīnas akumulatora lietojamā (neto) ietilpība. Ja to nezināt, skatiet tabulu README.",
+          "inactivity_timeout_min": "Brauciens beidzas, ja odometrs tik daudz minūšu nav mainījies.",
+          "min_trip_distance_km": "Īsāki braucieni tiek atmesti kā GPS/odometra troksnis."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Vispirms MercedesME 2020",
+        "description": "Mercedes Logbook nolasa jūsu automašīnas datus no integrācijas **MercedesME 2020** (mbapi2020), kas vēl nav instalēta.\n\n1. [Atveriet MercedesME 2020 lapu HACS]({hacs_url}), atlasiet **Download** un restartējiet Home Assistant.\n2. [Iestatiet to]({setup_url}) ar savu Mercedes me kontu.\n3. Vēlreiz pievienojiet Mercedes Logbook: jūsu automašīnas vienības tiks atlasītas automātiski.\n\nVai arī turpiniet, lai vienības atlasītu manuāli."
+      },
+      "setup_mbapi2020": {
+        "title": "Vispirms MercedesME 2020",
+        "description": "Mercedes Logbook nolasa jūsu automašīnas datus no integrācijas **MercedesME 2020** (mbapi2020), kas ir instalēta, bet vēl nav iestatīta.\n\n1. [Iestatiet to]({setup_url}) ar savu Mercedes me kontu.\n2. Vēlreiz pievienojiet Mercedes Logbook: jūsu automašīnas vienības tiks atlasītas automātiski.\n\nVai arī turpiniet, lai vienības atlasītu manuāli."
+      }
+    },
+    "error": {
+      "entity_not_found": "Vienība Home Assistant netika atrasta"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook jau ir iestatīts",
+      "single_instance_allowed": "Mercedes Logbook jau ir iestatīts; tas reģistrē vienu automašīnu katrā Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Izmaiņas stājas spēkā uzreiz; jau reģistrētie braucieni saglabā savas vērtības.",
+        "data": {
+          "odometer_entity": "Odometra sensors",
+          "tracker_entity": "GPS izsekotājs",
+          "soc_entity": "Akumulatora uzlādes līmeņa sensors (SoC %)",
+          "range_entity": "Elektriskā nobraukuma sensors",
+          "battery_capacity_kwh": "Lietojamā akumulatora ietilpība",
+          "inactivity_timeout_min": "Neaktivitātes taimauts",
+          "min_trip_distance_km": "Minimālais brauciena attālums"
+        },
+        "data_description": {
+          "odometer_entity": "Automašīnas odometrs, piem., `sensor.…_odometer` no Mercedes me (mbapi2020). Braucieni sākas un beidzas, kad tas mainās.",
+          "tracker_entity": "Automašīnas device_tracker, ko izmanto maršrutam un sākuma un beigu adresēm.",
+          "soc_entity": "Uzlādes līmenis %, ko izmanto, lai aprēķinātu katra brauciena patērēto enerģiju.",
+          "range_entity": "Neobligāts.",
+          "battery_capacity_kwh": "Jūsu automašīnas akumulatora lietojamā (neto) ietilpība. Ja to nezināt, skatiet tabulu README.",
+          "inactivity_timeout_min": "Brauciens beidzas, ja odometrs tik daudz minūšu nav mainījies.",
+          "min_trip_distance_km": "Īsāki braucieni tiek atmesti kā GPS/odometra troksnis."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Vienība Home Assistant netika atrasta"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Attālums šomēnes"
+      },
+      "distance_year": {
+        "name": "Attālums šogad"
+      },
+      "kwh_month": {
+        "name": "Patērētā enerģija šomēnes"
+      },
+      "avg_consumption": {
+        "name": "Vidējais patēriņš šomēnes"
+      },
+      "total_trips": {
+        "name": "Braucienu kopskaits"
+      },
+      "last_trip": {
+        "name": "Pēdējais brauciens"
+      },
+      "active_trip": {
+        "name": "Notiekošais brauciens",
+        "state": {
+          "active": "Brauc",
+          "idle": "Stāv"
+        }
+      }
+    }
+  }
+}

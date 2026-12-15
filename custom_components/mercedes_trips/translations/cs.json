@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Zaznamenává každou jízdu vašeho Mercedesu z entit Mercedes me (mbapi2020). Pokud je tato integrace nastavena, její entity jsou níže již vybrány.",
+        "data": {
+          "odometer_entity": "Senzor tachometru",
+          "tracker_entity": "GPS lokátor",
+          "soc_entity": "Senzor stavu baterie (SoC %)",
+          "range_entity": "Senzor elektrického dojezdu",
+          "battery_capacity_kwh": "Využitelná kapacita baterie",
+          "inactivity_timeout_min": "Časový limit nečinnosti",
+          "min_trip_distance_km": "Minimální délka jízdy"
+        },
+        "data_description": {
+          "odometer_entity": "Tachometr auta, např. `sensor.…_odometer` z Mercedes me (mbapi2020). Jízdy začínají a končí podle jeho změn.",
+          "tracker_entity": "device_tracker auta, slouží pro trasu a adresy začátku a konce jízdy.",
+          "soc_entity": "Stav nabití v %, slouží k výpočtu energie spotřebované při každé jízdě.",
+          "range_entity": "Volitelné.",
+          "battery_capacity_kwh": "Využitelná (čistá) kapacita baterie vašeho auta. Pokud ji neznáte, podívejte se do tabulky v README.",
+          "inactivity_timeout_min": "Jízda skončí po tolika minutách beze změny stavu tachometru.",
+          "min_trip_distance_km": "Kratší jízdy se zahazují jako šum GPS/tachometru."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Nejprve MercedesME 2020",
+        "description": "Mercedes Logbook čte údaje o vašem autě z integrace **MercedesME 2020** (mbapi2020), která zatím není nainstalována.\n\n1. [Otevřete MercedesME 2020 v HACS]({hacs_url}), zvolte **Stáhnout** a restartujte Home Assistant.\n2. [Nastavte ji]({setup_url}) pomocí svého účtu Mercedes me.\n3. Znovu přidejte Mercedes Logbook: entity vašeho auta se vyberou automaticky.\n\nNebo pokračujte a vyberte entity sami."
+      },
+      "setup_mbapi2020": {
+        "title": "Nejprve MercedesME 2020",
+        "description": "Mercedes Logbook čte údaje o vašem autě z integrace **MercedesME 2020** (mbapi2020), která je nainstalována, ale zatím není nastavena.\n\n1. [Nastavte ji]({setup_url}) pomocí svého účtu Mercedes me.\n2. Znovu přidejte Mercedes Logbook: entity vašeho auta se vyberou automaticky.\n\nNebo pokračujte a vyberte entity sami."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entita nebyla v Home Assistant nalezena"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook je již nastaven",
+      "single_instance_allowed": "Mercedes Logbook je již nastaven; zaznamenává jedno auto na jeden Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Změny platí okamžitě; již zaznamenané jízdy si ponechají své hodnoty.",
+        "data": {
+          "odometer_entity": "Senzor tachometru",
+          "tracker_entity": "GPS lokátor",
+          "soc_entity": "Senzor stavu baterie (SoC %)",
+          "range_entity": "Senzor elektrického dojezdu",
+          "battery_capacity_kwh": "Využitelná kapacita baterie",
+          "inactivity_timeout_min": "Časový limit nečinnosti",
+          "min_trip_distance_km": "Minimální délka jízdy"
+        },
+        "data_description": {
+          "odometer_entity": "Tachometr auta, např. `sensor.…_odometer` z Mercedes me (mbapi2020). Jízdy začínají a končí podle jeho změn.",
+          "tracker_entity": "device_tracker auta, slouží pro trasu a adresy začátku a konce jízdy.",
+          "soc_entity": "Stav nabití v %, slouží k výpočtu energie spotřebované při každé jízdě.",
+          "range_entity": "Volitelné.",
+          "battery_capacity_kwh": "Využitelná (čistá) kapacita baterie vašeho auta. Pokud ji neznáte, podívejte se do tabulky v README.",
+          "inactivity_timeout_min": "Jízda skončí po tolika minutách beze změny stavu tachometru.",
+          "min_trip_distance_km": "Kratší jízdy se zahazují jako šum GPS/tachometru."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entita nebyla v Home Assistant nalezena"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Vzdálenost tento měsíc"
+      },
+      "distance_year": {
+        "name": "Vzdálenost tento rok"
+      },
+      "kwh_month": {
+        "name": "Spotřebovaná energie tento měsíc"
+      },
+      "avg_consumption": {
+        "name": "Průměrná spotřeba tento měsíc"
+      },
+      "total_trips": {
+        "name": "Celkový počet jízd"
+      },
+      "last_trip": {
+        "name": "Poslední jízda"
+      },
+      "active_trip": {
+        "name": "Probíhající jízda",
+        "state": {
+          "active": "Na cestě",
+          "idle": "Zaparkováno"
+        }
+      }
+    }
+  }
+}

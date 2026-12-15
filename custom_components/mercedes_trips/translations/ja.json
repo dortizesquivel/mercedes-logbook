@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Mercedes me (mbapi2020) のエンティティから、Mercedes の走行をすべて記録します。このインテグレーションが設定済みの場合、そのエンティティが下で選択済みになっています。",
+        "data": {
+          "odometer_entity": "オドメーター センサー",
+          "tracker_entity": "GPS トラッカー",
+          "soc_entity": "バッテリー残量センサー (SoC %)",
+          "range_entity": "EV 航続距離センサー",
+          "battery_capacity_kwh": "バッテリーの使用可能容量",
+          "inactivity_timeout_min": "非アクティブ タイムアウト",
+          "min_trip_distance_km": "最小走行距離"
+        },
+        "data_description": {
+          "odometer_entity": "車のオドメーター。例: Mercedes me (mbapi2020) の `sensor.…_odometer`。この値の変化で走行の開始と終了を判定します。",
+          "tracker_entity": "車の device_tracker。ルートと出発地・到着地の住所に使用します。",
+          "soc_entity": "充電状態 (%)。各走行で使用したエネルギーの計算に使用します。",
+          "range_entity": "オプション。",
+          "battery_capacity_kwh": "車のバッテリーの使用可能 (正味) 容量。わからない場合は README の表を参照してください。",
+          "inactivity_timeout_min": "オドメーターがこの分数変化しないと、走行が終了します。",
+          "min_trip_distance_km": "これより短い走行は、GPS/オドメーターのノイズとして破棄されます。"
+        }
+      },
+      "install_mbapi2020": {
+        "title": "まずは MercedesME 2020",
+        "description": "Mercedes Logbook は **MercedesME 2020** (mbapi2020) から車のデータを読み取りますが、まだインストールされていません。\n\n1. [HACS で MercedesME 2020 を開き]({hacs_url})、**Download** を選択して Home Assistant を再起動してください。\n2. Mercedes me アカウントで[設定]({setup_url})してください。\n3. Mercedes Logbook をもう一度追加してください。車のエンティティが自動で選択されます。\n\nエンティティを手動で選ぶ場合は、このまま続行してください。"
+      },
+      "setup_mbapi2020": {
+        "title": "まずは MercedesME 2020",
+        "description": "Mercedes Logbook は **MercedesME 2020** (mbapi2020) から車のデータを読み取ります。インストール済みですが、まだ設定されていません。\n\n1. Mercedes me アカウントで[設定]({setup_url})してください。\n2. Mercedes Logbook をもう一度追加してください。車のエンティティが自動で選択されます。\n\nエンティティを手動で選ぶ場合は、このまま続行してください。"
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant にエンティティが見つかりません"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook はすでに設定されています",
+      "single_instance_allowed": "Mercedes Logbook はすでに設定されています。記録できる車は Home Assistant 1 つにつき 1 台です。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "変更はすぐに反映されます。記録済みの走行の値は変わりません。",
+        "data": {
+          "odometer_entity": "オドメーター センサー",
+          "tracker_entity": "GPS トラッカー",
+          "soc_entity": "バッテリー残量センサー (SoC %)",
+          "range_entity": "EV 航続距離センサー",
+          "battery_capacity_kwh": "バッテリーの使用可能容量",
+          "inactivity_timeout_min": "非アクティブ タイムアウト",
+          "min_trip_distance_km": "最小走行距離"
+        },
+        "data_description": {
+          "odometer_entity": "車のオドメーター。例: Mercedes me (mbapi2020) の `sensor.…_odometer`。この値の変化で走行の開始と終了を判定します。",
+          "tracker_entity": "車の device_tracker。ルートと出発地・到着地の住所に使用します。",
+          "soc_entity": "充電状態 (%)。各走行で使用したエネルギーの計算に使用します。",
+          "range_entity": "オプション。",
+          "battery_capacity_kwh": "車のバッテリーの使用可能 (正味) 容量。わからない場合は README の表を参照してください。",
+          "inactivity_timeout_min": "オドメーターがこの分数変化しないと、走行が終了します。",
+          "min_trip_distance_km": "これより短い走行は、GPS/オドメーターのノイズとして破棄されます。"
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Home Assistant にエンティティが見つかりません"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "今月の走行距離"
+      },
+      "distance_year": {
+        "name": "今年の走行距離"
+      },
+      "kwh_month": {
+        "name": "今月の消費エネルギー"
+      },
+      "avg_consumption": {
+        "name": "今月の平均電費"
+      },
+      "total_trips": {
+        "name": "総走行回数"
+      },
+      "last_trip": {
+        "name": "前回の走行"
+      },
+      "active_trip": {
+        "name": "進行中の走行",
+        "state": {
+          "active": "走行中",
+          "idle": "駐車中"
+        }
+      }
+    }
+  }
+}

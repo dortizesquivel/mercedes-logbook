@@ -9,7 +9,7 @@ What the project plans to do over the next year, until the end of 2027, and what
 - **Exporting trips**: CSV for expenses and mileage claims, GPX for the routes, from the card and the API.
 - **An option to keep the trips API to admins**: today every signed-in user can read every trip; some households will want that narrower.
 - **Charging sessions**, if mbapi2020 exposes enough: when and where the car charged, and how much.
-- **More languages** for the integration and the card, from people who use them.
+- **Better translations**: every language Home Assistant offers is in, machine-translated beyond English and Spanish; corrections from people who speak them.
 - **Upkeep**: keep up with Home Assistant and mbapi2020 releases, keep Leaflet and the test dependencies current, and keep the OpenSSF Scorecard checks. Register for the OpenSSF Best Practices badge.
 
 ## Not planned

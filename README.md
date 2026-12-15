@@ -56,6 +56,8 @@ To install mbapi2020, which is also in HACS's default list:
 1. In HACS, search for **MercedesME 2020**, open it, select **Download** and restart Home Assistant.
 2. Go to **Settings → Devices & services → Add integration → MercedesME 2020** and log in with your Mercedes me account.
 
+If you add Mercedes Logbook first, its setup notices that MercedesME 2020 is missing and links straight to it: to its page in HACS if it isn't installed, or to its setup if it is. You can also go on without it and pick entities from elsewhere.
+
 ## Installation
 
 ### Via HACS (recommended)
@@ -113,7 +115,7 @@ If your Mercedes me account reports the odometer in miles, it is converted to km
 - **Addresses** for the start and end of each trip, from OpenStreetMap's Nominatim (no API key), cached locally.
 - **Odometer-based detection**: each stop (shopping, school, work) splits the drive into separate trips.
 - **GPS route**, recorded every 30 seconds while driving.
-- **English and Spanish**, following each Home Assistant user's language; dates, numbers and the 12/24-hour clock follow their profile settings.
+- **Every language Home Assistant offers**, following each user's language, in the card and in the setup and sensor names; dates, numbers and the 12/24-hour clock follow their profile settings. English and Spanish are written by hand; the others are machine translations, and corrections from people who speak them are welcome.
 - **Local SQLite database** and a small [REST API](#rest-api) to query it.
 - **7 sensors**: distance this month and this year, energy this month, average consumption, total trips, last trip and trip in progress.
 
@@ -131,9 +133,9 @@ title: My logbook  # optional; defaults to "Trip logbook" / "Cuaderno de ruta"
 - **Pick a period** with the chips under the stats. **7 days** is the default; **Back to 7 days** returns there from any other period.
 - **Custom** opens a date range and an hour range: for example, only the trips that started between 18:00 and 23:00.
 - **Open a trip** by clicking it in the list or its line on the map: the map zooms to it, dims the others and the details open under the trip. Click it again to see every trip again.
-- **The car's position** shows on the map, with a strip above it: where it is (the zone, the address where it parked, or since when it's driving), when it last reported, and its charge and range. The car sends its position about every 2 minutes while it drives; the marker (an arrow pointing where it goes, or a car when it's parked) glides to each new one, and a ring round it fills up until the next is due. While it drives the map follows it; drag the map to look elsewhere, and **Follow the car** to go back. Parked, **Show the car** centres the map on it.
+- **The car's position** shows on the map, with a strip above it: where it is (the zone, the address where it parked, or since when it's driving), how long it's been parked, when it last reported, and its charge and range. The car sends its position about every 2 minutes while it drives; the marker (an arrow pointing where it goes, or a car when it's parked) glides to each new one, and a ring round it fills up until the next is due. While it drives the map follows it; drag the map to look elsewhere, and **Follow the car** to go back. Parked, **Show the car** centres the map on it.
 - **The stats** cover the chosen period and show the change against the same number of days just before it. Lower consumption shows in green, higher in red; distance and trips stay neutral.
-- **Theme and language** follow Home Assistant: dark tiles in dark mode, English or Spanish text from your profile.
+- **Theme and language** follow Home Assistant: dark tiles in dark mode, text in the language of your profile.
 - **It adapts to its own width**, so it works in a narrow sections column and on a phone.
 
 <p align="center">
@@ -214,12 +216,18 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
     "tracker": "device_tracker.eqb_300_device_tracker",
     "soc": "sensor.eqb_300_state_of_charge",
     "range": "sensor.eqb_300_range_electric",
-    "active_trip": "sensor.mercedes_trips_trip_in_progress"
+    "active_trip": "sensor.mercedes_trips_trip_in_progress",
+    "parked": {
+      "since": "2026-07-12T10:23:00+02:00",
+      "lat": 40.4818,
+      "lon": -3.3644,
+      "address": "Plaza de Cervantes, Alcalá de Henares"
+    }
   }
 }
 ```
 
-Each trip has every column of the database's `trips` table, so it also has its odometer readings, the state of charge before and after, and the start and end coordinates. Start and end times are local, with their UTC offset. Each waypoint is `[latitude, longitude, time, heading]`; the heading can be `null`. `active_trip` is the trip in progress, with its route so far, or `null`. `live` names the entities the card watches to show the car live: Home Assistant pushes their states to the card, so following the car costs no requests to the API. `range` is `null` when no range entity is configured.
+Each trip has every column of the database's `trips` table, so it also has its odometer readings, the state of charge before and after, and the start and end coordinates. Start and end times are local, with their UTC offset. The end time is when the car stopped moving, not when the trip closed after the inactivity timeout (trips logged before v1.8.0 end when they closed). Each waypoint is `[latitude, longitude, time, heading]`; the heading can be `null`. `active_trip` is the trip in progress, with its route so far, or `null`. `live` names the entities the card watches to show the car live: Home Assistant pushes their states to the card, so following the car costs no requests to the API. `range` is `null` when no range entity is configured. `parked` is where the last trip ended and since when, or `null` while a trip is in progress; the card shows how long the car has been parked while it's still near that spot.
 
 **Other endpoints:**
 
@@ -349,7 +357,7 @@ npm test                              # the Playwright browser tests in test/bro
 npm run demo                          # serves the repo: http://localhost:8765/test/demo.html
 ```
 
-[`test/demo.html`](test/demo.html) runs the card in a plain browser with sample trips between public places in Madrid, no Home Assistant needed. It opens in Spanish with the dark theme; add `?lang=en`, `?theme=light` or `?w=360` (phone width).
+[`test/demo.html`](test/demo.html) runs the card in a plain browser with sample trips between public places in Madrid, no Home Assistant needed. It opens in Spanish with the dark theme; add `?lang=en` (or any language Home Assistant offers, like `de` or `pt-BR`), `?theme=light` or `?w=360` (phone width).
 
 The card isn't built: `custom_components/mercedes_trips/frontend/mercedes-trips-card.js` is the file Home Assistant serves, as written. Leaflet 1.9.4 and the Chakra Petch font are vendored in `frontend/vendor/`; the CI checks that the Leaflet copy is byte for byte the one in its npm package, and audits that version.
 

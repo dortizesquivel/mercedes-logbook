@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Registreert elke rit van je Mercedes op basis van de entiteiten van Mercedes me (mbapi2020). Als die integratie is ingesteld, zijn de entiteiten hieronder al geselecteerd.",
+        "data": {
+          "odometer_entity": "Kilometerstandsensor",
+          "tracker_entity": "GPS-tracker",
+          "soc_entity": "Accuniveausensor (SoC %)",
+          "range_entity": "Sensor voor elektrisch bereik",
+          "battery_capacity_kwh": "Bruikbare accucapaciteit",
+          "inactivity_timeout_min": "Inactiviteitstime-out",
+          "min_trip_distance_km": "Minimale ritafstand"
+        },
+        "data_description": {
+          "odometer_entity": "De kilometerstand van de auto, bijv. `sensor.…_odometer` van Mercedes me (mbapi2020). Ritten beginnen en eindigen wanneer deze verandert.",
+          "tracker_entity": "De device_tracker van de auto, gebruikt voor de route en de vertrek- en aankomstadressen.",
+          "soc_entity": "Laadtoestand in %, gebruikt om het energieverbruik per rit te berekenen.",
+          "range_entity": "Optioneel.",
+          "battery_capacity_kwh": "Bruikbare (netto) capaciteit van de accu van je auto. Zie de tabel in de README als je die niet weet.",
+          "inactivity_timeout_min": "Een rit eindigt na dit aantal minuten zonder wijziging van de kilometerstand.",
+          "min_trip_distance_km": "Kortere ritten worden genegeerd als ruis van de GPS of de kilometerstand."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Eerst MercedesME 2020",
+        "description": "Mercedes Logbook leest je auto uit via de integratie **MercedesME 2020** (mbapi2020), die nog niet is geïnstalleerd.\n\n1. [Open MercedesME 2020 in HACS]({hacs_url}), kies **Download** en herstart Home Assistant.\n2. [Stel deze in]({setup_url}) met je Mercedes me-account.\n3. Voeg Mercedes Logbook opnieuw toe: de entiteiten van je auto worden dan voor je gekozen.\n\nOf ga verder om de entiteiten zelf te kiezen."
+      },
+      "setup_mbapi2020": {
+        "title": "Eerst MercedesME 2020",
+        "description": "Mercedes Logbook leest je auto uit via de integratie **MercedesME 2020** (mbapi2020), die wel is geïnstalleerd maar nog niet is ingesteld.\n\n1. [Stel deze in]({setup_url}) met je Mercedes me-account.\n2. Voeg Mercedes Logbook opnieuw toe: de entiteiten van je auto worden dan voor je gekozen.\n\nOf ga verder om de entiteiten zelf te kiezen."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteit niet gevonden in Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook is al ingesteld",
+      "single_instance_allowed": "Mercedes Logbook is al ingesteld; het registreert één auto per Home Assistant-installatie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Wijzigingen gelden direct; al geregistreerde ritten behouden hun waarden.",
+        "data": {
+          "odometer_entity": "Kilometerstandsensor",
+          "tracker_entity": "GPS-tracker",
+          "soc_entity": "Accuniveausensor (SoC %)",
+          "range_entity": "Sensor voor elektrisch bereik",
+          "battery_capacity_kwh": "Bruikbare accucapaciteit",
+          "inactivity_timeout_min": "Inactiviteitstime-out",
+          "min_trip_distance_km": "Minimale ritafstand"
+        },
+        "data_description": {
+          "odometer_entity": "De kilometerstand van de auto, bijv. `sensor.…_odometer` van Mercedes me (mbapi2020). Ritten beginnen en eindigen wanneer deze verandert.",
+          "tracker_entity": "De device_tracker van de auto, gebruikt voor de route en de vertrek- en aankomstadressen.",
+          "soc_entity": "Laadtoestand in %, gebruikt om het energieverbruik per rit te berekenen.",
+          "range_entity": "Optioneel.",
+          "battery_capacity_kwh": "Bruikbare (netto) capaciteit van de accu van je auto. Zie de tabel in de README als je die niet weet.",
+          "inactivity_timeout_min": "Een rit eindigt na dit aantal minuten zonder wijziging van de kilometerstand.",
+          "min_trip_distance_km": "Kortere ritten worden genegeerd als ruis van de GPS of de kilometerstand."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteit niet gevonden in Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Afstand deze maand"
+      },
+      "distance_year": {
+        "name": "Afstand dit jaar"
+      },
+      "kwh_month": {
+        "name": "Energieverbruik deze maand"
+      },
+      "avg_consumption": {
+        "name": "Gemiddeld verbruik deze maand"
+      },
+      "total_trips": {
+        "name": "Totaal aantal ritten"
+      },
+      "last_trip": {
+        "name": "Laatste rit"
+      },
+      "active_trip": {
+        "name": "Huidige rit",
+        "state": {
+          "active": "Onderweg",
+          "idle": "Geparkeerd"
+        }
+      }
+    }
+  }
+}

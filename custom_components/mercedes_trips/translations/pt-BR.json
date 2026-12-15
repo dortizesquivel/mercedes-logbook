@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Registra cada viagem do seu Mercedes a partir das entidades do Mercedes me (mbapi2020). Se essa integração estiver configurada, as entidades dela já vêm selecionadas abaixo.",
+        "data": {
+          "odometer_entity": "Sensor do hodômetro",
+          "tracker_entity": "Rastreador GPS",
+          "soc_entity": "Sensor do nível da bateria (SoC %)",
+          "range_entity": "Sensor de autonomia elétrica",
+          "battery_capacity_kwh": "Capacidade útil da bateria",
+          "inactivity_timeout_min": "Tempo limite de inatividade",
+          "min_trip_distance_km": "Distância mínima da viagem"
+        },
+        "data_description": {
+          "odometer_entity": "O hodômetro do carro, por exemplo `sensor.…_odometer` do Mercedes me (mbapi2020). As viagens começam e terminam conforme ele muda.",
+          "tracker_entity": "O device_tracker do carro, usado para a rota e os endereços de partida e chegada.",
+          "soc_entity": "Estado de carga em %, usado para calcular a energia gasta em cada viagem.",
+          "range_entity": "Opcional.",
+          "battery_capacity_kwh": "Capacidade útil (líquida) da bateria do seu carro. Consulte a tabela no README se você não souber.",
+          "inactivity_timeout_min": "Uma viagem termina após esse número de minutos sem mudança no hodômetro.",
+          "min_trip_distance_km": "Viagens mais curtas são descartadas como ruído do GPS ou do hodômetro."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Primeiro, MercedesME 2020",
+        "description": "O Mercedes Logbook lê o seu carro a partir do **MercedesME 2020** (mbapi2020), que ainda não está instalado.\n\n1. [Abra o MercedesME 2020 no HACS]({hacs_url}), selecione **Baixar** e reinicie o Home Assistant.\n2. [Configure-o]({setup_url}) com sua conta Mercedes me.\n3. Adicione o Mercedes Logbook novamente: as entidades do seu carro serão escolhidas para você.\n\nOu continue para escolher as entidades você mesmo."
+      },
+      "setup_mbapi2020": {
+        "title": "Primeiro, MercedesME 2020",
+        "description": "O Mercedes Logbook lê o seu carro a partir do **MercedesME 2020** (mbapi2020), que está instalado, mas ainda não configurado.\n\n1. [Configure-o]({setup_url}) com sua conta Mercedes me.\n2. Adicione o Mercedes Logbook novamente: as entidades do seu carro serão escolhidas para você.\n\nOu continue para escolher as entidades você mesmo."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entidade não encontrada no Home Assistant"
+    },
+    "abort": {
+      "already_configured": "O Mercedes Logbook já está configurado",
+      "single_instance_allowed": "O Mercedes Logbook já está configurado; ele registra um carro por instalação do Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "As alterações valem na hora; as viagens já registradas mantêm seus valores.",
+        "data": {
+          "odometer_entity": "Sensor do hodômetro",
+          "tracker_entity": "Rastreador GPS",
+          "soc_entity": "Sensor do nível da bateria (SoC %)",
+          "range_entity": "Sensor de autonomia elétrica",
+          "battery_capacity_kwh": "Capacidade útil da bateria",
+          "inactivity_timeout_min": "Tempo limite de inatividade",
+          "min_trip_distance_km": "Distância mínima da viagem"
+        },
+        "data_description": {
+          "odometer_entity": "O hodômetro do carro, por exemplo `sensor.…_odometer` do Mercedes me (mbapi2020). As viagens começam e terminam conforme ele muda.",
+          "tracker_entity": "O device_tracker do carro, usado para a rota e os endereços de partida e chegada.",
+          "soc_entity": "Estado de carga em %, usado para calcular a energia gasta em cada viagem.",
+          "range_entity": "Opcional.",
+          "battery_capacity_kwh": "Capacidade útil (líquida) da bateria do seu carro. Consulte a tabela no README se você não souber.",
+          "inactivity_timeout_min": "Uma viagem termina após esse número de minutos sem mudança no hodômetro.",
+          "min_trip_distance_km": "Viagens mais curtas são descartadas como ruído do GPS ou do hodômetro."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entidade não encontrada no Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distância neste mês"
+      },
+      "distance_year": {
+        "name": "Distância neste ano"
+      },
+      "kwh_month": {
+        "name": "Energia gasta neste mês"
+      },
+      "avg_consumption": {
+        "name": "Consumo médio neste mês"
+      },
+      "total_trips": {
+        "name": "Total de viagens"
+      },
+      "last_trip": {
+        "name": "Última viagem"
+      },
+      "active_trip": {
+        "name": "Viagem em andamento",
+        "state": {
+          "active": "Em movimento",
+          "idle": "Estacionado"
+        }
+      }
+    }
+  }
+}

@@ -76,6 +76,35 @@ def add_car(hass: HomeAssistant, vin: str, name: str, *, keys=("odometer", "trac
     return ids
 
 
+async def entities_form(hass: HomeAssistant):
+    """The entities form, past the step that explains how to get mbapi2020 when it's missing."""
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    if result["step_id"] != "user":
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["step_id"] == "user"
+    return result
+
+
+async def test_without_mbapi2020_it_says_how_to_install_it(hass: HomeAssistant):
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "install_mbapi2020"
+    links = result["description_placeholders"]
+    assert "hacs_repository/?owner=ReneNulschDE&repository=mbapi2020" in links["hacs_url"]
+    assert links["setup_url"].endswith("config_flow_start/?domain=mbapi2020")
+    # Going on anyway: the entities form, with nothing picked.
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["step_id"] == "user"
+    assert suggestions(result) == {}
+
+
+async def test_mbapi2020_installed_but_not_set_up(hass: HomeAssistant):
+    with patch("custom_components.mercedes_trips.config_flow.async_get_integration"):
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    assert result["step_id"] == "setup_mbapi2020"
+    assert "setup_url" in result["description_placeholders"]
+
+
 async def test_form_suggests_the_cars_entities(hass: HomeAssistant):
     ids = add_car(hass, "W1N0000000000001", "eqb_300")
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
@@ -114,13 +143,13 @@ async def test_disabled_and_foreign_entities_are_not_suggested(hass: HomeAssista
 
 
 async def test_form_without_mbapi2020_suggests_nothing(hass: HomeAssistant):
-    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await entities_form(hass)
     assert suggestions(result) == {}
 
 
 async def test_missing_entities_are_reported(hass: HomeAssistant):
     hass.states.async_set(ODOMETER, "27310")  # the tracker and the SoC don't exist
-    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await entities_form(hass)
     result = await hass.config_entries.flow.async_configure(result["flow_id"], CONFIG)
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {CONF_TRACKER_ENTITY: "entity_not_found", CONF_SOC_ENTITY: "entity_not_found"}
@@ -130,7 +159,7 @@ async def test_missing_entities_are_reported(hass: HomeAssistant):
 
 async def test_valid_form_creates_the_entry(hass: HomeAssistant):
     set_car(hass)
-    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await entities_form(hass)
     result = await hass.config_entries.flow.async_configure(result["flow_id"], CONFIG)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Mercedes Logbook"

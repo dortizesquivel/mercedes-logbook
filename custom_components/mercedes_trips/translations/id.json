@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Mencatat setiap perjalanan Mercedes Anda dari entitas Mercedes me (mbapi2020). Jika integrasi tersebut sudah disiapkan, entitasnya sudah dipilih di bawah.",
+        "data": {
+          "odometer_entity": "Sensor odometer",
+          "tracker_entity": "Pelacak GPS",
+          "soc_entity": "Sensor level baterai (SoC %)",
+          "range_entity": "Sensor jarak tempuh listrik",
+          "battery_capacity_kwh": "Kapasitas baterai yang dapat digunakan",
+          "inactivity_timeout_min": "Batas waktu tidak aktif",
+          "min_trip_distance_km": "Jarak perjalanan minimum"
+        },
+        "data_description": {
+          "odometer_entity": "Odometer mobil, mis. `sensor.…_odometer` dari Mercedes me (mbapi2020). Perjalanan dimulai dan berakhir berdasarkan perubahannya.",
+          "tracker_entity": "device_tracker mobil, digunakan untuk rute serta alamat asal dan tujuan.",
+          "soc_entity": "Status pengisian dalam %, digunakan untuk menghitung energi yang dipakai setiap perjalanan.",
+          "range_entity": "Opsional.",
+          "battery_capacity_kwh": "Kapasitas bersih baterai mobil Anda yang dapat digunakan. Lihat tabel di README jika Anda tidak mengetahuinya.",
+          "inactivity_timeout_min": "Perjalanan berakhir setelah sekian menit tanpa perubahan odometer.",
+          "min_trip_distance_km": "Perjalanan yang lebih pendek dibuang sebagai derau GPS/odometer."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Pertama, MercedesME 2020",
+        "description": "Mercedes Logbook membaca mobil Anda dari **MercedesME 2020** (mbapi2020), yang belum terpasang.\n\n1. [Buka MercedesME 2020 di HACS]({hacs_url}), pilih **Unduh**, lalu mulai ulang Home Assistant.\n2. [Siapkan]({setup_url}) dengan akun Mercedes me Anda.\n3. Tambahkan Mercedes Logbook lagi: entitas mobil Anda akan dipilih secara otomatis.\n\nAtau lanjutkan untuk memilih entitas sendiri."
+      },
+      "setup_mbapi2020": {
+        "title": "Pertama, MercedesME 2020",
+        "description": "Mercedes Logbook membaca mobil Anda dari **MercedesME 2020** (mbapi2020), yang sudah terpasang tetapi belum disiapkan.\n\n1. [Siapkan]({setup_url}) dengan akun Mercedes me Anda.\n2. Tambahkan Mercedes Logbook lagi: entitas mobil Anda akan dipilih secara otomatis.\n\nAtau lanjutkan untuk memilih entitas sendiri."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitas tidak ditemukan di Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook sudah disiapkan",
+      "single_instance_allowed": "Mercedes Logbook sudah disiapkan; integrasi ini mencatat satu mobil per Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Perubahan langsung berlaku; perjalanan yang sudah tercatat tetap mempertahankan nilainya.",
+        "data": {
+          "odometer_entity": "Sensor odometer",
+          "tracker_entity": "Pelacak GPS",
+          "soc_entity": "Sensor level baterai (SoC %)",
+          "range_entity": "Sensor jarak tempuh listrik",
+          "battery_capacity_kwh": "Kapasitas baterai yang dapat digunakan",
+          "inactivity_timeout_min": "Batas waktu tidak aktif",
+          "min_trip_distance_km": "Jarak perjalanan minimum"
+        },
+        "data_description": {
+          "odometer_entity": "Odometer mobil, mis. `sensor.…_odometer` dari Mercedes me (mbapi2020). Perjalanan dimulai dan berakhir berdasarkan perubahannya.",
+          "tracker_entity": "device_tracker mobil, digunakan untuk rute serta alamat asal dan tujuan.",
+          "soc_entity": "Status pengisian dalam %, digunakan untuk menghitung energi yang dipakai setiap perjalanan.",
+          "range_entity": "Opsional.",
+          "battery_capacity_kwh": "Kapasitas bersih baterai mobil Anda yang dapat digunakan. Lihat tabel di README jika Anda tidak mengetahuinya.",
+          "inactivity_timeout_min": "Perjalanan berakhir setelah sekian menit tanpa perubahan odometer.",
+          "min_trip_distance_km": "Perjalanan yang lebih pendek dibuang sebagai derau GPS/odometer."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitas tidak ditemukan di Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Jarak bulan ini"
+      },
+      "distance_year": {
+        "name": "Jarak tahun ini"
+      },
+      "kwh_month": {
+        "name": "Energi terpakai bulan ini"
+      },
+      "avg_consumption": {
+        "name": "Konsumsi rata-rata bulan ini"
+      },
+      "total_trips": {
+        "name": "Total perjalanan"
+      },
+      "last_trip": {
+        "name": "Perjalanan terakhir"
+      },
+      "active_trip": {
+        "name": "Perjalanan berlangsung",
+        "state": {
+          "active": "Berkendara",
+          "idle": "Parkir"
+        }
+      }
+    }
+  }
+}
