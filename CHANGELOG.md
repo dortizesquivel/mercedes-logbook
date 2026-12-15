@@ -2,6 +2,12 @@
 
 Versions before v1.4.0 are summarised from their GitHub release titles; the release pages have the details.
 
+## v1.7.0 - 2026-12-15
+
+- Show the car live on the map, with its route so far and the next update (#16) (a94938a)
+- Bump the actions group with 5 updates (#12) (d8081c2)
+- Bump the pip group with 3 updates (#11) (073eae5)
+
 ## v1.6.0 - 2026-10-21
 
 - Bump the actions group with 5 updates (#7) (bda0cee)
