@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Yn cofnodi pob taith yn eich Mercedes o endidau Mercedes me (mbapi2020). Os yw'r integreiddiad hwnnw wedi'i osod, mae ei endidau eisoes wedi'u dewis isod.",
+        "data": {
+          "odometer_entity": "Synhwyrydd odomedr",
+          "tracker_entity": "Traciwr GPS",
+          "soc_entity": "Synhwyrydd lefel batri (SoC %)",
+          "range_entity": "Synhwyrydd amrediad trydan",
+          "battery_capacity_kwh": "Capasiti batri defnyddiadwy",
+          "inactivity_timeout_min": "Terfyn amser anweithgarwch",
+          "min_trip_distance_km": "Pellter lleiaf taith"
+        },
+        "data_description": {
+          "odometer_entity": "Odomedr y car, e.e. `sensor.…_odometer` o Mercedes me (mbapi2020). Mae teithiau'n dechrau ac yn gorffen pan fydd yn newid.",
+          "tracker_entity": "device_tracker y car, a ddefnyddir ar gyfer y llwybr a'r cyfeiriadau cychwyn a gorffen.",
+          "soc_entity": "Cyflwr gwefr mewn %, a ddefnyddir i gyfrifo'r ynni a ddefnyddiodd pob taith.",
+          "range_entity": "Dewisol.",
+          "battery_capacity_kwh": "Capasiti defnyddiadwy (net) batri eich car. Gweler y tabl yn y README os nad ydych yn ei wybod.",
+          "inactivity_timeout_min": "Mae taith yn dod i ben ar ôl y nifer hwn o funudau heb i'r odomedr newid.",
+          "min_trip_distance_km": "Caiff teithiau byrrach eu taflu fel sŵn GPS/odomedr."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Yn gyntaf, MercedesME 2020",
+        "description": "Mae Mercedes Logbook yn darllen eich car o **MercedesME 2020** (mbapi2020), nad yw wedi'i osod eto.\n\n1. [Agorwch MercedesME 2020 yn HACS]({hacs_url}), dewiswch **Download** ac ailgychwynnwch Home Assistant.\n2. [Ffurfweddwch ef]({setup_url}) gyda'ch cyfrif Mercedes me.\n3. Ychwanegwch Mercedes Logbook eto: bydd endidau eich car yn cael eu dewis i chi.\n\nNeu parhewch i ddewis yr endidau eich hun."
+      },
+      "setup_mbapi2020": {
+        "title": "Yn gyntaf, MercedesME 2020",
+        "description": "Mae Mercedes Logbook yn darllen eich car o **MercedesME 2020** (mbapi2020), sydd wedi'i osod ond heb ei ffurfweddu eto.\n\n1. [Ffurfweddwch ef]({setup_url}) gyda'ch cyfrif Mercedes me.\n2. Ychwanegwch Mercedes Logbook eto: bydd endidau eich car yn cael eu dewis i chi.\n\nNeu parhewch i ddewis yr endidau eich hun."
+      }
+    },
+    "error": {
+      "entity_not_found": "Ni chafwyd hyd i'r endid yn Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mae Mercedes Logbook eisoes wedi'i osod",
+      "single_instance_allowed": "Mae Mercedes Logbook eisoes wedi'i osod; mae'n cofnodi un car fesul Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Mae newidiadau'n dod i rym ar unwaith; mae teithiau a gofnodwyd eisoes yn cadw eu gwerthoedd.",
+        "data": {
+          "odometer_entity": "Synhwyrydd odomedr",
+          "tracker_entity": "Traciwr GPS",
+          "soc_entity": "Synhwyrydd lefel batri (SoC %)",
+          "range_entity": "Synhwyrydd amrediad trydan",
+          "battery_capacity_kwh": "Capasiti batri defnyddiadwy",
+          "inactivity_timeout_min": "Terfyn amser anweithgarwch",
+          "min_trip_distance_km": "Pellter lleiaf taith"
+        },
+        "data_description": {
+          "odometer_entity": "Odomedr y car, e.e. `sensor.…_odometer` o Mercedes me (mbapi2020). Mae teithiau'n dechrau ac yn gorffen pan fydd yn newid.",
+          "tracker_entity": "device_tracker y car, a ddefnyddir ar gyfer y llwybr a'r cyfeiriadau cychwyn a gorffen.",
+          "soc_entity": "Cyflwr gwefr mewn %, a ddefnyddir i gyfrifo'r ynni a ddefnyddiodd pob taith.",
+          "range_entity": "Dewisol.",
+          "battery_capacity_kwh": "Capasiti defnyddiadwy (net) batri eich car. Gweler y tabl yn y README os nad ydych yn ei wybod.",
+          "inactivity_timeout_min": "Mae taith yn dod i ben ar ôl y nifer hwn o funudau heb i'r odomedr newid.",
+          "min_trip_distance_km": "Caiff teithiau byrrach eu taflu fel sŵn GPS/odomedr."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Ni chafwyd hyd i'r endid yn Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Pellter y mis hwn"
+      },
+      "distance_year": {
+        "name": "Pellter eleni"
+      },
+      "kwh_month": {
+        "name": "Ynni a ddefnyddiwyd y mis hwn"
+      },
+      "avg_consumption": {
+        "name": "Defnydd cyfartalog y mis hwn"
+      },
+      "total_trips": {
+        "name": "Cyfanswm teithiau"
+      },
+      "last_trip": {
+        "name": "Taith ddiwethaf"
+      },
+      "active_trip": {
+        "name": "Taith ar y gweill",
+        "state": {
+          "active": "Yn gyrru",
+          "idle": "Wedi parcio"
+        }
+      }
+    }
+  }
+}
