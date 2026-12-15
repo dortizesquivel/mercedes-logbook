@@ -2,6 +2,10 @@
 
 Versions before v1.4.0 are summarised from their GitHub release titles; the release pages have the details.
 
+## v1.8.0 - 2026-12-15
+
+- Show how long the car has been parked, in every Home Assistant language (#17) (0a048f7)
+
 ## v1.7.0 - 2026-12-15
 
 - Show the car live on the map, with its route so far and the next update (#16) (a94938a)
