@@ -5,12 +5,14 @@ from __future__ import annotations
 import sqlite3
 
 from homeassistant.core import HomeAssistant
+from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.mercedes_trips.const import DB_FILENAME
+from custom_components.mercedes_trips.const import CONF_RANGE_ENTITY, DB_FILENAME, DOMAIN
 
-from .common import SOL, coordinator_of, insert, make_trip, set_car
+from .common import CONFIG, RANGE, SOC, SOL, TRACKER, coordinator_of, insert, make_trip, set_car
 
 TRIPS = "/api/mercedes_trips/trips"
 TOTALS = "/api/mercedes_trips/totals"
@@ -43,6 +45,27 @@ async def test_list(hass: HomeAssistant, trips, hass_client):
     assert body["trips"][0]["waypoints"] == [[*SOL, "2026-10-06T09:00:00+02:00", None]]  # a list, not JSON text
     assert body["stats"]["total_trips"] == 3
     assert body["active_trip"] is None
+    # The entities the card watches for the car's live position.
+    live = body["live"]
+    assert {k: live[k] for k in ("tracker", "soc", "range")} == {"tracker": TRACKER, "soc": SOC, "range": RANGE}
+    assert hass.states.get(live["active_trip"]).state == "idle"  # the integration's "trip in progress" sensor
+
+
+async def test_live_without_a_range_entity(hass: HomeAssistant, extra_js_urls, aioclient_mock, hass_client):
+    """The range entity is optional: without one the card shows the charge alone."""
+    hass.config.components.add("frontend")
+    assert await async_setup_component(hass, "http", {})
+    set_car(hass)
+    config = {k: v for k, v in CONFIG.items() if k != CONF_RANGE_ENTITY}
+    entry = MockConfigEntry(domain=DOMAIN, data=config, unique_id=DOMAIN)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    live = (await (await (await hass_client()).get(TRIPS)).json())["live"]
+    assert live["tracker"] == TRACKER
+    assert live["soc"] == SOC
+    assert live["range"] is None
 
 
 async def test_list_with_the_cards_filters(hass: HomeAssistant, trips, hass_client):

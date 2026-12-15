@@ -22,11 +22,13 @@ test('markup in addresses and the title is shown as text', async ({ page }) => {
   const tooltips = card.locator('.leaflet-tooltip');
   await expect(tooltips).not.toHaveCount(0);
   await expect(tooltips.first()).toContainText('<img src=x');
+  // The live strip names the address where the car is parked.
+  await expect(card.locator('#live-place')).toHaveText(`Calle <script>window.__xss = 'script'</script>`);
 
-  // Nothing became an element: no images or SVG besides Leaflet's own (tiles, the attribution's flag),
-  // no scripts, and no handler ran.
+  // Nothing became an element: no images or SVG besides Leaflet's own (tiles, the attribution's flag)
+  // and the card's own icons (the car marker, the follow button), no scripts, and no handler ran.
   const injected = await card.evaluate((el) => el.shadowRoot.querySelectorAll(
-    'img:not(.leaflet-tile), svg:not(.leaflet-attribution-flag), script, [onerror], [onload], [onmouseover]',
+    'img:not(.leaflet-tile), svg:not(.leaflet-attribution-flag, .mt-car svg, #btn-follow svg), script, [onerror], [onload], [onmouseover]',
   ).length);
   expect(injected).toBe(0);
   await page.waitForTimeout(200);

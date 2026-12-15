@@ -140,3 +140,139 @@ test('fits a phone without scrolling sideways', async ({ page }) => {
   expect(box.width).toBeLessThanOrEqual(360);
   expect(errors).toEqual([]);
 });
+
+// The car's live position: the demo parks it where today's last trip ended.
+const strip = (page) => card(page).locator('#live-strip');
+const followBtn = (page) => card(page).locator('#btn-follow');
+
+/** New states for some of the car's entities, as Home Assistant would push them. */
+async function pushStates(page, states) {
+  await card(page).evaluate((el, states) => {
+    const now = new Date().toISOString();
+    const next = { ...el._hass.states };
+    for (const [id, st] of Object.entries(states)) next[id] = { attributes: {}, last_updated: now, ...st };
+    el.hass = { ...el._hass, states: next };
+  }, states);
+}
+const at = (lat, lon) => ({ state: 'not_home', attributes: { latitude: lat, longitude: lon } });
+const TRACKER = 'device_tracker.eqb_300_device_tracker';
+const ACTIVE = 'sensor.mercedes_trips_active_trip';
+const mapCenter = (page) => card(page).evaluate((el) => { const c = el._map.getCenter(); return [+c.lat.toFixed(4), +c.lng.toFixed(4)]; });
+const trail = (page) => card(page).evaluate((el) => el._carTrail?.getLatLngs().length ?? 0);
+
+test('the parked car, where today\'s last trip ended', async ({ page }) => {
+  const { errors } = await openDemo(page);
+  await expect(strip(page)).toBeVisible();
+  await expect(card(page).locator('#live-place')).toHaveText('Calle de Alcalá 42');
+  await expect(card(page).locator('#live-meta')).toHaveText('78 % · 312 km');
+  await expect(card(page).locator('#live-ago')).toHaveText(/^Actualizado hace 40/);
+  await expect(card(page).locator('.mt-car')).toHaveCount(1);
+  await expect(card(page).locator('.mt-car')).not.toHaveClass(/driving/);
+  await expect(card(page).locator('.mt-car .parked')).toBeVisible();    // a car, not the driving arrow
+  await expect(card(page).locator('.mt-car .arrow')).toBeHidden();
+  await expect(followBtn(page)).toHaveText('Ver el coche');
+  await expect(followBtn(page)).toHaveAttribute('aria-pressed', 'false');
+  expect(await trail(page)).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('driving: the car moves on the map, which follows it until dragged', async ({ page }) => {
+  const { errors } = await openDemo(page);
+  // A trip starts: the integration's sensor turns active and the API has the trip.
+  await page.evaluate(() => {
+    const d = new Date(); d.setHours(10, 30, 0, 0);
+    window.demoActiveTrip = { start_time: d.toISOString(), waypoints: [[40.4183, -3.6966, null, null], [40.4193, -3.6931, null, null]] };
+  });
+  await pushStates(page, { [ACTIVE]: { state: 'active' }, [TRACKER]: at(40.4253, -3.6905) });
+  await expect(card(page).locator('#active-badge')).toBeVisible();
+  await expect(card(page).locator('#live-place')).toHaveText('En ruta desde 10:30');
+  await expect(card(page).locator('.mt-car')).toHaveClass(/driving/);
+  await expect(card(page).locator('.mt-car .arrow')).toBeVisible();
+  await expect(card(page).locator('.mt-car .parked')).toBeHidden();
+  await expect(followBtn(page)).toHaveText('Siguiendo al coche');
+  await expect(followBtn(page)).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => trail(page)).toBe(3);                  // the logged route, then the car
+  await expect.poll(() => mapCenter(page)).toEqual([40.4253, -3.6905]);
+  // The ring round the marker fills up until the next fix is due.
+  const ring = card(page).locator('.mt-car .ring .fill');
+  await expect(ring).toHaveClass(/run/);
+  await expect(ring).toHaveCSS('animation-duration', '120s');
+
+  // Two minutes later: a new fix. The map keeps the car in view.
+  await pushStates(page, { [TRACKER]: at(40.4335, -3.6889) });
+  await expect.poll(() => trail(page)).toBe(4);
+  await expect.poll(() => mapCenter(page)).toEqual([40.4335, -3.6889]);
+
+  // Dragging the map stops the following; the car still moves.
+  const box = await card(page).locator('#map').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 120, box.y + box.height / 2 - 60, { steps: 8 });
+  await page.mouse.up();
+  await expect(followBtn(page)).toHaveText('Seguir al coche');
+  await expect(followBtn(page)).toHaveAttribute('aria-pressed', 'false');
+  const dragged = await mapCenter(page);
+  await pushStates(page, { [TRACKER]: at(40.4405, -3.6914) });
+  await expect.poll(() => trail(page)).toBe(5);
+  expect(await mapCenter(page)).toEqual(dragged);
+
+  // The button brings it back.
+  await followBtn(page).click();
+  await expect(followBtn(page)).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => mapCenter(page)).toEqual([40.4405, -3.6914]);
+
+  // The trip ends: no route in progress, and the car is parked again.
+  await page.evaluate(() => { window.demoActiveTrip = null; });
+  await pushStates(page, { [ACTIVE]: { state: 'idle' } });
+  await expect(card(page).locator('#active-badge')).toBeHidden();
+  await expect(card(page).locator('#live-place')).toHaveText('Aparcado');
+  await expect(card(page).locator('.mt-car')).not.toHaveClass(/driving/);
+  await expect.poll(() => trail(page)).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('in a zone, the strip names it as Home Assistant does', async ({ page }) => {
+  const { errors } = await openDemo(page);
+  await card(page).evaluate((el) => { el.hass = { ...el._hass, formatEntityState: (st) => (st.state === 'home' ? 'En casa' : st.state) }; });
+  await pushStates(page, { [TRACKER]: { state: 'home', attributes: { latitude: 40.4183, longitude: -3.6966 } } });
+  await expect(card(page).locator('#live-place')).toHaveText('En casa');
+  expect(errors).toEqual([]);
+});
+
+test('a late fix: the ring stays full and blinks until it arrives', async ({ page }) => {
+  const { errors } = await openDemo(page);
+  const ring = card(page).locator('.mt-car .ring .fill');
+  const late = new Date(NOW.getTime() - 200_000).toISOString();       // 200 s before the page's clock: past the 120 s rhythm
+  await pushStates(page, { [ACTIVE]: { state: 'active' }, [TRACKER]: { ...at(40.4253, -3.6905), last_updated: late } });
+  await expect(card(page).locator('.mt-car')).toHaveClass(/driving/);
+  await expect(ring).toHaveClass(/late/);
+  await expect(ring).not.toHaveClass(/run/);
+  await pushStates(page, { [TRACKER]: at(40.4335, -3.6889) });       // it arrives: the ring starts over
+  await expect(ring).toHaveClass(/run/);
+  await expect(ring).not.toHaveClass(/late/);
+  expect(errors).toEqual([]);
+});
+
+test('no position from the tracker: no strip, marker or button', async ({ page }) => {
+  const { errors } = await openDemo(page);
+  await expect(strip(page)).toBeVisible();
+  await pushStates(page, { [TRACKER]: { state: 'unavailable', attributes: {} } });
+  await expect(strip(page)).toBeHidden();
+  await expect(followBtn(page)).toBeHidden();
+  await expect(card(page).locator('.mt-car')).toHaveCount(0);
+  await pushStates(page, { [TRACKER]: at(40.4183, -3.6966) });          // back again
+  await expect(strip(page)).toBeVisible();
+  await expect(card(page).locator('.mt-car')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('picking a period while driving stops following, to show its trips', async ({ page }) => {
+  const { errors } = await openDemo(page);
+  await pushStates(page, { [ACTIVE]: { state: 'active' }, [TRACKER]: at(40.4253, -3.6905) });
+  await expect(followBtn(page)).toHaveAttribute('aria-pressed', 'true');
+  await chip(page, 'today').click();
+  await expect(trips(page)).toHaveCount(4);
+  await expect(followBtn(page)).toHaveAttribute('aria-pressed', 'false');
+  await expect(followBtn(page)).toHaveText('Seguir al coche');
+  expect(errors).toEqual([]);
+});
