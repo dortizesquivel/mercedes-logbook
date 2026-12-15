@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Registra cada trajecte del teu Mercedes a partir de les entitats de Mercedes me (mbapi2020). Si aquesta integració està configurada, les seves entitats ja estan seleccionades a sota.",
+        "data": {
+          "odometer_entity": "Sensor del comptaquilòmetres",
+          "tracker_entity": "Rastrejador GPS",
+          "soc_entity": "Sensor del nivell de bateria (SoC %)",
+          "range_entity": "Sensor d'autonomia elèctrica",
+          "battery_capacity_kwh": "Capacitat útil de la bateria",
+          "inactivity_timeout_min": "Temps d'inactivitat",
+          "min_trip_distance_km": "Distància mínima del trajecte"
+        },
+        "data_description": {
+          "odometer_entity": "El comptaquilòmetres del cotxe, p. ex. `sensor.…_odometer` de Mercedes me (mbapi2020). Els trajectes comencen i acaben segons els seus canvis.",
+          "tracker_entity": "El device_tracker del cotxe, per a la ruta i les adreces de sortida i d'arribada.",
+          "soc_entity": "Estat de càrrega en %, per calcular l'energia que ha gastat cada trajecte.",
+          "range_entity": "Opcional.",
+          "battery_capacity_kwh": "Capacitat útil (neta) de la bateria del teu cotxe. Si no la saps, consulta la taula del README.",
+          "inactivity_timeout_min": "Un trajecte acaba després d'aquests minuts sense canvis al comptaquilòmetres.",
+          "min_trip_distance_km": "Els trajectes més curts es descarten com a soroll del GPS o del comptaquilòmetres."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Primer, MercedesME 2020",
+        "description": "Mercedes Logbook llegeix el teu cotxe de **MercedesME 2020** (mbapi2020), que encara no està instal·lada.\n\n1. [Obre MercedesME 2020 a HACS]({hacs_url}), selecciona **Descarrega** i reinicia Home Assistant.\n2. [Configura-la]({setup_url}) amb el teu compte de Mercedes me.\n3. Torna a afegir Mercedes Logbook: les entitats del teu cotxe s'escolliran soles.\n\nO continua per triar les entitats tu mateix."
+      },
+      "setup_mbapi2020": {
+        "title": "Primer, MercedesME 2020",
+        "description": "Mercedes Logbook llegeix el teu cotxe de **MercedesME 2020** (mbapi2020), que està instal·lada però encara no configurada.\n\n1. [Configura-la]({setup_url}) amb el teu compte de Mercedes me.\n2. Torna a afegir Mercedes Logbook: les entitats del teu cotxe s'escolliran soles.\n\nO continua per triar les entitats tu mateix."
+      }
+    },
+    "error": {
+      "entity_not_found": "No s'ha trobat l'entitat a Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook ja està configurat",
+      "single_instance_allowed": "Mercedes Logbook ja està configurat; registra un sol cotxe per Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Els canvis s'apliquen de seguida; els trajectes ja registrats mantenen els seus valors.",
+        "data": {
+          "odometer_entity": "Sensor del comptaquilòmetres",
+          "tracker_entity": "Rastrejador GPS",
+          "soc_entity": "Sensor del nivell de bateria (SoC %)",
+          "range_entity": "Sensor d'autonomia elèctrica",
+          "battery_capacity_kwh": "Capacitat útil de la bateria",
+          "inactivity_timeout_min": "Temps d'inactivitat",
+          "min_trip_distance_km": "Distància mínima del trajecte"
+        },
+        "data_description": {
+          "odometer_entity": "El comptaquilòmetres del cotxe, p. ex. `sensor.…_odometer` de Mercedes me (mbapi2020). Els trajectes comencen i acaben segons els seus canvis.",
+          "tracker_entity": "El device_tracker del cotxe, per a la ruta i les adreces de sortida i d'arribada.",
+          "soc_entity": "Estat de càrrega en %, per calcular l'energia que ha gastat cada trajecte.",
+          "range_entity": "Opcional.",
+          "battery_capacity_kwh": "Capacitat útil (neta) de la bateria del teu cotxe. Si no la saps, consulta la taula del README.",
+          "inactivity_timeout_min": "Un trajecte acaba després d'aquests minuts sense canvis al comptaquilòmetres.",
+          "min_trip_distance_km": "Els trajectes més curts es descarten com a soroll del GPS o del comptaquilòmetres."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "No s'ha trobat l'entitat a Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distància aquest mes"
+      },
+      "distance_year": {
+        "name": "Distància aquest any"
+      },
+      "kwh_month": {
+        "name": "Energia gastada aquest mes"
+      },
+      "avg_consumption": {
+        "name": "Consum mitjà aquest mes"
+      },
+      "total_trips": {
+        "name": "Total de trajectes"
+      },
+      "last_trip": {
+        "name": "Últim trajecte"
+      },
+      "active_trip": {
+        "name": "Trajecte en curs",
+        "state": {
+          "active": "En ruta",
+          "idle": "Aparcat"
+        }
+      }
+    }
+  }
+}

@@ -27,13 +27,16 @@
     const card = document.createElement("mercedes-trips-card");
     card.setConfig({ title: IMG });
     card.hass = {
-      states: {},
+      // Parked where both trips ended, so the live strip shows a hostile address too.
+      states: {
+        "device_tracker.car": { state: "not_home", last_updated: end, attributes: { latitude: 40.4153, longitude: -3.6845 } },
+      },
       themes: { darkMode: false },
       locale: { language: "en", time_format: "24" },
       config: { latitude: 40.4168, longitude: -3.7038 },
       callApi: (method, path) => Promise.resolve(path.startsWith("mercedes_trips/totals")
         ? { trip_count: 0, distance_km: 0, kwh_used: 0 }
-        : { trips: TRIPS, active_trip: null }),
+        : { trips: TRIPS, active_trip: null, live: { tracker: "device_tracker.car" } }),
     };
     document.body.appendChild(card);
   </script>

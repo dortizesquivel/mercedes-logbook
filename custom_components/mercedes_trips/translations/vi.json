@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Ghi lại mọi chuyến đi của chiếc Mercedes của bạn từ các thực thể Mercedes me (mbapi2020). Nếu tích hợp đó đã được thiết lập, các thực thể của nó đã được chọn sẵn bên dưới.",
+        "data": {
+          "odometer_entity": "Cảm biến công-tơ-mét",
+          "tracker_entity": "Thiết bị theo dõi GPS",
+          "soc_entity": "Cảm biến mức pin (SoC %)",
+          "range_entity": "Cảm biến quãng đường chạy điện",
+          "battery_capacity_kwh": "Dung lượng pin khả dụng",
+          "inactivity_timeout_min": "Thời gian chờ khi không hoạt động",
+          "min_trip_distance_km": "Quãng đường tối thiểu của chuyến đi"
+        },
+        "data_description": {
+          "odometer_entity": "Công-tơ-mét của xe, ví dụ `sensor.…_odometer` từ Mercedes me (mbapi2020). Chuyến đi bắt đầu và kết thúc theo các thay đổi của nó.",
+          "tracker_entity": "device_tracker của xe, dùng cho lộ trình và địa chỉ điểm đi/điểm đến.",
+          "soc_entity": "Mức sạc theo %, dùng để tính năng lượng mà mỗi chuyến đi đã dùng.",
+          "range_entity": "Không bắt buộc.",
+          "battery_capacity_kwh": "Dung lượng khả dụng (thực) của pin xe. Nếu không biết, hãy xem bảng trong README.",
+          "inactivity_timeout_min": "Chuyến đi kết thúc sau ngần này phút mà công-tơ-mét không thay đổi.",
+          "min_trip_distance_km": "Các chuyến đi ngắn hơn sẽ bị loại bỏ vì được coi là nhiễu GPS/công-tơ-mét."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Trước tiên, MercedesME 2020",
+        "description": "Mercedes Logbook đọc dữ liệu xe của bạn từ **MercedesME 2020** (mbapi2020), tích hợp này chưa được cài đặt.\n\n1. [Mở MercedesME 2020 trong HACS]({hacs_url}), chọn **Tải xuống** rồi khởi động lại Home Assistant.\n2. [Thiết lập tích hợp]({setup_url}) bằng tài khoản Mercedes me của bạn.\n3. Thêm lại Mercedes Logbook: các thực thể của xe bạn sẽ được chọn sẵn.\n\nHoặc tiếp tục để tự chọn các thực thể."
+      },
+      "setup_mbapi2020": {
+        "title": "Trước tiên, MercedesME 2020",
+        "description": "Mercedes Logbook đọc dữ liệu xe của bạn từ **MercedesME 2020** (mbapi2020), tích hợp này đã được cài đặt nhưng chưa được thiết lập.\n\n1. [Thiết lập tích hợp]({setup_url}) bằng tài khoản Mercedes me của bạn.\n2. Thêm lại Mercedes Logbook: các thực thể của xe bạn sẽ được chọn sẵn.\n\nHoặc tiếp tục để tự chọn các thực thể."
+      }
+    },
+    "error": {
+      "entity_not_found": "Không tìm thấy thực thể trong Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook đã được thiết lập",
+      "single_instance_allowed": "Mercedes Logbook đã được thiết lập; mỗi Home Assistant chỉ ghi nhật ký cho một xe."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Thay đổi được áp dụng ngay; các chuyến đi đã ghi vẫn giữ nguyên giá trị.",
+        "data": {
+          "odometer_entity": "Cảm biến công-tơ-mét",
+          "tracker_entity": "Thiết bị theo dõi GPS",
+          "soc_entity": "Cảm biến mức pin (SoC %)",
+          "range_entity": "Cảm biến quãng đường chạy điện",
+          "battery_capacity_kwh": "Dung lượng pin khả dụng",
+          "inactivity_timeout_min": "Thời gian chờ khi không hoạt động",
+          "min_trip_distance_km": "Quãng đường tối thiểu của chuyến đi"
+        },
+        "data_description": {
+          "odometer_entity": "Công-tơ-mét của xe, ví dụ `sensor.…_odometer` từ Mercedes me (mbapi2020). Chuyến đi bắt đầu và kết thúc theo các thay đổi của nó.",
+          "tracker_entity": "device_tracker của xe, dùng cho lộ trình và địa chỉ điểm đi/điểm đến.",
+          "soc_entity": "Mức sạc theo %, dùng để tính năng lượng mà mỗi chuyến đi đã dùng.",
+          "range_entity": "Không bắt buộc.",
+          "battery_capacity_kwh": "Dung lượng khả dụng (thực) của pin xe. Nếu không biết, hãy xem bảng trong README.",
+          "inactivity_timeout_min": "Chuyến đi kết thúc sau ngần này phút mà công-tơ-mét không thay đổi.",
+          "min_trip_distance_km": "Các chuyến đi ngắn hơn sẽ bị loại bỏ vì được coi là nhiễu GPS/công-tơ-mét."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Không tìm thấy thực thể trong Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Quãng đường tháng này"
+      },
+      "distance_year": {
+        "name": "Quãng đường năm nay"
+      },
+      "kwh_month": {
+        "name": "Năng lượng đã dùng tháng này"
+      },
+      "avg_consumption": {
+        "name": "Tiêu thụ trung bình tháng này"
+      },
+      "total_trips": {
+        "name": "Tổng số chuyến đi"
+      },
+      "last_trip": {
+        "name": "Chuyến đi gần nhất"
+      },
+      "active_trip": {
+        "name": "Chuyến đi đang diễn ra",
+        "state": {
+          "active": "Đang di chuyển",
+          "idle": "Đang đỗ"
+        }
+      }
+    }
+  }
+}

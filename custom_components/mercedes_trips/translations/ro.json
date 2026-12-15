@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Înregistrează fiecare călătorie a mașinii dumneavoastră Mercedes din entitățile Mercedes me (mbapi2020). Dacă acea integrare este configurată, entitățile ei sunt deja selectate mai jos.",
+        "data": {
+          "odometer_entity": "Senzor kilometraj",
+          "tracker_entity": "Tracker GPS",
+          "soc_entity": "Senzor nivel baterie (SoC %)",
+          "range_entity": "Senzor autonomie electrică",
+          "battery_capacity_kwh": "Capacitatea utilă a bateriei",
+          "inactivity_timeout_min": "Timp de inactivitate",
+          "min_trip_distance_km": "Distanța minimă a călătoriei"
+        },
+        "data_description": {
+          "odometer_entity": "Kilometrajul mașinii, de ex. `sensor.…_odometer` din Mercedes me (mbapi2020). Călătoriile încep și se termină odată cu modificările sale.",
+          "tracker_entity": "device_tracker-ul mașinii, folosit pentru traseu și pentru adresele de plecare și sosire.",
+          "soc_entity": "Nivelul de încărcare în %, folosit pentru a calcula energia consumată la fiecare călătorie.",
+          "range_entity": "Opțional.",
+          "battery_capacity_kwh": "Capacitatea utilă (netă) a bateriei mașinii dumneavoastră. Dacă nu o cunoașteți, consultați tabelul din README.",
+          "inactivity_timeout_min": "O călătorie se încheie după acest număr de minute fără ca kilometrajul să se schimbe.",
+          "min_trip_distance_km": "Călătoriile mai scurte sunt ignorate ca zgomot GPS/kilometraj."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Mai întâi, MercedesME 2020",
+        "description": "Mercedes Logbook citește datele mașinii dumneavoastră din **MercedesME 2020** (mbapi2020), care nu este încă instalată.\n\n1. [Deschideți MercedesME 2020 în HACS]({hacs_url}), selectați **Descarcă** și reporniți Home Assistant.\n2. [Configurați-o]({setup_url}) cu contul dumneavoastră Mercedes me.\n3. Adăugați din nou Mercedes Logbook: entitățile mașinii vor fi alese automat.\n\nSau continuați pentru a alege manual entitățile."
+      },
+      "setup_mbapi2020": {
+        "title": "Mai întâi, MercedesME 2020",
+        "description": "Mercedes Logbook citește datele mașinii dumneavoastră din **MercedesME 2020** (mbapi2020), care este instalată, dar încă neconfigurată.\n\n1. [Configurați-o]({setup_url}) cu contul dumneavoastră Mercedes me.\n2. Adăugați din nou Mercedes Logbook: entitățile mașinii vor fi alese automat.\n\nSau continuați pentru a alege manual entitățile."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitatea nu a fost găsită în Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook este deja configurat",
+      "single_instance_allowed": "Mercedes Logbook este deja configurat; înregistrează o singură mașină per instanță Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Modificările se aplică imediat; călătoriile deja înregistrate își păstrează valorile.",
+        "data": {
+          "odometer_entity": "Senzor kilometraj",
+          "tracker_entity": "Tracker GPS",
+          "soc_entity": "Senzor nivel baterie (SoC %)",
+          "range_entity": "Senzor autonomie electrică",
+          "battery_capacity_kwh": "Capacitatea utilă a bateriei",
+          "inactivity_timeout_min": "Timp de inactivitate",
+          "min_trip_distance_km": "Distanța minimă a călătoriei"
+        },
+        "data_description": {
+          "odometer_entity": "Kilometrajul mașinii, de ex. `sensor.…_odometer` din Mercedes me (mbapi2020). Călătoriile încep și se termină odată cu modificările sale.",
+          "tracker_entity": "device_tracker-ul mașinii, folosit pentru traseu și pentru adresele de plecare și sosire.",
+          "soc_entity": "Nivelul de încărcare în %, folosit pentru a calcula energia consumată la fiecare călătorie.",
+          "range_entity": "Opțional.",
+          "battery_capacity_kwh": "Capacitatea utilă (netă) a bateriei mașinii dumneavoastră. Dacă nu o cunoașteți, consultați tabelul din README.",
+          "inactivity_timeout_min": "O călătorie se încheie după acest număr de minute fără ca kilometrajul să se schimbe.",
+          "min_trip_distance_km": "Călătoriile mai scurte sunt ignorate ca zgomot GPS/kilometraj."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitatea nu a fost găsită în Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distanța luna aceasta"
+      },
+      "distance_year": {
+        "name": "Distanța anul acesta"
+      },
+      "kwh_month": {
+        "name": "Energie consumată luna aceasta"
+      },
+      "avg_consumption": {
+        "name": "Consum mediu luna aceasta"
+      },
+      "total_trips": {
+        "name": "Total călătorii"
+      },
+      "last_trip": {
+        "name": "Ultima călătorie"
+      },
+      "active_trip": {
+        "name": "Călătorie în desfășurare",
+        "state": {
+          "active": "În deplasare",
+          "idle": "Parcată"
+        }
+      }
+    }
+  }
+}

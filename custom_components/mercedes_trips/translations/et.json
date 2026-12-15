@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Logib iga sinu Mercedese sõidu Mercedes me (mbapi2020) olemite põhjal. Kui see sidumine on seadistatud, on selle olemid allpool juba valitud.",
+        "data": {
+          "odometer_entity": "Läbisõidumõõdiku andur",
+          "tracker_entity": "GPS-jälgija",
+          "soc_entity": "Aku laetuse andur (SoC %)",
+          "range_entity": "Elektrilise sõiduulatuse andur",
+          "battery_capacity_kwh": "Aku kasutatav mahtuvus",
+          "inactivity_timeout_min": "Tegevusetuse ajalõpp",
+          "min_trip_distance_km": "Sõidu minimaalne pikkus"
+        },
+        "data_description": {
+          "odometer_entity": "Auto läbisõidumõõdik, nt `sensor.…_odometer` sidumisest Mercedes me (mbapi2020). Sõidud algavad ja lõpevad selle muutuste järgi.",
+          "tracker_entity": "Auto device_tracker, mida kasutatakse marsruudi ning algus- ja lõppaadressi jaoks.",
+          "soc_entity": "Laetuse tase (%), mille abil arvutatakse iga sõidu energiakulu.",
+          "range_entity": "Valikuline.",
+          "battery_capacity_kwh": "Auto aku kasutatav (neto) mahtuvus. Kui sa seda ei tea, vaata tabelit README-s.",
+          "inactivity_timeout_min": "Sõit lõpeb, kui läbisõidumõõdik pole nii mitu minutit muutunud.",
+          "min_trip_distance_km": "Lühemad sõidud jäetakse kõrvale kui GPS-i/läbisõidumõõdiku müra."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Kõigepealt MercedesME 2020",
+        "description": "Mercedes Logbook loeb sinu auto andmeid sidumisest **MercedesME 2020** (mbapi2020), mis pole veel paigaldatud.\n\n1. [Ava MercedesME 2020 HACS-is]({hacs_url}), vali **Laadi alla** ja taaskäivita Home Assistant.\n2. [Seadista see]({setup_url}) oma Mercedes me kontoga.\n3. Lisa Mercedes Logbook uuesti: sinu auto olemid valitakse sinu eest.\n\nVõi jätka ja vali olemid ise."
+      },
+      "setup_mbapi2020": {
+        "title": "Kõigepealt MercedesME 2020",
+        "description": "Mercedes Logbook loeb sinu auto andmeid sidumisest **MercedesME 2020** (mbapi2020), mis on paigaldatud, kuid pole veel seadistatud.\n\n1. [Seadista see]({setup_url}) oma Mercedes me kontoga.\n2. Lisa Mercedes Logbook uuesti: sinu auto olemid valitakse sinu eest.\n\nVõi jätka ja vali olemid ise."
+      }
+    },
+    "error": {
+      "entity_not_found": "Olemit ei leitud Home Assistantist"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook on juba seadistatud",
+      "single_instance_allowed": "Mercedes Logbook on juba seadistatud; see logib ühe auto Home Assistanti kohta."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Muudatused rakenduvad kohe; juba logitud sõidud säilitavad oma väärtused.",
+        "data": {
+          "odometer_entity": "Läbisõidumõõdiku andur",
+          "tracker_entity": "GPS-jälgija",
+          "soc_entity": "Aku laetuse andur (SoC %)",
+          "range_entity": "Elektrilise sõiduulatuse andur",
+          "battery_capacity_kwh": "Aku kasutatav mahtuvus",
+          "inactivity_timeout_min": "Tegevusetuse ajalõpp",
+          "min_trip_distance_km": "Sõidu minimaalne pikkus"
+        },
+        "data_description": {
+          "odometer_entity": "Auto läbisõidumõõdik, nt `sensor.…_odometer` sidumisest Mercedes me (mbapi2020). Sõidud algavad ja lõpevad selle muutuste järgi.",
+          "tracker_entity": "Auto device_tracker, mida kasutatakse marsruudi ning algus- ja lõppaadressi jaoks.",
+          "soc_entity": "Laetuse tase (%), mille abil arvutatakse iga sõidu energiakulu.",
+          "range_entity": "Valikuline.",
+          "battery_capacity_kwh": "Auto aku kasutatav (neto) mahtuvus. Kui sa seda ei tea, vaata tabelit README-s.",
+          "inactivity_timeout_min": "Sõit lõpeb, kui läbisõidumõõdik pole nii mitu minutit muutunud.",
+          "min_trip_distance_km": "Lühemad sõidud jäetakse kõrvale kui GPS-i/läbisõidumõõdiku müra."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Olemit ei leitud Home Assistantist"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Vahemaa sel kuul"
+      },
+      "distance_year": {
+        "name": "Vahemaa sel aastal"
+      },
+      "kwh_month": {
+        "name": "Energiakulu sel kuul"
+      },
+      "avg_consumption": {
+        "name": "Keskmine kulu sel kuul"
+      },
+      "total_trips": {
+        "name": "Sõite kokku"
+      },
+      "last_trip": {
+        "name": "Viimane sõit"
+      },
+      "active_trip": {
+        "name": "Käimasolev sõit",
+        "state": {
+          "active": "Sõidab",
+          "idle": "Pargitud"
+        }
+      }
+    }
+  }
+}

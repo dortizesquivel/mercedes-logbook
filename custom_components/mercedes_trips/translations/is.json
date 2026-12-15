@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Skráir allar ferðir Mercedes-bílsins þíns út frá einingum Mercedes me (mbapi2020). Ef sú samþætting er uppsett eru einingar hennar þegar valdar hér fyrir neðan.",
+        "data": {
+          "odometer_entity": "Kílómetramælisskynjari",
+          "tracker_entity": "GPS-rekjari",
+          "soc_entity": "Hleðslustöðuskynjari (SoC %)",
+          "range_entity": "Skynjari fyrir rafdrægni",
+          "battery_capacity_kwh": "Nothæf rýmd rafhlöðu",
+          "inactivity_timeout_min": "Tímamörk aðgerðaleysis",
+          "min_trip_distance_km": "Lágmarksvegalengd ferðar"
+        },
+        "data_description": {
+          "odometer_entity": "Kílómetramælir bílsins, t.d. `sensor.…_odometer` frá Mercedes me (mbapi2020). Ferðir hefjast og enda þegar hann breytist.",
+          "tracker_entity": "device_tracker bílsins, notaður fyrir leiðina og upphafs- og lokaheimilisföng.",
+          "soc_entity": "Hleðslustaða í %, notuð til að reikna orkuna sem hver ferð notaði.",
+          "range_entity": "Valfrjálst.",
+          "battery_capacity_kwh": "Nothæf (nettó) rýmd rafhlöðu bílsins. Sjáðu töfluna í README ef þú veist hana ekki.",
+          "inactivity_timeout_min": "Ferð lýkur eftir þennan fjölda mínútna án breytinga á kílómetramælinum.",
+          "min_trip_distance_km": "Styttri ferðum er hent sem suði frá GPS/kílómetramæli."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Fyrst MercedesME 2020",
+        "description": "Mercedes Logbook les gögn bílsins þíns úr samþættingunni **MercedesME 2020** (mbapi2020), sem hefur ekki enn verið sett inn.\n\n1. [Opnaðu MercedesME 2020 í HACS]({hacs_url}), veldu **Download** og endurræstu Home Assistant.\n2. [Settu hana upp]({setup_url}) með Mercedes me-aðganginum þínum.\n3. Bættu Mercedes Logbook við aftur: einingar bílsins þíns verða valdar sjálfkrafa.\n\nEða haltu áfram til að velja einingarnar handvirkt."
+      },
+      "setup_mbapi2020": {
+        "title": "Fyrst MercedesME 2020",
+        "description": "Mercedes Logbook les gögn bílsins þíns úr samþættingunni **MercedesME 2020** (mbapi2020), sem hefur verið sett inn en er ekki enn uppsett.\n\n1. [Settu hana upp]({setup_url}) með Mercedes me-aðganginum þínum.\n2. Bættu Mercedes Logbook við aftur: einingar bílsins þíns verða valdar sjálfkrafa.\n\nEða haltu áfram til að velja einingarnar handvirkt."
+      }
+    },
+    "error": {
+      "entity_not_found": "Eining fannst ekki í Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook er þegar uppsett",
+      "single_instance_allowed": "Mercedes Logbook er þegar uppsett; það skráir einn bíl á hvert Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Breytingar taka gildi strax; ferðir sem þegar eru skráðar halda gildum sínum.",
+        "data": {
+          "odometer_entity": "Kílómetramælisskynjari",
+          "tracker_entity": "GPS-rekjari",
+          "soc_entity": "Hleðslustöðuskynjari (SoC %)",
+          "range_entity": "Skynjari fyrir rafdrægni",
+          "battery_capacity_kwh": "Nothæf rýmd rafhlöðu",
+          "inactivity_timeout_min": "Tímamörk aðgerðaleysis",
+          "min_trip_distance_km": "Lágmarksvegalengd ferðar"
+        },
+        "data_description": {
+          "odometer_entity": "Kílómetramælir bílsins, t.d. `sensor.…_odometer` frá Mercedes me (mbapi2020). Ferðir hefjast og enda þegar hann breytist.",
+          "tracker_entity": "device_tracker bílsins, notaður fyrir leiðina og upphafs- og lokaheimilisföng.",
+          "soc_entity": "Hleðslustaða í %, notuð til að reikna orkuna sem hver ferð notaði.",
+          "range_entity": "Valfrjálst.",
+          "battery_capacity_kwh": "Nothæf (nettó) rýmd rafhlöðu bílsins. Sjáðu töfluna í README ef þú veist hana ekki.",
+          "inactivity_timeout_min": "Ferð lýkur eftir þennan fjölda mínútna án breytinga á kílómetramælinum.",
+          "min_trip_distance_km": "Styttri ferðum er hent sem suði frá GPS/kílómetramæli."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Eining fannst ekki í Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Vegalengd í þessum mánuði"
+      },
+      "distance_year": {
+        "name": "Vegalengd á þessu ári"
+      },
+      "kwh_month": {
+        "name": "Orkunotkun í þessum mánuði"
+      },
+      "avg_consumption": {
+        "name": "Meðalnotkun í þessum mánuði"
+      },
+      "total_trips": {
+        "name": "Ferðir alls"
+      },
+      "last_trip": {
+        "name": "Síðasta ferð"
+      },
+      "active_trip": {
+        "name": "Ferð í gangi",
+        "state": {
+          "active": "Á ferð",
+          "idle": "Í stæði"
+        }
+      }
+    }
+  }
+}

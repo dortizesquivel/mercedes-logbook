@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Zeichnet jede Fahrt deines Mercedes anhand der Entitäten von Mercedes me (mbapi2020) auf. Ist diese Integration eingerichtet, sind ihre Entitäten unten bereits ausgewählt.",
+        "data": {
+          "odometer_entity": "Kilometerstand-Sensor",
+          "tracker_entity": "GPS-Tracker",
+          "soc_entity": "Akkustand-Sensor (SoC %)",
+          "range_entity": "Sensor für elektrische Reichweite",
+          "battery_capacity_kwh": "Nutzbare Akkukapazität",
+          "inactivity_timeout_min": "Inaktivitäts-Timeout",
+          "min_trip_distance_km": "Mindeststrecke einer Fahrt"
+        },
+        "data_description": {
+          "odometer_entity": "Der Kilometerstand des Autos, z. B. `sensor.…_odometer` von Mercedes me (mbapi2020). Fahrten beginnen und enden, wenn er sich ändert.",
+          "tracker_entity": "Der device_tracker des Autos, für die Route und die Start- und Zieladressen.",
+          "soc_entity": "Ladezustand in %, um die Energie jeder Fahrt zu berechnen.",
+          "range_entity": "Optional.",
+          "battery_capacity_kwh": "Nutzbare (Netto-)Kapazität des Akkus deines Autos. Wenn du sie nicht kennst, sieh in der Tabelle im README nach.",
+          "inactivity_timeout_min": "Eine Fahrt endet nach so vielen Minuten ohne Änderung des Kilometerstands.",
+          "min_trip_distance_km": "Kürzere Fahrten werden als GPS- bzw. Kilometerstand-Rauschen verworfen."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Zuerst MercedesME 2020",
+        "description": "Mercedes Logbook liest dein Auto aus der Integration **MercedesME 2020** (mbapi2020), die noch nicht installiert ist.\n\n1. [Öffne MercedesME 2020 in HACS]({hacs_url}), wähle **Herunterladen** und starte Home Assistant neu.\n2. [Richte sie mit deinem Mercedes me-Konto ein]({setup_url}).\n3. Füge Mercedes Logbook erneut hinzu: Die Entitäten deines Autos werden dann für dich ausgewählt.\n\nOder fahre fort, um die Entitäten selbst auszuwählen."
+      },
+      "setup_mbapi2020": {
+        "title": "Zuerst MercedesME 2020",
+        "description": "Mercedes Logbook liest dein Auto aus der Integration **MercedesME 2020** (mbapi2020), die installiert, aber noch nicht eingerichtet ist.\n\n1. [Richte sie mit deinem Mercedes me-Konto ein]({setup_url}).\n2. Füge Mercedes Logbook erneut hinzu: Die Entitäten deines Autos werden dann für dich ausgewählt.\n\nOder fahre fort, um die Entitäten selbst auszuwählen."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entität in Home Assistant nicht gefunden"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook ist bereits eingerichtet",
+      "single_instance_allowed": "Mercedes Logbook ist bereits eingerichtet; es zeichnet ein Auto pro Home Assistant auf."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Änderungen gelten sofort; bereits aufgezeichnete Fahrten behalten ihre Werte.",
+        "data": {
+          "odometer_entity": "Kilometerstand-Sensor",
+          "tracker_entity": "GPS-Tracker",
+          "soc_entity": "Akkustand-Sensor (SoC %)",
+          "range_entity": "Sensor für elektrische Reichweite",
+          "battery_capacity_kwh": "Nutzbare Akkukapazität",
+          "inactivity_timeout_min": "Inaktivitäts-Timeout",
+          "min_trip_distance_km": "Mindeststrecke einer Fahrt"
+        },
+        "data_description": {
+          "odometer_entity": "Der Kilometerstand des Autos, z. B. `sensor.…_odometer` von Mercedes me (mbapi2020). Fahrten beginnen und enden, wenn er sich ändert.",
+          "tracker_entity": "Der device_tracker des Autos, für die Route und die Start- und Zieladressen.",
+          "soc_entity": "Ladezustand in %, um die Energie jeder Fahrt zu berechnen.",
+          "range_entity": "Optional.",
+          "battery_capacity_kwh": "Nutzbare (Netto-)Kapazität des Akkus deines Autos. Wenn du sie nicht kennst, sieh in der Tabelle im README nach.",
+          "inactivity_timeout_min": "Eine Fahrt endet nach so vielen Minuten ohne Änderung des Kilometerstands.",
+          "min_trip_distance_km": "Kürzere Fahrten werden als GPS- bzw. Kilometerstand-Rauschen verworfen."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entität in Home Assistant nicht gefunden"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Strecke diesen Monat"
+      },
+      "distance_year": {
+        "name": "Strecke dieses Jahr"
+      },
+      "kwh_month": {
+        "name": "Energieverbrauch diesen Monat"
+      },
+      "avg_consumption": {
+        "name": "Durchschnittsverbrauch diesen Monat"
+      },
+      "total_trips": {
+        "name": "Fahrten gesamt"
+      },
+      "last_trip": {
+        "name": "Letzte Fahrt"
+      },
+      "active_trip": {
+        "name": "Laufende Fahrt",
+        "state": {
+          "active": "Unterwegs",
+          "idle": "Geparkt"
+        }
+      }
+    }
+  }
+}

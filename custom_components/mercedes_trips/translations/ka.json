@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "აღრიცხავს თქვენი Mercedes-ის ყველა მგზავრობას Mercedes me (mbapi2020)-ის ობიექტების მიხედვით. თუ ეს ინტეგრაცია დაყენებულია, მისი ობიექტები ქვემოთ უკვე არჩეულია.",
+        "data": {
+          "odometer_entity": "ოდომეტრის სენსორი",
+          "tracker_entity": "GPS ტრეკერი",
+          "soc_entity": "ბატარეის დონის სენსორი (SoC %)",
+          "range_entity": "ელექტრო სვლის მარაგის სენსორი",
+          "battery_capacity_kwh": "ბატარეის გამოსაყენებელი ტევადობა",
+          "inactivity_timeout_min": "უმოქმედობის ვადა",
+          "min_trip_distance_km": "მგზავრობის მინიმალური მანძილი"
+        },
+        "data_description": {
+          "odometer_entity": "მანქანის ოდომეტრი, მაგ. `sensor.…_odometer` Mercedes me (mbapi2020)-დან. მგზავრობები მისი ცვლილებებით იწყება და მთავრდება.",
+          "tracker_entity": "მანქანის device_tracker, გამოიყენება მარშრუტისა და გასვლის/ჩასვლის მისამართებისთვის.",
+          "soc_entity": "დამუხტვის დონე %-ში, გამოიყენება თითოეულ მგზავრობაზე დახარჯული ენერგიის გამოსათვლელად.",
+          "range_entity": "არასავალდებულო.",
+          "battery_capacity_kwh": "თქვენი მანქანის ბატარეის გამოსაყენებელი (ნეტო) ტევადობა. თუ არ იცით, იხილეთ ცხრილი README-ში.",
+          "inactivity_timeout_min": "მგზავრობა მთავრდება, თუ ოდომეტრი ამდენი წუთის განმავლობაში არ შეიცვლება.",
+          "min_trip_distance_km": "უფრო მოკლე მგზავრობები უგულებელყოფილია, როგორც GPS/ოდომეტრის ხმაური."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "ჯერ MercedesME 2020",
+        "description": "Mercedes Logbook თქვენი მანქანის მონაცემებს **MercedesME 2020** (mbapi2020)-დან კითხულობს, რომელიც ჯერ არ არის დაინსტალირებული.\n\n1. [გახსენით MercedesME 2020 HACS-ში]({hacs_url}), აირჩიეთ **Download** და გადატვირთეთ Home Assistant.\n2. [დააყენეთ ის]({setup_url}) თქვენი Mercedes me ანგარიშით.\n3. ხელახლა დაამატეთ Mercedes Logbook: თქვენი მანქანის ობიექტები ავტომატურად აირჩევა.\n\nან გააგრძელეთ, რომ ობიექტები თავად აირჩიოთ."
+      },
+      "setup_mbapi2020": {
+        "title": "ჯერ MercedesME 2020",
+        "description": "Mercedes Logbook თქვენი მანქანის მონაცემებს **MercedesME 2020** (mbapi2020)-დან კითხულობს, რომელიც დაინსტალირებულია, მაგრამ ჯერ არ არის დაყენებული.\n\n1. [დააყენეთ ის]({setup_url}) თქვენი Mercedes me ანგარიშით.\n2. ხელახლა დაამატეთ Mercedes Logbook: თქვენი მანქანის ობიექტები ავტომატურად აირჩევა.\n\nან გააგრძელეთ, რომ ობიექტები თავად აირჩიოთ."
+      }
+    },
+    "error": {
+      "entity_not_found": "ობიექტი ვერ მოიძებნა Home Assistant-ში"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook უკვე დაყენებულია",
+      "single_instance_allowed": "Mercedes Logbook უკვე დაყენებულია; ის ერთ Home Assistant-ზე ერთ მანქანას აღრიცხავს."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "ცვლილებები მაშინვე ამოქმედდება; უკვე ჩაწერილი მგზავრობები თავის მნიშვნელობებს ინარჩუნებს.",
+        "data": {
+          "odometer_entity": "ოდომეტრის სენსორი",
+          "tracker_entity": "GPS ტრეკერი",
+          "soc_entity": "ბატარეის დონის სენსორი (SoC %)",
+          "range_entity": "ელექტრო სვლის მარაგის სენსორი",
+          "battery_capacity_kwh": "ბატარეის გამოსაყენებელი ტევადობა",
+          "inactivity_timeout_min": "უმოქმედობის ვადა",
+          "min_trip_distance_km": "მგზავრობის მინიმალური მანძილი"
+        },
+        "data_description": {
+          "odometer_entity": "მანქანის ოდომეტრი, მაგ. `sensor.…_odometer` Mercedes me (mbapi2020)-დან. მგზავრობები მისი ცვლილებებით იწყება და მთავრდება.",
+          "tracker_entity": "მანქანის device_tracker, გამოიყენება მარშრუტისა და გასვლის/ჩასვლის მისამართებისთვის.",
+          "soc_entity": "დამუხტვის დონე %-ში, გამოიყენება თითოეულ მგზავრობაზე დახარჯული ენერგიის გამოსათვლელად.",
+          "range_entity": "არასავალდებულო.",
+          "battery_capacity_kwh": "თქვენი მანქანის ბატარეის გამოსაყენებელი (ნეტო) ტევადობა. თუ არ იცით, იხილეთ ცხრილი README-ში.",
+          "inactivity_timeout_min": "მგზავრობა მთავრდება, თუ ოდომეტრი ამდენი წუთის განმავლობაში არ შეიცვლება.",
+          "min_trip_distance_km": "უფრო მოკლე მგზავრობები უგულებელყოფილია, როგორც GPS/ოდომეტრის ხმაური."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "ობიექტი ვერ მოიძებნა Home Assistant-ში"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "მანძილი ამ თვეში"
+      },
+      "distance_year": {
+        "name": "მანძილი ამ წელს"
+      },
+      "kwh_month": {
+        "name": "დახარჯული ენერგია ამ თვეში"
+      },
+      "avg_consumption": {
+        "name": "საშუალო ხარჯი ამ თვეში"
+      },
+      "total_trips": {
+        "name": "სულ მგზავრობები"
+      },
+      "last_trip": {
+        "name": "ბოლო მგზავრობა"
+      },
+      "active_trip": {
+        "name": "მიმდინარე მგზავრობა",
+        "state": {
+          "active": "გზაშია",
+          "idle": "გაჩერებულია"
+        }
+      }
+    }
+  }
+}

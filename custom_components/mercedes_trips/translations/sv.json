@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Loggar varje resa med din Mercedes utifrån entiteterna från Mercedes me (mbapi2020). Om den integrationen är konfigurerad är dess entiteter redan valda nedan.",
+        "data": {
+          "odometer_entity": "Vägmätarsensor",
+          "tracker_entity": "GPS-spårare",
+          "soc_entity": "Batterinivåsensor (SoC %)",
+          "range_entity": "Sensor för elektrisk räckvidd",
+          "battery_capacity_kwh": "Användbar batterikapacitet",
+          "inactivity_timeout_min": "Tidsgräns för inaktivitet",
+          "min_trip_distance_km": "Minsta resesträcka"
+        },
+        "data_description": {
+          "odometer_entity": "Bilens vägmätare, t.ex. `sensor.…_odometer` från Mercedes me (mbapi2020). Resor startar och slutar när den ändras.",
+          "tracker_entity": "Bilens device_tracker, används för rutten och start- och slutadresserna.",
+          "soc_entity": "Laddningsnivå i %, används för att räkna ut hur mycket energi varje resa förbrukade.",
+          "range_entity": "Valfritt.",
+          "battery_capacity_kwh": "Användbar (netto) kapacitet för bilens batteri. Se tabellen i README om du inte vet den.",
+          "inactivity_timeout_min": "En resa avslutas efter så här många minuter utan att vägmätaren ändras.",
+          "min_trip_distance_km": "Kortare resor kasseras som brus från GPS/vägmätare."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Först MercedesME 2020",
+        "description": "Mercedes Logbook läser in din bil från **MercedesME 2020** (mbapi2020), som inte är installerad än.\n\n1. [Öppna MercedesME 2020 i HACS]({hacs_url}), välj **Ladda ner** och starta om Home Assistant.\n2. [Konfigurera den]({setup_url}) med ditt Mercedes me-konto.\n3. Lägg till Mercedes Logbook igen: bilens entiteter väljs åt dig.\n\nEller fortsätt för att välja entiteterna själv."
+      },
+      "setup_mbapi2020": {
+        "title": "Först MercedesME 2020",
+        "description": "Mercedes Logbook läser in din bil från **MercedesME 2020** (mbapi2020), som är installerad men inte konfigurerad än.\n\n1. [Konfigurera den]({setup_url}) med ditt Mercedes me-konto.\n2. Lägg till Mercedes Logbook igen: bilens entiteter väljs åt dig.\n\nEller fortsätt för att välja entiteterna själv."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteten hittades inte i Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook är redan konfigurerad",
+      "single_instance_allowed": "Mercedes Logbook är redan konfigurerad; den loggar en bil per Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Ändringar gäller direkt; redan loggade resor behåller sina värden.",
+        "data": {
+          "odometer_entity": "Vägmätarsensor",
+          "tracker_entity": "GPS-spårare",
+          "soc_entity": "Batterinivåsensor (SoC %)",
+          "range_entity": "Sensor för elektrisk räckvidd",
+          "battery_capacity_kwh": "Användbar batterikapacitet",
+          "inactivity_timeout_min": "Tidsgräns för inaktivitet",
+          "min_trip_distance_km": "Minsta resesträcka"
+        },
+        "data_description": {
+          "odometer_entity": "Bilens vägmätare, t.ex. `sensor.…_odometer` från Mercedes me (mbapi2020). Resor startar och slutar när den ändras.",
+          "tracker_entity": "Bilens device_tracker, används för rutten och start- och slutadresserna.",
+          "soc_entity": "Laddningsnivå i %, används för att räkna ut hur mycket energi varje resa förbrukade.",
+          "range_entity": "Valfritt.",
+          "battery_capacity_kwh": "Användbar (netto) kapacitet för bilens batteri. Se tabellen i README om du inte vet den.",
+          "inactivity_timeout_min": "En resa avslutas efter så här många minuter utan att vägmätaren ändras.",
+          "min_trip_distance_km": "Kortare resor kasseras som brus från GPS/vägmätare."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteten hittades inte i Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Sträcka denna månad"
+      },
+      "distance_year": {
+        "name": "Sträcka i år"
+      },
+      "kwh_month": {
+        "name": "Energiförbrukning denna månad"
+      },
+      "avg_consumption": {
+        "name": "Snittförbrukning denna månad"
+      },
+      "total_trips": {
+        "name": "Totalt antal resor"
+      },
+      "last_trip": {
+        "name": "Senaste resa"
+      },
+      "active_trip": {
+        "name": "Pågående resa",
+        "state": {
+          "active": "Kör",
+          "idle": "Parkerad"
+        }
+      }
+    }
+  }
+}

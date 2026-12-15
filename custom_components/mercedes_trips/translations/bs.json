@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Bilježi svaku vožnju vašeg Mercedesa iz entiteta Mercedes me (mbapi2020). Ako je ta integracija postavljena, njeni entiteti su već odabrani ispod.",
+        "data": {
+          "odometer_entity": "Senzor kilometraže",
+          "tracker_entity": "GPS lokator",
+          "soc_entity": "Senzor nivoa baterije (SoC %)",
+          "range_entity": "Senzor električnog dometa",
+          "battery_capacity_kwh": "Iskoristivi kapacitet baterije",
+          "inactivity_timeout_min": "Vrijeme neaktivnosti",
+          "min_trip_distance_km": "Minimalna dužina vožnje"
+        },
+        "data_description": {
+          "odometer_entity": "Brojač kilometara auta, npr. `sensor.…_odometer` iz Mercedes me (mbapi2020). Vožnje počinju i završavaju prema njegovim promjenama.",
+          "tracker_entity": "device_tracker auta, koristi se za rutu i adrese polaska i dolaska.",
+          "soc_entity": "Stanje napunjenosti u %, koristi se za izračun energije potrošene u svakoj vožnji.",
+          "range_entity": "Opcionalno.",
+          "battery_capacity_kwh": "Iskoristivi (neto) kapacitet baterije vašeg auta. Ako ga ne znate, pogledajte tabelu u README.",
+          "inactivity_timeout_min": "Vožnja završava nakon toliko minuta bez promjene kilometraže.",
+          "min_trip_distance_km": "Kraće vožnje se odbacuju kao šum GPS-a/brojača kilometara."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Prvo MercedesME 2020",
+        "description": "Mercedes Logbook čita podatke vašeg auta iz integracije **MercedesME 2020** (mbapi2020), koja još nije instalirana.\n\n1. [Otvorite MercedesME 2020 u HACS-u]({hacs_url}), odaberite **Download** i ponovo pokrenite Home Assistant.\n2. [Postavite je]({setup_url}) sa svojim Mercedes me računom.\n3. Ponovo dodajte Mercedes Logbook: entiteti vašeg auta bit će odabrani umjesto vas.\n\nIli nastavite i sami odaberite entitete."
+      },
+      "setup_mbapi2020": {
+        "title": "Prvo MercedesME 2020",
+        "description": "Mercedes Logbook čita podatke vašeg auta iz integracije **MercedesME 2020** (mbapi2020), koja je instalirana, ali još nije postavljena.\n\n1. [Postavite je]({setup_url}) sa svojim Mercedes me računom.\n2. Ponovo dodajte Mercedes Logbook: entiteti vašeg auta bit će odabrani umjesto vas.\n\nIli nastavite i sami odaberite entitete."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitet nije pronađen u sistemu Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook je već postavljen",
+      "single_instance_allowed": "Mercedes Logbook je već postavljen; bilježi jedan auto po instanci Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Promjene se primjenjuju odmah; već zabilježene vožnje zadržavaju svoje vrijednosti.",
+        "data": {
+          "odometer_entity": "Senzor kilometraže",
+          "tracker_entity": "GPS lokator",
+          "soc_entity": "Senzor nivoa baterije (SoC %)",
+          "range_entity": "Senzor električnog dometa",
+          "battery_capacity_kwh": "Iskoristivi kapacitet baterije",
+          "inactivity_timeout_min": "Vrijeme neaktivnosti",
+          "min_trip_distance_km": "Minimalna dužina vožnje"
+        },
+        "data_description": {
+          "odometer_entity": "Brojač kilometara auta, npr. `sensor.…_odometer` iz Mercedes me (mbapi2020). Vožnje počinju i završavaju prema njegovim promjenama.",
+          "tracker_entity": "device_tracker auta, koristi se za rutu i adrese polaska i dolaska.",
+          "soc_entity": "Stanje napunjenosti u %, koristi se za izračun energije potrošene u svakoj vožnji.",
+          "range_entity": "Opcionalno.",
+          "battery_capacity_kwh": "Iskoristivi (neto) kapacitet baterije vašeg auta. Ako ga ne znate, pogledajte tabelu u README.",
+          "inactivity_timeout_min": "Vožnja završava nakon toliko minuta bez promjene kilometraže.",
+          "min_trip_distance_km": "Kraće vožnje se odbacuju kao šum GPS-a/brojača kilometara."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entitet nije pronađen u sistemu Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Udaljenost ovog mjeseca"
+      },
+      "distance_year": {
+        "name": "Udaljenost ove godine"
+      },
+      "kwh_month": {
+        "name": "Potrošena energija ovog mjeseca"
+      },
+      "avg_consumption": {
+        "name": "Prosječna potrošnja ovog mjeseca"
+      },
+      "total_trips": {
+        "name": "Ukupno vožnji"
+      },
+      "last_trip": {
+        "name": "Posljednja vožnja"
+      },
+      "active_trip": {
+        "name": "Vožnja u toku",
+        "state": {
+          "active": "U vožnji",
+          "idle": "Parkiran"
+        }
+      }
+    }
+  }
+}
