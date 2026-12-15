@@ -23,7 +23,7 @@ from custom_components.mercedes_trips import http_views
 from custom_components.mercedes_trips.const import DOMAIN
 from custom_components.mercedes_trips.coordinator import TripCoordinator, _odometer_km, _safe_float
 
-from .common import make_trip
+from .common import CONFIG, make_trip
 
 FUZZ = settings(max_examples=300, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
 
@@ -88,6 +88,8 @@ def coordinator(tmp_path_factory):
     coordinator = TripCoordinator.__new__(TripCoordinator)
     coordinator._db_path = str(tmp_path_factory.mktemp("fuzz") / "mercedes_trips.db")
     coordinator._active_trip = None
+    coordinator._config = CONFIG
+    coordinator._sensors = []
     coordinator._init_db()
     for start in ("2026-10-04T08:10:00+02:00", "2026-10-05T23:30:00+02:00", "2026-10-06T00:15:00+01:00"):
         coordinator._insert_trip(make_trip(start))

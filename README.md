@@ -20,9 +20,9 @@ It comes with a dashboard card: every trip on a map, quick period filters, a log
   <img src="docs/demo.gif" alt="The card in use: switching between periods, opening trips on the map and filtering by hour" width="600">
 </p>
 
-| Dark theme, one trip opened | Light theme, last 7 days |
+| Dark theme, one trip opened, the car parked | Light theme, last 7 days |
 |---|---|
-| <img src="docs/card-dark.png" alt="Card in a dark theme with today's trips and one of them opened" width="100%"> | <img src="docs/card-light.png" alt="Card in a light theme showing the last 7 days" width="100%"> |
+| <img src="docs/card-dark.png" alt="Card in a dark theme with today's trips, one of them opened, and the car parked where the last one ended" width="100%"> | <img src="docs/card-light.png" alt="Card in a light theme showing the last 7 days" width="100%"> |
 
 *All images use the sample trips from the [demo](#development), between public places in Madrid.*
 
@@ -104,6 +104,7 @@ If your Mercedes me account reports the odometer in miles, it is converted to km
 
 ## Features
 
+- **Where the car is now**, live on the map: it moves with each position the car reports and, while it drives, the map follows it and draws the route so far.
 - **Map of every trip**, each in its own colour, on OpenStreetMap, darkened when Home Assistant is in dark mode.
 - **Quick periods**: today, yesterday, 7 days, this month, last month and this year, plus a custom date and hour range.
 - **Stats for the period**: distance, trips, energy and average consumption, each compared with the period right before it.
@@ -130,9 +131,16 @@ title: My logbook  # optional; defaults to "Trip logbook" / "Cuaderno de ruta"
 - **Pick a period** with the chips under the stats. **7 days** is the default; **Back to 7 days** returns there from any other period.
 - **Custom** opens a date range and an hour range: for example, only the trips that started between 18:00 and 23:00.
 - **Open a trip** by clicking it in the list or its line on the map: the map zooms to it, dims the others and the details open under the trip. Click it again to see every trip again.
+- **The car's position** shows on the map, with a strip above it: where it is (the zone, the address where it parked, or since when it's driving), when it last reported, and its charge and range. The car sends its position about every 2 minutes while it drives; the marker (an arrow pointing where it goes, or a car when it's parked) glides to each new one, and a ring round it fills up until the next is due. While it drives the map follows it; drag the map to look elsewhere, and **Follow the car** to go back. Parked, **Show the car** centres the map on it.
 - **The stats** cover the chosen period and show the change against the same number of days just before it. Lower consumption shows in green, higher in red; distance and trips stay neutral.
 - **Theme and language** follow Home Assistant: dark tiles in dark mode, English or Spanish text from your profile.
 - **It adapts to its own width**, so it works in a narrow sections column and on a phone.
+
+<p align="center">
+  <img src="docs/live.gif" alt="The car driving up a Madrid avenue: the map follows it, the route so far is drawn behind it, and a ring round the marker fills up until the next position arrives" width="600">
+</p>
+
+*The car live, two minutes between positions sped up to a few seconds.*
 
 ## Sensors
 
@@ -201,11 +209,17 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
     "avg_kwh_per_100km": 20.8,
     "total_trips": 28
   },
-  "active_trip": null
+  "active_trip": null,
+  "live": {
+    "tracker": "device_tracker.eqb_300_device_tracker",
+    "soc": "sensor.eqb_300_state_of_charge",
+    "range": "sensor.eqb_300_range_electric",
+    "active_trip": "sensor.mercedes_trips_trip_in_progress"
+  }
 }
 ```
 
-Each trip has every column of the database's `trips` table, so it also has its odometer readings, the state of charge before and after, and the start and end coordinates. Start and end times are local, with their UTC offset. Each waypoint is `[latitude, longitude, time, heading]`; the heading can be `null`. `active_trip` is the trip in progress, with its route so far, or `null`.
+Each trip has every column of the database's `trips` table, so it also has its odometer readings, the state of charge before and after, and the start and end coordinates. Start and end times are local, with their UTC offset. Each waypoint is `[latitude, longitude, time, heading]`; the heading can be `null`. `active_trip` is the trip in progress, with its route so far, or `null`. `live` names the entities the card watches to show the car live: Home Assistant pushes their states to the card, so following the car costs no requests to the API. `range` is `null` when no range entity is configured.
 
 **Other endpoints:**
 

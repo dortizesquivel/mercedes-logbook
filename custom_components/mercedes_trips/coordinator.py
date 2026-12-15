@@ -24,6 +24,7 @@ from .const import (
     CONF_INACTIVITY_TIMEOUT,
     CONF_MIN_TRIP_DISTANCE,
     CONF_ODOMETER_ENTITY,
+    CONF_RANGE_ENTITY,
     CONF_SOC_ENTITY,
     CONF_TRACKER_ENTITY,
     DB_FILENAME,
@@ -706,3 +707,18 @@ class TripCoordinator:
     @property
     def active_trip(self) -> dict | None:
         return self._active_trip
+
+    @property
+    def live_entities(self) -> dict:
+        """The entities the card watches to show the car live on its map.
+
+        Home Assistant pushes their states to the card, so it follows the car
+        with no requests to this integration.
+        """
+        active = next((s.entity_id for s in self._sensors if s.translation_key == "active_trip"), None)
+        return {
+            "tracker": self._config[CONF_TRACKER_ENTITY],
+            "soc": self._config.get(CONF_SOC_ENTITY),
+            "range": self._config.get(CONF_RANGE_ENTITY) or None,
+            "active_trip": active,
+        }

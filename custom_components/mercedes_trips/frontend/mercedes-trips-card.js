@@ -27,6 +27,16 @@ const ROUTE_COLORS = ["#00c2b2", "#ffb020", "#9a8cf0", "#ff6b5e"];
 // 30s) don't stall the main thread when drawing/fitting the map.
 const MAX_TRIP_POINTS = 300;
 
+// mbapi2020 reports the car's position about every two minutes while it
+// drives (measured on a real car: 4,700 fixes, 120 s apart, ~860 m apart in
+// town). Each new fix glides the marker over this long instead of jumping.
+const LIVE_GLIDE_MS = 1500;
+// That two-minute rhythm, shown as a ring round the marker that fills up
+// until the next fix is due.
+const LIVE_FIX_INTERVAL_S = 120;
+// A parked car is "at" a logged address when within this of a trip's end.
+const LIVE_NEAR_KM = 0.25;
+
 // UI strings. English is the fallback for every language without its own
 // table; {name} placeholders are filled by _t().
 const STRINGS = {
@@ -37,6 +47,9 @@ const STRINGS = {
     "filter.custom": "Custom", "filter.group": "Period",
     from: "From", to: "To", hours: "Hours", apply: "Apply", backTo: "Back to {label}",
     driving: "Driving",
+    "live.drivingSince": "Driving since {time}", "live.parked": "Parked", "live.updated": "Updated {ago}",
+    "live.follow": "Follow the car", "live.following": "Following the car", "live.show": "Show the car",
+    "live.position": "Where the car is",
     distance: "Distance", trips: "Trips", energy: "Energy", avgConsumption: "Avg. consumption",
     newValue: "New",
     vsPrevDay: "Compared with the previous day", vsPrevDays: "Compared with the previous {days} days",
@@ -54,6 +67,9 @@ const STRINGS = {
     "filter.custom": "Personalizado", "filter.group": "Periodo",
     from: "Desde", to: "Hasta", hours: "Horas", apply: "Aplicar", backTo: "Volver a {label}",
     driving: "En ruta",
+    "live.drivingSince": "En ruta desde {time}", "live.parked": "Aparcado", "live.updated": "Actualizado {ago}",
+    "live.follow": "Seguir al coche", "live.following": "Siguiendo al coche", "live.show": "Ver el coche",
+    "live.position": "Dónde está el coche",
     distance: "Distancia", trips: "Trayectos", energy: "Energía", avgConsumption: "Consumo medio",
     newValue: "Nuevo",
     vsPrevDay: "Comparado con el día anterior", vsPrevDays: "Comparado con los {days} días anteriores",
@@ -184,6 +200,25 @@ function _formatRange(startISO, endISO) {
   const crossYear = s.getFullYear() !== e.getFullYear();
   return `${fmt(s, crossYear)} – ${fmt(e, crossYear || e.getFullYear() !== thisYear)}`;
 }
+// "3 s ago", "hace 2 min": how old the car's last report is.
+function _ago(ms) {
+  const sec = Math.max(0, Math.round((Date.now() - ms) / 1000));
+  const [v, unit] = sec < 60 ? [sec, "second"] : sec < 3600 ? [Math.floor(sec / 60), "minute"]
+    : sec < 86400 ? [Math.floor(sec / 3600), "hour"] : [Math.floor(sec / 86400), "day"];
+  return new Intl.RelativeTimeFormat(_locale, { numeric: "auto", style: "short" }).format(-v, unit);
+}
+function _distKm([lat1, lon1], [lat2, lon2]) {
+  const rad = Math.PI / 180, dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+function _bearing([lat1, lon1], [lat2, lon2]) {
+  const rad = Math.PI / 180;
+  return Math.atan2((lon2 - lon1) * Math.cos(lat1 * rad), lat2 - lat1) / rad;
+}
+function _reducedMotion() {
+  return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
 function _pad2(n) { return String(n).padStart(2, "0"); }
 function _isoDate(d) { return `${d.getFullYear()}-${_pad2(d.getMonth() + 1)}-${_pad2(d.getDate())}`; }
 function _addDays(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
@@ -231,6 +266,11 @@ class MercedesTripsCard extends HTMLElement {
     this._filters = { startDate: "", endDate: "", hourStart: 0, hourEnd: 23 };
     this._rendered = false;
     this._fetchSeq = 0;
+    // Live position: which entities to watch (from the trips API), the
+    // states last drawn, and whether the map keeps the car in view.
+    this._live = null;
+    this._liveSeen = [];
+    this._follow = true;
   }
 
   setConfig(config) {
@@ -245,6 +285,7 @@ class MercedesTripsCard extends HTMLElement {
       this._init();
     }
     this._applyTheme();
+    this._updateLive();
   }
 
   // Cheap enough to run on every hass update: follows HA's light/dark
@@ -417,6 +458,60 @@ class MercedesTripsCard extends HTMLElement {
         }
         .filter-clear:hover { text-decoration: underline; text-underline-offset: 2px; }
         .filter-clear[hidden] { display: none; }
+
+        /* ── Live position: where the car is now ─────────────────────── */
+        .live-strip {
+          display: flex; align-items: center; gap: 10px; margin: 12px 20px 0; padding: 9px 12px;
+          border-radius: 12px; font-size: 0.8rem;
+          background: color-mix(in srgb, var(--accent) 12%, transparent);
+          border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+        .live-strip[hidden] { display: none; }
+        .live-strip .pin {
+          flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+          box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent);
+        }
+        .live-strip .where { flex: 1; min-width: 0; }
+        .live-strip .where b, .live-strip .where span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .live-strip .where b { font-size: 0.88rem; }
+        .live-strip .where span, .live-strip .meta { color: var(--secondary-text-color, #aaa); }
+        .live-strip .meta { flex: none; text-align: right; white-space: nowrap; }
+        .live-strip .meta b { color: var(--primary-text-color, #fff); font-family: var(--font-display); font-size: 0.9rem; }
+
+        /* A pulse that keeps going out from the car: this position is live. */
+        .mt-car .halo { position: absolute; inset: -12px; border-radius: 50%; background: var(--accent); opacity: .2; animation: mt-pulse-out 2.4s ease-out infinite; }
+        @keyframes mt-pulse-out { 0% { transform: scale(.5); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+        /* Next fix: the ring fills over LIVE_FIX_INTERVAL_S (its duration is
+           set inline), then blinks while the fix is late. */
+        .mt-car .ring { position: absolute; inset: -7px; width: 42px; height: 42px; transform: rotate(-90deg); display: none; overflow: visible; }
+        .mt-car.driving .ring { display: block; }
+        .mt-car .ring circle { fill: none; stroke-width: 3.5; }
+        .mt-car .ring .track { stroke: rgba(0,0,0,.35); }
+        .mt-car .ring .fill { stroke: #fff; stroke-linecap: round; stroke-dasharray: 113.1; stroke-dashoffset: 113.1; }
+        .mt-car .ring .fill.run { animation: mt-fill linear forwards; }
+        .mt-car .ring .fill.late { stroke-dashoffset: 0; animation: mt-late 1.2s ease-in-out infinite; }
+        @keyframes mt-fill { to { stroke-dashoffset: 0; } }
+        @keyframes mt-late { 50% { opacity: .3; } }
+        .mt-car .body {
+          position: absolute; inset: 0; border-radius: 50%; background: var(--accent);
+          border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.45); display: grid; place-items: center;
+        }
+        /* Driving: an arrow pointing where it goes. Parked: a car. */
+        .mt-car .arrow, .mt-car .parked { width: 14px; height: 14px; fill: #fff; }
+        .mt-car .arrow, .mt-car.driving .parked { display: none; }
+        .mt-car.driving .arrow { display: block; }
+
+        .follow-btn {
+          position: absolute; right: 10px; bottom: 24px; z-index: 800;
+          display: inline-flex; align-items: center; gap: 6px;
+          font: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+          color: var(--primary-text-color, #fff); background: var(--card-background-color, #1c1c1e);
+          border: 1px solid var(--divider-color, rgba(127,127,127,.3)); border-radius: 100px;
+          padding: 6px 12px 6px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+        }
+        .follow-btn[aria-pressed="true"] { color: var(--accent-on); background: var(--accent); border-color: transparent; }
+        .follow-btn[hidden] { display: none; }
+        .follow-btn svg { width: 14px; height: 14px; fill: currentColor; }
 
         /* ── Map container ─────────────────────────────────────────────
            Position MUST be relative so Leaflet's absolute children are
@@ -604,6 +699,8 @@ class MercedesTripsCard extends HTMLElement {
 
         @media (prefers-reduced-motion: reduce) {
           .badge-live .dot { animation: none; }
+          .mt-car .ring .fill.late { animation: none; }
+          .mt-car .halo { animation: none; }
           .skeleton { animation: none; background: rgba(127,127,127,0.18); }
           .chip-custom .caret { transition: none; }
         }
@@ -638,8 +735,18 @@ class MercedesTripsCard extends HTMLElement {
           </div>
         </div>
 
+        <section class="live-strip" id="live-strip" aria-label="${_t("live.position")}" hidden>
+          <span class="pin" aria-hidden="true"></span>
+          <span class="where"><b id="live-place"></b><span id="live-ago"></span></span>
+          <span class="meta" id="live-meta"></span>
+        </section>
+
         <div id="map-container">
           <div id="map"></div>
+          <button class="follow-btn" id="btn-follow" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3A9 9 0 0 0 13 3.06V1h-2v2.06A9 9 0 0 0 3.06 11H1v2h2.06A9 9 0 0 0 11 20.94V23h2v-2.06A9 9 0 0 0 20.94 13H23v-2h-2.06zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg>
+            <span></span>
+          </button>
         </div>
 
         <div class="trip-list" id="trip-list"></div>
@@ -654,9 +761,17 @@ class MercedesTripsCard extends HTMLElement {
     this.shadowRoot.getElementById("chip-custom").addEventListener("click", () => this._toggleCustomRange());
     this.shadowRoot.getElementById("btn-apply-custom").addEventListener("click", () => this._applyCustomRange());
     this.shadowRoot.getElementById("btn-clear-filter").addEventListener("click", () => this._clearFilter());
+    this.shadowRoot.getElementById("btn-follow").addEventListener("click", () => this._showCar());
+  }
+
+  disconnectedCallback() {
+    clearInterval(this._liveTimer);
+    this._liveTimer = null;
   }
 
   connectedCallback() {
+    // "Updated 2 min ago" has to age even when no state changes.
+    if (!this._liveTimer) this._liveTimer = setInterval(() => this._renderLiveAgo(), 15000);
     // HA sometimes re-attaches the element after navigation. Re-validate the
     // map size so tiles repaint correctly, and retry init if it never ran.
     if (this._map) {
@@ -719,6 +834,11 @@ class MercedesTripsCard extends HTMLElement {
       referrerPolicy: "strict-origin-when-cross-origin",
     }).addTo(this._map);
 
+    // Moving the map by hand means the user wants to look elsewhere: stop
+    // dragging it back to the car until they ask again.
+    this._map.on("dragstart", () => { this._follow = false; this._updateLive(true); });
+    this._carMarker = this._carTrail = null; // they belonged to the previous map, if any
+
     this._map.invalidateSize({ animate: false });
 
     // Re-invalidate at several intervals to cover:
@@ -773,6 +893,7 @@ class MercedesTripsCard extends HTMLElement {
 
     // If data was already fetched before map was ready, draw now
     if (this._trips.length > 0) this._drawMap();
+    this._updateLive(true);
   }
 
   // ── Filters ──────────────────────────────────────────────────────────
@@ -781,6 +902,7 @@ class MercedesTripsCard extends HTMLElement {
     const range = _quickRange(key);
     if (!range) return;
     this._quickFilter = key;
+    this._follow = false;
     this._filters.startDate = _isoDate(range.start);
     this._filters.endDate = _isoDate(range.end);
     this._filters.hourStart = 0;
@@ -811,6 +933,7 @@ class MercedesTripsCard extends HTMLElement {
     const end = this.shadowRoot.getElementById("f-end").value;
     if (!start || !end) return;
     this._quickFilter = "custom";
+    this._follow = false;
     this._filters.startDate = start;
     this._filters.endDate = end;
     this._filters.hourStart = parseInt(this.shadowRoot.getElementById("f-hour-start").value, 10) || 0;
@@ -869,6 +992,7 @@ class MercedesTripsCard extends HTMLElement {
       const data = await this._hass.callApi("GET", `mercedes_trips/trips?${params}`);
       trips = data.trips || [];
       activeTrip = data.active_trip || null;
+      this._live = data.live && data.live.tracker ? data.live : null;
     } catch (e) {
       console.error("Mercedes Logbook card: fetch error", e);
     }
@@ -899,6 +1023,7 @@ class MercedesTripsCard extends HTMLElement {
       console.error("Mercedes Logbook card: map render error", e);
     }
     this._renderList();
+    this._updateLive(true);
 
     this._fetchPreviousTotals(seq);
   }
@@ -1099,7 +1224,8 @@ class MercedesTripsCard extends HTMLElement {
       this._mapLayersByTrip.set(trip.id, layers);
     });
 
-    if (bounds) {
+    // While the map follows the car, the car decides the view.
+    if (bounds && !this._following()) {
       try { this._map.fitBounds(bounds, { padding: [20, 20] }); } catch { /* keep the current view */ }
     }
 
@@ -1243,6 +1369,7 @@ class MercedesTripsCard extends HTMLElement {
     // back to seeing every route at full opacity without changing filters.
     const deselecting = this._selectedTrip && this._selectedTrip.id === trip.id;
     this._selectedTrip = deselecting ? null : trip;
+    if (!deselecting) this._follow = false;
     this._renderList();
     if (!deselecting) this._revealSelectedRow();
 
@@ -1259,6 +1386,208 @@ class MercedesTripsCard extends HTMLElement {
     if (bounds.length > 0) {
       try { this._map.fitBounds(this._L.latLngBounds(bounds), { padding: [30, 30], maxZoom: 14 }); } catch { /* keep the current view */ }
     }
+  }
+
+  // ── Live position ────────────────────────────────────────────────────
+  // The car's tracker (mbapi2020) and the integration's "trip in progress"
+  // sensor are ordinary entities: Home Assistant pushes their states to the
+  // card through `hass`, so the car moves with no requests of its own. This
+  // runs on every hass update and returns at once unless one of the car's
+  // entities changed.
+
+  _liveStates() {
+    const states = this._hass?.states || {}, ids = this._live;
+    return [ids.tracker, ids.soc, ids.range, ids.active_trip].map(id => (id ? states[id] : undefined));
+  }
+
+  _driving() {
+    const active = this._live?.active_trip && this._hass?.states?.[this._live.active_trip];
+    return active ? active.state === "active" : !!this._activeTrip;
+  }
+
+  _carPosition() {
+    const a = this._live && this._hass?.states?.[this._live.tracker]?.attributes;
+    if (!a || a.latitude == null || a.longitude == null) return null;
+    const lat = Number(a.latitude), lon = Number(a.longitude);
+    return Number.isFinite(lat) && Number.isFinite(lon) ? [lat, lon] : null;
+  }
+
+  _following() {
+    return this._follow && this._driving() && !!this._carPosition();
+  }
+
+  _updateLive(force = false) {
+    if (!this._live || !this._hass || !this.shadowRoot.getElementById("live-strip")) return;
+    const seen = this._liveStates();
+    if (!force && seen.every((st, i) => st === this._liveSeen[i])) return;
+    const wasActive = this._liveSeen[3]?.state;
+    this._liveSeen = seen;
+
+    // A trip starting or ending changes the list, the totals and the badge:
+    // fetch them again (that calls back here). A new trip is followed.
+    const nowActive = seen[3]?.state;
+    if (wasActive && nowActive && wasActive !== nowActive && (nowActive === "active") !== !!this._activeTrip) {
+      if (nowActive === "active") this._follow = true;
+      this._fetchAndDraw();
+      return;
+    }
+
+    this._renderLiveStrip();
+    try {
+      this._drawCar();
+    } catch (e) {
+      console.error("Mercedes Logbook card: live position error", e);
+    }
+  }
+
+  _renderLiveStrip() {
+    const strip = this.shadowRoot.getElementById("live-strip");
+    const [tracker, soc, range] = this._liveSeen;
+    const pos = this._carPosition();
+    strip.hidden = !pos;
+    if (!pos) return;
+
+    let place;
+    if (this._driving()) {
+      place = this._activeTrip?.start_time
+        ? _t("live.drivingSince", { time: _formatTime(this._activeTrip.start_time) }) : _t("driving");
+    } else if (tracker.state && !["not_home", "unknown", "unavailable"].includes(tracker.state)) {
+      place = this._hass.formatEntityState ? this._hass.formatEntityState(tracker) : tracker.state; // a zone
+    } else {
+      // Parked away from any zone: the address of the trip that ended here.
+      const near = this._trips.find(t => t.end_lat != null && t.end_lon != null && t.end_address
+        && _distKm(pos, [t.end_lat, t.end_lon]) <= LIVE_NEAR_KM);
+      place = near ? _splitAddress(near.end_address).street : _t("live.parked");
+    }
+    this.shadowRoot.getElementById("live-place").textContent = place;
+
+    const shown = st => st && !["unknown", "unavailable"].includes(st.state);
+    const fmt = st => (this._hass.formatEntityState
+      ? this._hass.formatEntityState(st)
+      : `${st.state} ${st.attributes?.unit_of_measurement || ""}`.trim());
+    const meta = this.shadowRoot.getElementById("live-meta");
+    meta.replaceChildren();
+    if (shown(soc)) meta.append(Object.assign(document.createElement("b"), { textContent: fmt(soc) }));
+    if (shown(range)) meta.append(`${shown(soc) ? " · " : ""}${fmt(range)}`);
+    this._renderLiveAgo();
+  }
+
+  _renderLiveAgo() {
+    const el = this.shadowRoot && this.shadowRoot.getElementById("live-ago");
+    const tracker = this._liveSeen[0];
+    if (!el || !tracker?.last_updated) return;
+    el.textContent = _t("live.updated", { ago: _ago(new Date(tracker.last_updated).getTime()) });
+  }
+
+  _drawCar() {
+    const L = this._L, map = this._map;
+    if (!L || !map) return;
+    const pos = this._carPosition();
+    const btn = this.shadowRoot.getElementById("btn-follow");
+    btn.hidden = !pos;
+    if (!pos) {
+      if (this._carMarker) this._carMarker.remove();
+      if (this._carTrail) this._carTrail.remove();
+      this._carMarker = this._carTrail = null;
+      return;
+    }
+    const driving = this._driving();
+    if (!driving) this._fixAt = null; // the next trip's ring starts from its own first fix
+
+    // The route so far: what the integration logged, then each fix since.
+    if (driving) {
+      if (!this._carTrail) {
+        const accent = getComputedStyle(this.shadowRoot.querySelector(".card")).getPropertyValue("--accent").trim();
+        const logged = (this._activeTrip?.waypoints || []).filter(w => w && w.length >= 2).map(w => [w[0], w[1]]);
+        this._carTrail = L.polyline(logged, { color: accent || "#03a9f4", weight: 4, opacity: 0.9, interactive: false }).addTo(map);
+      }
+      const pts = this._carTrail.getLatLngs(), last = pts[pts.length - 1];
+      if (!last || last.lat !== pos[0] || last.lng !== pos[1]) this._carTrail.addLatLng(pos);
+    } else if (this._carTrail) {
+      this._carTrail.remove();
+      this._carTrail = null;
+    }
+
+    let from = null;
+    if (!this._carMarker) {
+      this._carMarker = L.marker(pos, {
+        icon: L.divIcon({
+          className: "mt-car", iconSize: [28, 28], iconAnchor: [14, 14],
+          html: `<span class="halo"></span>
+            <svg class="ring" viewBox="0 0 42 42"><circle class="track" cx="21" cy="21" r="18"/><circle class="fill" cx="21" cy="21" r="18"/></svg>
+            <span class="body"><svg class="arrow" viewBox="0 0 24 24"><path d="M12 2 4.5 20.3l.7.7L12 18l6.8 3 .7-.7z"/></svg><svg class="parked" viewBox="0 0 24 24"><path d="M6.2 6.5A2 2 0 0 1 8 5.3h8a2 2 0 0 1 1.8 1.2L19.6 11H4.4zM3 12.5A1.5 1.5 0 0 1 4.5 11h15a1.5 1.5 0 0 1 1.5 1.5V18h-1.5v1.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V18H8v1.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V18H3zm3 1.5a1.3 1.3 0 1 0 0 2.6A1.3 1.3 0 0 0 6 14zm12 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></span>`,
+        }),
+        zIndexOffset: 1000, keyboard: false, interactive: false,
+      }).addTo(map);
+    } else {
+      from = this._carMarker.getLatLng();
+      this._glideCar(from, pos);
+    }
+    const el = this._carMarker.getElement();
+    if (el) {
+      el.classList.toggle("driving", driving);
+      const h = Number(this._liveSeen[0]?.attributes?.positionHeading);
+      const heading = Number.isFinite(h) ? h : from && (from.lat !== pos[0] || from.lng !== pos[1])
+        ? _bearing([from.lat, from.lng], pos) : this._carHeading;
+      if (heading != null) {
+        this._carHeading = heading;
+        el.querySelector(".arrow").style.transform = `rotate(${heading}deg)`;
+      }
+      if (driving) this._runFixRing(el, from && (from.lat !== pos[0] || from.lng !== pos[1]));
+    }
+
+    const following = this._following();
+    btn.setAttribute("aria-pressed", String(following));
+    btn.querySelector("span").textContent = _t(following ? "live.following" : driving ? "live.follow" : "live.show");
+    if (following) {
+      const reduce = _reducedMotion();
+      if (map.getZoom() < 14) map.setView(pos, 15, { animate: false });
+      else map.panTo(pos, { animate: !reduce, duration: LIVE_GLIDE_MS / 1000 });
+    }
+  }
+
+  // Starts the ring over when a new fix arrives (or on first sight, from the
+  // tracker's last update), so it shows how long until the next one.
+  _runFixRing(el, moved) {
+    const tracker = this._liveSeen[0];
+    if (moved || this._fixAt == null) this._fixAt = Date.parse(tracker?.last_updated) || Date.now();
+    const fill = el.querySelector(".ring .fill");
+    if (!moved && fill.dataset.at === String(this._fixAt)) return; // same fix, ring already running
+    fill.dataset.at = String(this._fixAt);
+    const elapsed = (Date.now() - this._fixAt) / 1000;
+    fill.classList.remove("run", "late");
+    fill.style.animationDuration = fill.style.animationDelay = "";
+    if (elapsed >= LIVE_FIX_INTERVAL_S) { fill.classList.add("late"); return; }
+    void fill.getBoundingClientRect(); // restart the animation from empty
+    fill.style.animationDuration = `${LIVE_FIX_INTERVAL_S}s`;
+    fill.style.animationDelay = `${-elapsed}s`;
+    fill.classList.add("run");
+    fill.onanimationend = () => { fill.classList.remove("run"); fill.classList.add("late"); };
+  }
+
+  // Slides the marker to the new fix rather than jumping a few hundred
+  // metres. Far jumps (a restart, a ferry) and reduced motion just move it.
+  _glideCar(from, to) {
+    cancelAnimationFrame(this._glideFrame);
+    const marker = this._carMarker;
+    if (_reducedMotion() || _distKm([from.lat, from.lng], to) > 5) { marker.setLatLng(to); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / LIVE_GLIDE_MS), e = k * (2 - k);
+      marker.setLatLng([from.lat + (to[0] - from.lat) * e, from.lng + (to[1] - from.lng) * e]);
+      if (k < 1) this._glideFrame = requestAnimationFrame(step);
+    };
+    this._glideFrame = requestAnimationFrame(step);
+  }
+
+  // The button on the map: brings the car into view, and while it drives
+  // keeps it there.
+  _showCar() {
+    const pos = this._carPosition();
+    if (!pos || !this._map) return;
+    this._follow = true;
+    this._map.setView(pos, Math.max(this._map.getZoom(), 15), { animate: !_reducedMotion() });
+    this._updateLive(true);
   }
 
   getCardSize() { return 8; }
