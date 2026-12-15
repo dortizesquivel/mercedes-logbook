@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "מתעד כל נסיעה של רכב ה-Mercedes שלך מהישויות של Mercedes me (mbapi2020). אם השילוב הזה מוגדר, הישויות שלו כבר נבחרו למטה.",
+        "data": {
+          "odometer_entity": "חיישן מד מרחק",
+          "tracker_entity": "מעקב GPS",
+          "soc_entity": "חיישן רמת סוללה (SoC %)",
+          "range_entity": "חיישן טווח חשמלי",
+          "battery_capacity_kwh": "קיבולת סוללה שמישה",
+          "inactivity_timeout_min": "זמן קצוב לחוסר פעילות",
+          "min_trip_distance_km": "מרחק נסיעה מינימלי"
+        },
+        "data_description": {
+          "odometer_entity": "מד המרחק של הרכב, לדוגמה `sensor.…_odometer` מ-Mercedes me (mbapi2020). נסיעות מתחילות ומסתיימות לפי השינויים בו.",
+          "tracker_entity": "ה-device_tracker של הרכב, משמש למסלול ולכתובות ההתחלה והסיום.",
+          "soc_entity": "מצב הטעינה ב-%, משמש לחישוב האנרגיה שכל נסיעה צרכה.",
+          "range_entity": "אופציונלי.",
+          "battery_capacity_kwh": "הקיבולת השמישה (נטו) של סוללת הרכב שלך. אם אינך יודע אותה, ראה את הטבלה ב-README.",
+          "inactivity_timeout_min": "נסיעה מסתיימת אחרי מספר דקות זה ללא שינוי במד המרחק.",
+          "min_trip_distance_km": "נסיעות קצרות יותר מושמטות כרעש של GPS או מד המרחק."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "קודם כול, MercedesME 2020",
+        "description": "Mercedes Logbook קורא את הרכב שלך מ-**MercedesME 2020** (mbapi2020), שעדיין לא מותקן.\n\n1. [פתח את MercedesME 2020 ב-HACS]({hacs_url}), בחר **הורדה** והפעל מחדש את Home Assistant.\n2. [הגדר אותו]({setup_url}) עם חשבון Mercedes me שלך.\n3. הוסף שוב את Mercedes Logbook: הישויות של הרכב שלך ייבחרו עבורך.\n\nאו המשך כדי לבחור את הישויות בעצמך."
+      },
+      "setup_mbapi2020": {
+        "title": "קודם כול, MercedesME 2020",
+        "description": "Mercedes Logbook קורא את הרכב שלך מ-**MercedesME 2020** (mbapi2020), שמותקן אך עדיין לא הוגדר.\n\n1. [הגדר אותו]({setup_url}) עם חשבון Mercedes me שלך.\n2. הוסף שוב את Mercedes Logbook: הישויות של הרכב שלך ייבחרו עבורך.\n\nאו המשך כדי לבחור את הישויות בעצמך."
+      }
+    },
+    "error": {
+      "entity_not_found": "הישות לא נמצאה ב-Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook כבר מוגדר",
+      "single_instance_allowed": "Mercedes Logbook כבר מוגדר; הוא מתעד רכב אחד לכל התקנת Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "השינויים חלים מיד; נסיעות שכבר תועדו שומרות על הערכים שלהן.",
+        "data": {
+          "odometer_entity": "חיישן מד מרחק",
+          "tracker_entity": "מעקב GPS",
+          "soc_entity": "חיישן רמת סוללה (SoC %)",
+          "range_entity": "חיישן טווח חשמלי",
+          "battery_capacity_kwh": "קיבולת סוללה שמישה",
+          "inactivity_timeout_min": "זמן קצוב לחוסר פעילות",
+          "min_trip_distance_km": "מרחק נסיעה מינימלי"
+        },
+        "data_description": {
+          "odometer_entity": "מד המרחק של הרכב, לדוגמה `sensor.…_odometer` מ-Mercedes me (mbapi2020). נסיעות מתחילות ומסתיימות לפי השינויים בו.",
+          "tracker_entity": "ה-device_tracker של הרכב, משמש למסלול ולכתובות ההתחלה והסיום.",
+          "soc_entity": "מצב הטעינה ב-%, משמש לחישוב האנרגיה שכל נסיעה צרכה.",
+          "range_entity": "אופציונלי.",
+          "battery_capacity_kwh": "הקיבולת השמישה (נטו) של סוללת הרכב שלך. אם אינך יודע אותה, ראה את הטבלה ב-README.",
+          "inactivity_timeout_min": "נסיעה מסתיימת אחרי מספר דקות זה ללא שינוי במד המרחק.",
+          "min_trip_distance_km": "נסיעות קצרות יותר מושמטות כרעש של GPS או מד המרחק."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "הישות לא נמצאה ב-Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "מרחק החודש"
+      },
+      "distance_year": {
+        "name": "מרחק השנה"
+      },
+      "kwh_month": {
+        "name": "אנרגיה שנצרכה החודש"
+      },
+      "avg_consumption": {
+        "name": "צריכה ממוצעת החודש"
+      },
+      "total_trips": {
+        "name": "סך הנסיעות"
+      },
+      "last_trip": {
+        "name": "נסיעה אחרונה"
+      },
+      "active_trip": {
+        "name": "נסיעה נוכחית",
+        "state": {
+          "active": "בנסיעה",
+          "idle": "חונה"
+        }
+      }
+    }
+  }
+}

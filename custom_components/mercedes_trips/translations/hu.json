@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "A Mercedesed minden útját naplózza a Mercedes me (mbapi2020) entitásaiból. Ha ez az integráció be van állítva, az entitásai alább már ki vannak választva.",
+        "data": {
+          "odometer_entity": "Kilométeróra-érzékelő",
+          "tracker_entity": "GPS-követő",
+          "soc_entity": "Akkumulátorszint-érzékelő (SoC %)",
+          "range_entity": "Elektromos hatótáv érzékelője",
+          "battery_capacity_kwh": "Hasznos akkumulátor-kapacitás",
+          "inactivity_timeout_min": "Inaktivitási időkorlát",
+          "min_trip_distance_km": "Minimális úttávolság"
+        },
+        "data_description": {
+          "odometer_entity": "Az autó kilométerórája, pl. `sensor.…_odometer` a Mercedes me (mbapi2020) integrációból. Az utak a változásai alapján kezdődnek és érnek véget.",
+          "tracker_entity": "Az autó device_tracker entitása, az útvonalhoz és az indulási/érkezési címekhez.",
+          "soc_entity": "Töltöttségi szint %-ban, ebből számolja az egyes utak energiafelhasználását.",
+          "range_entity": "Nem kötelező.",
+          "battery_capacity_kwh": "Az autód akkumulátorának hasznos (nettó) kapacitása. Ha nem tudod, nézd meg a README táblázatát.",
+          "inactivity_timeout_min": "Az út ennyi perc után ér véget, ha a kilométeróra nem változik.",
+          "min_trip_distance_km": "A rövidebb utakat GPS/kilométeróra-zajként elveti."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Először a MercedesME 2020",
+        "description": "A Mercedes Logbook a **MercedesME 2020** (mbapi2020) integrációból olvassa az autód adatait, amely még nincs telepítve.\n\n1. [Nyisd meg a MercedesME 2020 oldalát a HACS-ban]({hacs_url}), válaszd a **Letöltés** gombot, és indítsd újra a Home Assistant rendszert.\n2. [Állítsd be]({setup_url}) a Mercedes me fiókoddal.\n3. Add hozzá újra a Mercedes Logbook integrációt: az autód entitásai automatikusan ki lesznek választva.\n\nVagy folytasd, és válaszd ki magad az entitásokat."
+      },
+      "setup_mbapi2020": {
+        "title": "Először a MercedesME 2020",
+        "description": "A Mercedes Logbook a **MercedesME 2020** (mbapi2020) integrációból olvassa az autód adatait, amely telepítve van, de még nincs beállítva.\n\n1. [Állítsd be]({setup_url}) a Mercedes me fiókoddal.\n2. Add hozzá újra a Mercedes Logbook integrációt: az autód entitásai automatikusan ki lesznek választva.\n\nVagy folytasd, és válaszd ki magad az entitásokat."
+      }
+    },
+    "error": {
+      "entity_not_found": "Az entitás nem található a Home Assistant rendszerben"
+    },
+    "abort": {
+      "already_configured": "A Mercedes Logbook már be van állítva",
+      "single_instance_allowed": "A Mercedes Logbook már be van állítva; Home Assistant példányonként egy autót naplóz."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "A módosítások azonnal érvényesek; a már naplózott utak megtartják az értékeiket.",
+        "data": {
+          "odometer_entity": "Kilométeróra-érzékelő",
+          "tracker_entity": "GPS-követő",
+          "soc_entity": "Akkumulátorszint-érzékelő (SoC %)",
+          "range_entity": "Elektromos hatótáv érzékelője",
+          "battery_capacity_kwh": "Hasznos akkumulátor-kapacitás",
+          "inactivity_timeout_min": "Inaktivitási időkorlát",
+          "min_trip_distance_km": "Minimális úttávolság"
+        },
+        "data_description": {
+          "odometer_entity": "Az autó kilométerórája, pl. `sensor.…_odometer` a Mercedes me (mbapi2020) integrációból. Az utak a változásai alapján kezdődnek és érnek véget.",
+          "tracker_entity": "Az autó device_tracker entitása, az útvonalhoz és az indulási/érkezési címekhez.",
+          "soc_entity": "Töltöttségi szint %-ban, ebből számolja az egyes utak energiafelhasználását.",
+          "range_entity": "Nem kötelező.",
+          "battery_capacity_kwh": "Az autód akkumulátorának hasznos (nettó) kapacitása. Ha nem tudod, nézd meg a README táblázatát.",
+          "inactivity_timeout_min": "Az út ennyi perc után ér véget, ha a kilométeróra nem változik.",
+          "min_trip_distance_km": "A rövidebb utakat GPS/kilométeróra-zajként elveti."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Az entitás nem található a Home Assistant rendszerben"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Távolság ebben a hónapban"
+      },
+      "distance_year": {
+        "name": "Távolság ebben az évben"
+      },
+      "kwh_month": {
+        "name": "Felhasznált energia ebben a hónapban"
+      },
+      "avg_consumption": {
+        "name": "Átlagfogyasztás ebben a hónapban"
+      },
+      "total_trips": {
+        "name": "Összes út"
+      },
+      "last_trip": {
+        "name": "Utolsó út"
+      },
+      "active_trip": {
+        "name": "Folyamatban lévő út",
+        "state": {
+          "active": "Úton",
+          "idle": "Parkol"
+        }
+      }
+    }
+  }
+}

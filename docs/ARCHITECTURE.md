@@ -26,7 +26,7 @@ Mercedes Logbook has two parts: a Home Assistant integration in Python, which tu
 | `config_flow.py` | The setup and options form. Pre-selects one car's mbapi2020 entities, found in the entity registry by their unique ID or entity ID and grouped by device; checks the chosen entities exist. One config entry per Home Assistant. |
 | `const.py` | Setting keys, defaults, intervals, file names and Nominatim's URL and user agent. |
 | `translations/en.json`, `es.json` | The form's and the sensors' texts. |
-| `frontend/mercedes-trips-card.js` | The card: a custom element with its own shadow DOM, no framework and no build step. Fetches trips and totals with `hass.callApi`, draws them with Leaflet, groups them by day and compares the period with the previous one. Texts in English and Spanish. |
+| `frontend/mercedes-trips-card.js` | The card: a custom element with its own shadow DOM, no framework and no build step. Fetches trips and totals with `hass.callApi`, draws them with Leaflet, groups them by day and compares the period with the previous one. Shows the car live from the entity states Home Assistant pushes to it, the ones the trips API names in `live`. Texts in every language Home Assistant offers, in one table per language. |
 | `frontend/vendor/` | Leaflet 1.9.4 and the Chakra Petch font, served by the integration so nothing loads from a CDN. |
 
 ## Data flow

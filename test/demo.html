@@ -135,6 +135,22 @@
       };
     }).sort((x, y) => y.start_time.localeCompare(x.start_time));
 
+    // The car's live position: the entities the trips API names, and their
+    // states as mbapi2020 and the integration would set them. Parked where
+    // today's last trip ended; the browser tests drive it from there.
+    const LIVE = {
+      tracker: "device_tracker.eqb_300_device_tracker", soc: "sensor.eqb_300_state_of_charge",
+      range: "sensor.eqb_300_range_electric", active_trip: "sensor.mercedes_trips_active_trip",
+    };
+    const ago = s => new Date(Date.now() - s * 1000).toISOString();
+    const DEMO_STATES = {
+      [LIVE.tracker]: { state: "not_home", last_updated: ago(40),
+        attributes: { latitude: PLACES.centro.lat, longitude: PLACES.centro.lon, positionHeading: 90 } },
+      [LIVE.soc]: { state: "78", last_updated: ago(40), attributes: { unit_of_measurement: "%" } },
+      [LIVE.range]: { state: "312", last_updated: ago(40), attributes: { unit_of_measurement: "km" } },
+      [LIVE.active_trip]: { state: "idle", last_updated: ago(3600), attributes: {} },
+    };
+
     // Stand-in for hass.callApi(), which the card uses for its API calls.
     const mockCallApi = (method, path) => {
       const url = new URL(path, "http://demo/api/");
@@ -147,7 +163,11 @@
         const hour = iso => new Date(iso).getHours();
         const trips = MOCK_TRIPS.filter(t => (!s || local(t.start_time) >= s) && (!e || local(t.start_time) <= e)
           && hour(t.start_time) >= hs && hour(t.start_time) <= he);
-        return new Promise(r => setTimeout(() => r({ trips, active_trip: null }), 250));
+        // Parked where the newest trip ended, since it ended.
+        const last = MOCK_TRIPS[0];
+        const parked = window.demoActiveTrip ? null
+          : { since: last.end_time, lat: last.end_lat, lon: last.end_lon, address: last.end_address };
+        return new Promise(r => setTimeout(() => r({ trips, active_trip: window.demoActiveTrip || null, live: { ...LIVE, parked } }), 250));
       }
       if (url.pathname.endsWith("/mercedes_trips/totals")) {
         return Promise.resolve({ trip_count: 9, distance_km: 268.4, kwh_used: 51.2 });
@@ -169,7 +189,7 @@
     const card = document.createElement("mercedes-trips-card");
     card.setConfig({});
     card.hass = {
-      states: {},
+      states: DEMO_STATES,
       themes: { darkMode: DARK },
       locale: { language: qs.get("lang") || "es", time_format: "language" },
       config: { latitude: 40.4168, longitude: -3.7038 },

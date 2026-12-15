@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Teken elke rit van jou Mercedes aan vanaf die Mercedes me (mbapi2020)-entiteite. As daardie integrasie opgestel is, is sy entiteite reeds hieronder gekies.",
+        "data": {
+          "odometer_entity": "Odometersensor",
+          "tracker_entity": "GPS-spoorsnyer",
+          "soc_entity": "Batteryvlaksensor (SoC %)",
+          "range_entity": "Elektriese reikafstandsensor",
+          "battery_capacity_kwh": "Bruikbare batterykapasiteit",
+          "inactivity_timeout_min": "Onaktiwiteit-tydsbeperking",
+          "min_trip_distance_km": "Minimum ritafstand"
+        },
+        "data_description": {
+          "odometer_entity": "Die motor se odometer, bv. `sensor.…_odometer` van Mercedes me (mbapi2020). Ritte begin en eindig wanneer dit verander.",
+          "tracker_entity": "Die motor se device_tracker, gebruik vir die roete en die vertrek- en aankomsadresse.",
+          "soc_entity": "Laaivlak in %, gebruik om die energie van elke rit te bereken.",
+          "range_entity": "Opsioneel.",
+          "battery_capacity_kwh": "Bruikbare (netto) kapasiteit van jou motor se battery. Sien die tabel in die README as jy dit nie weet nie.",
+          "inactivity_timeout_min": "'n Rit eindig ná soveel minute sonder dat die odometer verander.",
+          "min_trip_distance_km": "Korter ritte word as GPS/odometer-geraas weggegooi."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Eers MercedesME 2020",
+        "description": "Mercedes Logbook lees jou motor uit **MercedesME 2020** (mbapi2020), wat nog nie geïnstalleer is nie.\n\n1. [Maak MercedesME 2020 in HACS oop]({hacs_url}), kies **Download** en herbegin Home Assistant.\n2. [Stel dit op]({setup_url}) met jou Mercedes me-rekening.\n3. Voeg Mercedes Logbook weer by: jou motor se entiteite sal vir jou gekies word.\n\nOf gaan voort om die entiteite self te kies."
+      },
+      "setup_mbapi2020": {
+        "title": "Eers MercedesME 2020",
+        "description": "Mercedes Logbook lees jou motor uit **MercedesME 2020** (mbapi2020), wat geïnstalleer is maar nog nie opgestel is nie.\n\n1. [Stel dit op]({setup_url}) met jou Mercedes me-rekening.\n2. Voeg Mercedes Logbook weer by: jou motor se entiteite sal vir jou gekies word.\n\nOf gaan voort om die entiteite self te kies."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteit nie in Home Assistant gevind nie"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook is reeds opgestel",
+      "single_instance_allowed": "Mercedes Logbook is reeds opgestel; dit teken een motor per Home Assistant aan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Veranderinge geld dadelik; ritte wat reeds aangeteken is, behou hul waardes.",
+        "data": {
+          "odometer_entity": "Odometersensor",
+          "tracker_entity": "GPS-spoorsnyer",
+          "soc_entity": "Batteryvlaksensor (SoC %)",
+          "range_entity": "Elektriese reikafstandsensor",
+          "battery_capacity_kwh": "Bruikbare batterykapasiteit",
+          "inactivity_timeout_min": "Onaktiwiteit-tydsbeperking",
+          "min_trip_distance_km": "Minimum ritafstand"
+        },
+        "data_description": {
+          "odometer_entity": "Die motor se odometer, bv. `sensor.…_odometer` van Mercedes me (mbapi2020). Ritte begin en eindig wanneer dit verander.",
+          "tracker_entity": "Die motor se device_tracker, gebruik vir die roete en die vertrek- en aankomsadresse.",
+          "soc_entity": "Laaivlak in %, gebruik om die energie van elke rit te bereken.",
+          "range_entity": "Opsioneel.",
+          "battery_capacity_kwh": "Bruikbare (netto) kapasiteit van jou motor se battery. Sien die tabel in die README as jy dit nie weet nie.",
+          "inactivity_timeout_min": "'n Rit eindig ná soveel minute sonder dat die odometer verander.",
+          "min_trip_distance_km": "Korter ritte word as GPS/odometer-geraas weggegooi."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteit nie in Home Assistant gevind nie"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Afstand hierdie maand"
+      },
+      "distance_year": {
+        "name": "Afstand hierdie jaar"
+      },
+      "kwh_month": {
+        "name": "Energie gebruik hierdie maand"
+      },
+      "avg_consumption": {
+        "name": "Gemiddelde verbruik hierdie maand"
+      },
+      "total_trips": {
+        "name": "Totale ritte"
+      },
+      "last_trip": {
+        "name": "Laaste rit"
+      },
+      "active_trip": {
+        "name": "Rit aan die gang",
+        "state": {
+          "active": "Aan die ry",
+          "idle": "Geparkeer"
+        }
+      }
+    }
+  }
+}

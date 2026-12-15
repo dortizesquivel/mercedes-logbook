@@ -22,6 +22,14 @@
           "inactivity_timeout_min": "Un trayecto termina tras estos minutos sin cambios en el odómetro.",
           "min_trip_distance_km": "Los trayectos más cortos se descartan como ruido del GPS u odómetro."
         }
+      },
+      "install_mbapi2020": {
+        "title": "Primero, MercedesME 2020",
+        "description": "Mercedes Logbook lee tu coche de **MercedesME 2020** (mbapi2020), que aún no está instalada.\n\n1. [Abre MercedesME 2020 en HACS]({hacs_url}), selecciona **Descargar** y reinicia Home Assistant.\n2. [Configúrala]({setup_url}) con tu cuenta de Mercedes me.\n3. Vuelve a añadir Mercedes Logbook: las entidades de tu coche se elegirán solas.\n\nO continúa para elegir las entidades a mano."
+      },
+      "setup_mbapi2020": {
+        "title": "Primero, MercedesME 2020",
+        "description": "Mercedes Logbook lee tu coche de **MercedesME 2020** (mbapi2020), que está instalada pero aún no configurada.\n\n1. [Configúrala]({setup_url}) con tu cuenta de Mercedes me.\n2. Vuelve a añadir Mercedes Logbook: las entidades de tu coche se elegirán solas.\n\nO continúa para elegir las entidades a mano."
       }
     },
     "error": {

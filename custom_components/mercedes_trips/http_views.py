@@ -108,7 +108,15 @@ class TripsListView(HomeAssistantView):
             # (e.g. a datetime slipping in from an upstream integration's
             # entity attributes) degrades to its string form instead of a
             # 500 for the whole endpoint.
-            text=json.dumps({"trips": trips, "stats": stats, "active_trip": active}, default=str),
+            text=json.dumps(
+                {
+                    "trips": trips,
+                    "stats": stats,
+                    "active_trip": active,
+                    "live": {**coordinator.live_entities, "parked": coordinator.parked},
+                },
+                default=str,
+            ),
         )
 
 

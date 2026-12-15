@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Kirjaa Mercedeksesi jokaisen matkan Mercedes me (mbapi2020) -integraation entiteeteistä. Jos kyseinen integraatio on määritetty, sen entiteetit on jo valittu alla.",
+        "data": {
+          "odometer_entity": "Matkamittarin anturi",
+          "tracker_entity": "GPS-paikannin",
+          "soc_entity": "Akun varaustason anturi (SoC %)",
+          "range_entity": "Sähköisen toimintamatkan anturi",
+          "battery_capacity_kwh": "Akun käyttökelpoinen kapasiteetti",
+          "inactivity_timeout_min": "Toimettomuuden aikakatkaisu",
+          "min_trip_distance_km": "Matkan vähimmäispituus"
+        },
+        "data_description": {
+          "odometer_entity": "Auton matkamittari, esim. `sensor.…_odometer` Mercedes me (mbapi2020) -integraatiosta. Matkat alkavat ja päättyvät sen muutoksista.",
+          "tracker_entity": "Auton device_tracker, jota käytetään reittiin sekä lähtö- ja määränpääosoitteisiin.",
+          "soc_entity": "Varaustaso (%), jonka avulla lasketaan kunkin matkan kuluttama energia.",
+          "range_entity": "Valinnainen.",
+          "battery_capacity_kwh": "Auton akun käyttökelpoinen (netto)kapasiteetti. Katso taulukko README-tiedostosta, jos et tiedä sitä.",
+          "inactivity_timeout_min": "Matka päättyy, kun matkamittari ei ole muuttunut näin moneen minuuttiin.",
+          "min_trip_distance_km": "Lyhyemmät matkat hylätään GPS-/matkamittarikohinana."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Ensin MercedesME 2020",
+        "description": "Mercedes Logbook lukee autosi tiedot **MercedesME 2020** (mbapi2020) -integraatiosta, jota ei ole vielä asennettu.\n\n1. [Avaa MercedesME 2020 HACSissa]({hacs_url}), valitse **Lataa** ja käynnistä Home Assistant uudelleen.\n2. [Määritä se]({setup_url}) Mercedes me -tililläsi.\n3. Lisää Mercedes Logbook uudelleen: autosi entiteetit valitaan puolestasi.\n\nTai jatka ja valitse entiteetit itse."
+      },
+      "setup_mbapi2020": {
+        "title": "Ensin MercedesME 2020",
+        "description": "Mercedes Logbook lukee autosi tiedot **MercedesME 2020** (mbapi2020) -integraatiosta, joka on asennettu mutta jota ei ole vielä määritetty.\n\n1. [Määritä se]({setup_url}) Mercedes me -tililläsi.\n2. Lisää Mercedes Logbook uudelleen: autosi entiteetit valitaan puolestasi.\n\nTai jatka ja valitse entiteetit itse."
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteettiä ei löytynyt Home Assistantista"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook on jo määritetty",
+      "single_instance_allowed": "Mercedes Logbook on jo määritetty; se kirjaa yhden auton Home Assistantia kohden."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Muutokset tulevat voimaan heti; jo kirjatut matkat säilyttävät arvonsa.",
+        "data": {
+          "odometer_entity": "Matkamittarin anturi",
+          "tracker_entity": "GPS-paikannin",
+          "soc_entity": "Akun varaustason anturi (SoC %)",
+          "range_entity": "Sähköisen toimintamatkan anturi",
+          "battery_capacity_kwh": "Akun käyttökelpoinen kapasiteetti",
+          "inactivity_timeout_min": "Toimettomuuden aikakatkaisu",
+          "min_trip_distance_km": "Matkan vähimmäispituus"
+        },
+        "data_description": {
+          "odometer_entity": "Auton matkamittari, esim. `sensor.…_odometer` Mercedes me (mbapi2020) -integraatiosta. Matkat alkavat ja päättyvät sen muutoksista.",
+          "tracker_entity": "Auton device_tracker, jota käytetään reittiin sekä lähtö- ja määränpääosoitteisiin.",
+          "soc_entity": "Varaustaso (%), jonka avulla lasketaan kunkin matkan kuluttama energia.",
+          "range_entity": "Valinnainen.",
+          "battery_capacity_kwh": "Auton akun käyttökelpoinen (netto)kapasiteetti. Katso taulukko README-tiedostosta, jos et tiedä sitä.",
+          "inactivity_timeout_min": "Matka päättyy, kun matkamittari ei ole muuttunut näin moneen minuuttiin.",
+          "min_trip_distance_km": "Lyhyemmät matkat hylätään GPS-/matkamittarikohinana."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Entiteettiä ei löytynyt Home Assistantista"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Ajettu matka tässä kuussa"
+      },
+      "distance_year": {
+        "name": "Ajettu matka tänä vuonna"
+      },
+      "kwh_month": {
+        "name": "Energiankulutus tässä kuussa"
+      },
+      "avg_consumption": {
+        "name": "Keskikulutus tässä kuussa"
+      },
+      "total_trips": {
+        "name": "Matkoja yhteensä"
+      },
+      "last_trip": {
+        "name": "Viimeisin matka"
+      },
+      "active_trip": {
+        "name": "Käynnissä oleva matka",
+        "state": {
+          "active": "Ajossa",
+          "idle": "Pysäköity"
+        }
+      }
+    }
+  }
+}

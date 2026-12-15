@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Zure Mercedesaren bidaia guztiak erregistratzen ditu Mercedes me (mbapi2020) integrazioaren entitateetatik. Integrazio hori konfiguratuta badago, haren entitateak behean hautatuta daude jada.",
+        "data": {
+          "odometer_entity": "Kilometro-kontagailuaren sentsorea",
+          "tracker_entity": "GPS jarraitzailea",
+          "soc_entity": "Bateria-mailaren sentsorea (SoC %)",
+          "range_entity": "Autonomia elektrikoaren sentsorea",
+          "battery_capacity_kwh": "Bateriaren ahalmen erabilgarria",
+          "inactivity_timeout_min": "Jarduerarik gabeko denbora-muga",
+          "min_trip_distance_km": "Bidaiaren gutxieneko distantzia"
+        },
+        "data_description": {
+          "odometer_entity": "Autoaren kilometro-kontagailua, adib. Mercedes me (mbapi2020) integrazioaren `sensor.…_odometer`. Bidaiak haren aldaketekin hasi eta amaitzen dira.",
+          "tracker_entity": "Autoaren device_tracker-a, ibilbiderako eta irteera- eta iritsiera-helbideetarako.",
+          "soc_entity": "Karga-egoera %-tan, bidaia bakoitzak erabilitako energia kalkulatzeko.",
+          "range_entity": "Aukerakoa.",
+          "battery_capacity_kwh": "Zure autoaren bateriaren ahalmen erabilgarria (garbia). Ez badakizu, begiratu README-ko taula.",
+          "inactivity_timeout_min": "Bidaia amaitu egiten da kilometro-kontagailua aldatu gabe minutu hauek igarotakoan.",
+          "min_trip_distance_km": "Bidaia laburragoak baztertu egiten dira, GPSaren edo kilometro-kontagailuaren zaratatzat hartuta."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Lehenik, MercedesME 2020",
+        "description": "Mercedes Logbook-ek zure autoa **MercedesME 2020** (mbapi2020) integraziotik irakurtzen du, baina oraindik ez dago instalatuta.\n\n1. [Ireki MercedesME 2020 HACS-en]({hacs_url}), hautatu **Download** eta berrabiarazi Home Assistant.\n2. [Konfiguratu]({setup_url}) zure Mercedes me kontuarekin.\n3. Gehitu berriro Mercedes Logbook: zure autoaren entitateak automatikoki hautatuko dira.\n\nBestela, jarraitu entitateak zuk zeuk hautatzeko."
+      },
+      "setup_mbapi2020": {
+        "title": "Lehenik, MercedesME 2020",
+        "description": "Mercedes Logbook-ek zure autoa **MercedesME 2020** (mbapi2020) integraziotik irakurtzen du, eta instalatuta dago, baina oraindik ez dago konfiguratuta.\n\n1. [Konfiguratu]({setup_url}) zure Mercedes me kontuarekin.\n2. Gehitu berriro Mercedes Logbook: zure autoaren entitateak automatikoki hautatuko dira.\n\nBestela, jarraitu entitateak zuk zeuk hautatzeko."
+      }
+    },
+    "error": {
+      "entity_not_found": "Ez da entitatea aurkitu Home Assistant-en"
+    },
+    "abort": {
+      "already_configured": "Mercedes Logbook konfiguratuta dago jada",
+      "single_instance_allowed": "Mercedes Logbook konfiguratuta dago jada; auto bakarra erregistratzen du Home Assistant bakoitzeko."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Aldaketak berehala aplikatzen dira; erregistratutako bidaiek beren balioak gordetzen dituzte.",
+        "data": {
+          "odometer_entity": "Kilometro-kontagailuaren sentsorea",
+          "tracker_entity": "GPS jarraitzailea",
+          "soc_entity": "Bateria-mailaren sentsorea (SoC %)",
+          "range_entity": "Autonomia elektrikoaren sentsorea",
+          "battery_capacity_kwh": "Bateriaren ahalmen erabilgarria",
+          "inactivity_timeout_min": "Jarduerarik gabeko denbora-muga",
+          "min_trip_distance_km": "Bidaiaren gutxieneko distantzia"
+        },
+        "data_description": {
+          "odometer_entity": "Autoaren kilometro-kontagailua, adib. Mercedes me (mbapi2020) integrazioaren `sensor.…_odometer`. Bidaiak haren aldaketekin hasi eta amaitzen dira.",
+          "tracker_entity": "Autoaren device_tracker-a, ibilbiderako eta irteera- eta iritsiera-helbideetarako.",
+          "soc_entity": "Karga-egoera %-tan, bidaia bakoitzak erabilitako energia kalkulatzeko.",
+          "range_entity": "Aukerakoa.",
+          "battery_capacity_kwh": "Zure autoaren bateriaren ahalmen erabilgarria (garbia). Ez badakizu, begiratu README-ko taula.",
+          "inactivity_timeout_min": "Bidaia amaitu egiten da kilometro-kontagailua aldatu gabe minutu hauek igarotakoan.",
+          "min_trip_distance_km": "Bidaia laburragoak baztertu egiten dira, GPSaren edo kilometro-kontagailuaren zaratatzat hartuta."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Ez da entitatea aurkitu Home Assistant-en"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Distantzia hilabete honetan"
+      },
+      "distance_year": {
+        "name": "Distantzia urte honetan"
+      },
+      "kwh_month": {
+        "name": "Hilabete honetan erabilitako energia"
+      },
+      "avg_consumption": {
+        "name": "Batez besteko kontsumoa hilabete honetan"
+      },
+      "total_trips": {
+        "name": "Bidaiak guztira"
+      },
+      "last_trip": {
+        "name": "Azken bidaia"
+      },
+      "active_trip": {
+        "name": "Bidaia abian",
+        "state": {
+          "active": "Bidean",
+          "idle": "Aparkatuta"
+        }
+      }
+    }
+  }
+}

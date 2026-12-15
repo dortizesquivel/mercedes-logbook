@@ -1,0 +1,101 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mercedes Logbook",
+        "description": "Logálann sé gach turas de do Mercedes ó eintitis Mercedes me (mbapi2020). Má tá an comhtháthú sin socraithe, tá a eintitis roghnaithe thíos cheana féin.",
+        "data": {
+          "odometer_entity": "Braiteoir odaiméadair",
+          "tracker_entity": "Rianaire GPS",
+          "soc_entity": "Braiteoir leibhéal ceallra (SoC %)",
+          "range_entity": "Braiteoir raoin leictrigh",
+          "battery_capacity_kwh": "Toilleadh inúsáidte an cheallra",
+          "inactivity_timeout_min": "Teorainn ama neamhghníomhaíochta",
+          "min_trip_distance_km": "Fad íosta turais"
+        },
+        "data_description": {
+          "odometer_entity": "Odaiméadar an chairr, m.sh. `sensor.…_odometer` ó Mercedes me (mbapi2020). Tosaíonn agus críochnaíonn turais nuair a athraíonn sé.",
+          "tracker_entity": "device_tracker an chairr, a úsáidtear don bhealach agus do na seoltaí tosaigh agus deiridh.",
+          "soc_entity": "Staid luchta i %, a úsáidtear chun an fuinneamh a d'úsáid gach turas a ríomh.",
+          "range_entity": "Roghnach.",
+          "battery_capacity_kwh": "Toilleadh inúsáidte (glan) cheallra do chairr. Féach an tábla sa README mura bhfuil sé ar eolas agat.",
+          "inactivity_timeout_min": "Críochnaíonn turas tar éis an líon seo nóiméad gan athrú ar an odaiméadar.",
+          "min_trip_distance_km": "Caitear amach turais níos giorra mar thorann GPS/odaiméadair."
+        }
+      },
+      "install_mbapi2020": {
+        "title": "Ar dtús, MercedesME 2020",
+        "description": "Léann Mercedes Logbook do charr ó **MercedesME 2020** (mbapi2020), nach bhfuil suiteáilte fós.\n\n1. [Oscail MercedesME 2020 in HACS]({hacs_url}), roghnaigh **Download** agus atosaigh Home Assistant.\n2. [Socraigh é]({setup_url}) le do chuntas Mercedes me.\n3. Cuir Mercedes Logbook leis arís: roghnófar eintitis do chairr duit.\n\nNó lean ar aghaidh chun na heintitis a roghnú tú féin."
+      },
+      "setup_mbapi2020": {
+        "title": "Ar dtús, MercedesME 2020",
+        "description": "Léann Mercedes Logbook do charr ó **MercedesME 2020** (mbapi2020), atá suiteáilte ach nach bhfuil socraithe fós.\n\n1. [Socraigh é]({setup_url}) le do chuntas Mercedes me.\n2. Cuir Mercedes Logbook leis arís: roghnófar eintitis do chairr duit.\n\nNó lean ar aghaidh chun na heintitis a roghnú tú féin."
+      }
+    },
+    "error": {
+      "entity_not_found": "Níor aimsíodh an t-eintiteas in Home Assistant"
+    },
+    "abort": {
+      "already_configured": "Tá Mercedes Logbook socraithe cheana féin",
+      "single_instance_allowed": "Tá Mercedes Logbook socraithe cheana féin; logálann sé carr amháin do gach Home Assistant."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mercedes Logbook",
+        "description": "Tagann athruithe i bhfeidhm láithreach; coinníonn turais atá logáilte cheana a luachanna.",
+        "data": {
+          "odometer_entity": "Braiteoir odaiméadair",
+          "tracker_entity": "Rianaire GPS",
+          "soc_entity": "Braiteoir leibhéal ceallra (SoC %)",
+          "range_entity": "Braiteoir raoin leictrigh",
+          "battery_capacity_kwh": "Toilleadh inúsáidte an cheallra",
+          "inactivity_timeout_min": "Teorainn ama neamhghníomhaíochta",
+          "min_trip_distance_km": "Fad íosta turais"
+        },
+        "data_description": {
+          "odometer_entity": "Odaiméadar an chairr, m.sh. `sensor.…_odometer` ó Mercedes me (mbapi2020). Tosaíonn agus críochnaíonn turais nuair a athraíonn sé.",
+          "tracker_entity": "device_tracker an chairr, a úsáidtear don bhealach agus do na seoltaí tosaigh agus deiridh.",
+          "soc_entity": "Staid luchta i %, a úsáidtear chun an fuinneamh a d'úsáid gach turas a ríomh.",
+          "range_entity": "Roghnach.",
+          "battery_capacity_kwh": "Toilleadh inúsáidte (glan) cheallra do chairr. Féach an tábla sa README mura bhfuil sé ar eolas agat.",
+          "inactivity_timeout_min": "Críochnaíonn turas tar éis an líon seo nóiméad gan athrú ar an odaiméadar.",
+          "min_trip_distance_km": "Caitear amach turais níos giorra mar thorann GPS/odaiméadair."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "Níor aimsíodh an t-eintiteas in Home Assistant"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "distance_month": {
+        "name": "Fad an mhí seo"
+      },
+      "distance_year": {
+        "name": "Fad i mbliana"
+      },
+      "kwh_month": {
+        "name": "Fuinneamh a úsáideadh an mhí seo"
+      },
+      "avg_consumption": {
+        "name": "Meántomhaltas an mhí seo"
+      },
+      "total_trips": {
+        "name": "Turais san iomlán"
+      },
+      "last_trip": {
+        "name": "An turas deireanach"
+      },
+      "active_trip": {
+        "name": "Turas ar siúl",
+        "state": {
+          "active": "Ag tiomáint",
+          "idle": "Páirceáilte"
+        }
+      }
+    }
+  }
+}
